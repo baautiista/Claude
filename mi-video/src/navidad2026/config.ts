@@ -49,6 +49,15 @@ export type Plano =
       readonly marcas?: readonly Rect[];
       readonly ancho?: number;
       readonly giro?: number;
+    }
+  | {
+      /** Publicación cuyo «de película» se transforma en el título. */
+      readonly tipo: "pelicula";
+      readonly archivo: string;
+      readonly natural: { w: number; h: number };
+      /** Las palabras «de película» en el original (px). */
+      readonly palabras: Rect;
+      readonly fondo: string;
     };
 
 /**
@@ -75,27 +84,36 @@ export const ARCHIVO: readonly (Plano & { readonly inicio: number })[] = [
     giro: -2,
   },
   {
-    inicio: 4.8,
+    inicio: 4.7,
     tipo: "recorte",
     archivo: "navidad2026/archivo/prensa-larazon.jpg",
     natural: { w: 1206, h: 1574 },
-    fondo: "navidad2026/archivo/plaza-arbol-anillos.jpg",
+    fondo: "navidad2026/archivo/plaza-esculturas-arboles-azules.jpg",
     foco: { x: 10, y: 70, w: 1180, h: 320 },
     marcas: [{ x: 22, y: 370, w: 1110, h: 8 }],
     ancho: 900,
     giro: 1.6,
   },
   {
-    inicio: 7.6,
+    inicio: 6.9,
     tipo: "recorte",
     archivo: "navidad2026/archivo/recorte-concejal.jpg",
     natural: { w: 1206, h: 304 },
-    fondo: "navidad2026/archivo/calle-adornos.jpg",
+    fondo: "navidad2026/archivo/iglesia-guirnaldas-blancas.jpg",
     foco: { x: 40, y: 20, w: 1140, h: 180 },
     marcas: [{ x: 755, y: 80, w: 340, h: 7 }, { x: 45, y: 150, w: 350, h: 7 }],
     ancho: 960,
     giro: -1.2,
   },
-  { inicio: 9.9, tipo: "foto", archivo: "navidad2026/archivo/iglesia-guirnaldas-blancas.jpg", enfoque: "50% 35%", zoom: [1.06, 1.16], deriva: [-20, 10] },
-  { inicio: 11.0, tipo: "foto", archivo: "navidad2026/archivo/plaza-esculturas-arboles-azules.jpg", enfoque: "62% 50%", zoom: [1.1, 1.22], deriva: [25, -15] },
+  {
+    inicio: 9.2,
+    tipo: "pelicula",
+    archivo: "navidad2026/archivo/portal-cadiz-madrugada-de-pelicula.jpg",
+    natural: { w: 1262, h: 1122 },
+    palabras: { x: 256, y: 126, w: 138, h: 40 },
+    fondo: "navidad2026/archivo/calle-adornos.jpg",
+  },
 ];
+
+/** Tiempos de la transformación «de película» → título (segundos). */
+export const TRANSFORMACION = { aparece: 10.7, viaja: 11.25 } as const;

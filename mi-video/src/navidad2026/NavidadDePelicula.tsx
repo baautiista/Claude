@@ -8,7 +8,7 @@ import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { existe } from "../marca/marca";
 import analisis from "./analisis.json";
-import { ARCHIVO, RESERVAS, ENCUADRE, INTENSIDAD_EFECTOS, LOGO_SEGUNDOS, CIERRE_EXTRA, FUNDIDO_MUSICA, FIN_MUSICA, REVELACION, TITULO, VIDEO, type Plano } from "./config";
+import { ARCHIVO, RESERVAS, TRANSFORMACION, ENCUADRE, INTENSIDAD_EFECTOS, LOGO_SEGUNDOS, CIERRE_EXTRA, FUNDIDO_MUSICA, FIN_MUSICA, REVELACION, TITULO, VIDEO, type Plano } from "./config";
 
 /* ---------- Estilo ---------- */
 
@@ -149,11 +149,105 @@ const RecortePrensa: React.FC<{ readonly p: Extract<Plano, { tipo: "recorte" }>;
   );
 };
 
+/* ---------- «Madrugada de película»: la publicación que se transforma en título ---------- */
+
+const ANCHO_PUBLICACION = 940;
+const ZOOM_PALABRAS = 2.9;
+/** Centro de pantalla donde quedan las palabras al final del acercamiento. */
+const PUNTO = { x: 540, y: 880 } as const;
+const TAM_PALABRAS = 54;
+
+const PublicacionPelicula: React.FC<{ readonly p: Extract<Plano, { tipo: "pelicula" }>; readonly desde: number }> = ({ p, desde }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = ANCHO_PUBLICACION / p.natural.w;
+  const alto = p.natural.h * s;
+  const pal = { x: p.palabras.x * s, y: p.palabras.y * s, w: p.palabras.w * s, h: p.palabras.h * s };
+  const entra = interpolate(frame, [0, fps * 0.6], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  const cam = interpolate(frame, [fps * 0.45, fps * 1.35], [0, 1], { ...clamp, easing: curva });
+  const z = interpolate(cam, [0, 1], [0.95, ZOOM_PALABRAS]);
+  const cx = interpolate(cam, [0, 1], [ANCHO_PUBLICACION / 2, pal.x + pal.w / 2]);
+  const cy = interpolate(cam, [0, 1], [alto / 2, pal.y + pal.h / 2]);
+  const marca = interpolate(frame, [fps * 1.0, fps * 1.3], [0, 1], { ...clamp, easing: curva });
+  // Todo se apaga salvo «de película», que queda en el centro para transformarse.
+  const aparece = TRANSFORMACION.aparece * fps - desde;
+  const apaga = interpolate(frame, [aparece - fps * 0.35, aparece + fps * 0.5], [0, 1], clamp);
+  return (
+    <AbsoluteFill style={{ backgroundColor: NEGRO }}>
+      <AbsoluteFill style={{ opacity: 0.45 * (1 - apaga) }}>
+        <FotoAntigua archivo={p.fondo} dur={fps * 3} zoom={[1.15, 1.25]} desenfoque={8} />
+      </AbsoluteFill>
+      <div style={{ position: "absolute", left: PUNTO.x, top: PUNTO.y, width: ANCHO_PUBLICACION, height: alto, translate: `${-cx}px ${-cy}px`, transformOrigin: `${cx}px ${cy}px`, scale: z * (0.96 + entra * 0.04) }}>
+        <div style={{ position: "absolute", inset: 0, opacity: entra * (1 - apaga), translate: `0px ${(1 - entra) * 120}px`, rotate: `${(1 - entra) * -3}deg`, boxShadow: "0 40px 80px rgba(0,0,0,0.7)", borderRadius: 14, overflow: "hidden", backgroundColor: "#fff" }}>
+          {existe(p.archivo) ? <Img src={staticFile(p.archivo)} style={{ width: ANCHO_PUBLICACION, height: alto, display: "block", filter: "grayscale(0.2) contrast(1.03)" }} /> : <Hueco archivo={p.archivo} />}
+          {/* Subrayado dorado tipo rotulador detrás de «de película» */}
+          <div style={{ position: "absolute", left: pal.x - 3, top: pal.y + 2, width: (pal.w + 6) * marca, height: pal.h - 4, backgroundColor: ORO.medio, mixBlendMode: "multiply", opacity: 0.75, borderRadius: 3 }} />
+        </div>
+      </div>
+      {/* Halo que señala las palabras */}
+      <AbsoluteFill style={{ background: `radial-gradient(ellipse 32% 6% at ${(PUNTO.x / 1080) * 100}% ${(PUNTO.y / 1920) * 100}%, rgba(255,231,176,${0.35 * marca * (1 - apaga * 0.5)}) 0%, rgba(255,231,176,0) 100%)`, mixBlendMode: "screen" }} />
+    </AbsoluteFill>
+  );
+};
+
+/** Las palabras «de película» se elevan y se convierten en la caligrafía del título. */
+const Transformacion: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const a = Math.round(TRANSFORMACION.aparece * fps);
+  const v = Math.round(TRANSFORMACION.viaja * fps);
+  const t = Math.round(TITULO.entra * fps);
+  if (frame < a - 1 || frame > t + 6) return null;
+  const nace = interpolate(frame, [a, a + 8], [0, 1], clamp);
+  const m = interpolate(frame, [v, t], [0, 1], { ...clamp, easing: Easing.bezier(0.55, 0, 0.25, 1) });
+  const sale = interpolate(frame, [t, t + 6], [1, 0], clamp);
+  const yBase = 1150;
+  const ySans = interpolate(m, [0, 1], [PUNTO.y + TAM_PALABRAS * 0.36, yBase]);
+  const sansO = interpolate(m, [0.15, 0.55], [1, 0], clamp) * nace;
+  const scriptO = interpolate(m, [0.3, 0.75], [0, 1], clamp);
+  const yScript = interpolate(m, [0, 1], [ySans, yBase]);
+  const brillo = Math.sin(Math.PI * m);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: sale }}>
+      <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <linearGradient id="oroTrans" x1="0" y1="0" x2="1" y2="0.3">
+            <stop offset="0" stopColor={ORO.profundo} />
+            <stop offset="0.5" stopColor="#FFF6DF" />
+            <stop offset="1" stopColor={ORO.medio} />
+          </linearGradient>
+          <filter id="haloTrans" x="-30%" y="-80%" width="160%" height="260%">
+            <feGaussianBlur stdDeviation={6 + brillo * 10} result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g filter="url(#haloTrans)">
+          <text x="540" y={ySans} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={TAM_PALABRAS * (1 + m * 1.3)} fill="url(#oroTrans)" opacity={sansO} style={{ filter: `blur(${m * 6}px)` }}>
+            de película
+          </text>
+          <text x="540" y={yScript} textAnchor="middle" fontFamily={F.caligrafia} fontSize={168 * (0.45 + 0.55 * m)} fill="url(#oroTrans)" stroke={ORO.profundo} strokeWidth={1.4} strokeOpacity={0.8} opacity={scriptO}>
+            de película
+          </text>
+        </g>
+      </svg>
+      {/* Chispas que acompañan la transformación */}
+      {[0, 1, 2, 3].map((k) => {
+        const x = 540 + Math.cos(frame / 6 + k * 1.6) * (180 + k * 30) * (0.4 + m);
+        const y = (ySans + yScript) / 2 - 40 + Math.sin(frame / 7 + k) * 50;
+        return <Estrella key={k} x={x} y={y} tam={20 + k * 8} o={nace * (0.4 + brillo * 0.6) * (k % 2 ? 0.7 : 1)} giro={frame * 2 + k * 30} />;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 /** Ajusta cada corte al acento musical más cercano (±0,6 s). */
 const cortes = (fps: number) =>
   ARCHIVO.map((p, i) => {
     const base = Math.round(p.inicio * fps);
-    if (i === 0 || A.provisional || p.tipo === "recorte") return base;
+    if (i === 0 || A.provisional || p.tipo !== "foto") return base;
     const cerca = A.golpes.filter((g) => Math.abs(g - base) <= fps * 0.6 && g < REVELACION * fps - fps);
     return cerca.length ? cerca.reduce((a, b) => (Math.abs(b - base) < Math.abs(a - base) ? b : a)) : base;
   });
@@ -174,7 +268,7 @@ const IntroArchivo: React.FC = () => {
         const o = interpolate(frame, [desde, desde + fundido], [i === 0 ? 1 : 0, 1], clamp);
         return (
           <Sequence key={i} from={desde} durationInFrames={dur} layout="none">
-            <AbsoluteFill style={{ opacity: o }}>{p.tipo === "foto" ? <FotoAntigua archivo={p.archivo} dur={dur} enfoque={p.enfoque} zoom={p.zoom} deriva={p.deriva} /> : <RecortePrensa p={p} dur={dur} />}</AbsoluteFill>
+            <AbsoluteFill style={{ opacity: o }}>{p.tipo === "foto" ? <FotoAntigua archivo={p.archivo} dur={dur} enfoque={p.enfoque} zoom={p.zoom} deriva={p.deriva} /> : p.tipo === "recorte" ? <RecortePrensa p={p} dur={dur} /> : <PublicacionPelicula p={p} desde={desde} />}</AbsoluteFill>
           </Sequence>
         );
       })}
@@ -486,11 +580,12 @@ const TituloPelicula: React.FC = () => {
         </g>
 
         {/* Una Navidad de película: trazo de luz + relleno */}
+        {/* «de película» llega ya formado desde la publicación (Transformacion) */}
+        <text x="540" y={yCentro + 250} textAnchor="middle" fontFamily={F.caligrafia} fontSize={168} fill="url(#metal)" opacity={interpolate(r, [0, 6], [0, 1], clamp)} filter="url(#brilloTitulo)">
+          de película
+        </text>
         <g clipPath="url(#escritura)" filter="url(#brilloTitulo)">
-          {[
-            { t: "Una Navidad", y: yCentro + 110 },
-            { t: "de película", y: yCentro + 250 },
-          ].map((l) => (
+          {[{ t: "Una Navidad", y: yCentro + 110 }].map((l) => (
             <g key={l.t}>
               <text x="540" y={l.y} textAnchor="middle" fontFamily={F.caligrafia} fontSize={168} fill="none" stroke={ORO.claro} strokeWidth={2.2} strokeDasharray="900" strokeDashoffset={900 * (1 - pEscritura)}>
                 {l.t}
@@ -506,7 +601,6 @@ const TituloPelicula: React.FC = () => {
       {pEscritura > 0 && pEscritura < 1 ? (
         <>
           <Estrella x={xEscritura} y={yCentro + 60 + Math.sin(pEscritura * Math.PI * 6) * 60} tam={60} o={1} giro={frame * 2} />
-          <Estrella x={xEscritura} y={yCentro + 200 + Math.cos(pEscritura * Math.PI * 5) * 50} tam={44} o={0.8} giro={-frame * 2} />
         </>
       ) : null}
       {/* Pequeños destellos que recorren los trazos */}
@@ -615,6 +709,7 @@ export const NavidadDePelicula: React.FC = () => {
       </Sequence>
       <Resplandor />
       <TituloPelicula />
+      <Transformacion />
       <Logo />
       {hayVideo ? (
         <Audio name="Audio original (ópera)" src={staticFile(VIDEO)} volume={(f) => interpolate(f, [fps * (FIN_MUSICA - FUNDIDO_MUSICA), fps * FIN_MUSICA], [1, 0], { ...clamp, easing: Easing.bezier(0.33, 0, 0.67, 1) })} />
