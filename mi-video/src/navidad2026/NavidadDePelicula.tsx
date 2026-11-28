@@ -8,7 +8,7 @@ import { Audio, Video } from "@remotion/media";
 import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { existe } from "../marca/marca";
 import analisis from "./analisis.json";
-import { ARCHIVO, RESERVAS, ENCUADRE, INTENSIDAD_EFECTOS, LOGO_SEGUNDOS, REVELACION, TITULO, VIDEO, type Plano } from "./config";
+import { ARCHIVO, RESERVAS, ENCUADRE, INTENSIDAD_EFECTOS, LOGO_SEGUNDOS, CIERRE_EXTRA, FUNDIDO_MUSICA, FIN_MUSICA, REVELACION, TITULO, VIDEO, type Plano } from "./config";
 
 /* ---------- Estilo ---------- */
 
@@ -26,7 +26,9 @@ const curva = Easing.bezier(0.45, 0, 0.2, 1);
 type Analisis = { fps: number; fotogramas: number; envolvente: number[]; golpes: number[]; luces: { t: number; puntos: { x: number; y: number; b: number }[] }[]; provisional?: boolean };
 const A = analisis as Analisis;
 export const FPS_NAVIDAD = A.fps;
-export const duracionNavidad = A.fotogramas;
+/** Fotogramas del vídeo original; la pieza dura eso más el cierre con el logo. */
+const FIN_VIDEO = A.fotogramas;
+export const duracionNavidad = A.fotogramas + Math.round(CIERRE_EXTRA * A.fps);
 
 /** Intensidad de la música (0–1) en un fotograma. */
 const env = (frame: number) => A.envolvente[Math.max(0, Math.min(A.envolvente.length - 1, frame))] ?? 0.4;
@@ -213,8 +215,6 @@ const Resplandor: React.FC = () => {
 /* ---------- Vídeo original con acabado cinematográfico ---------- */
 
 const VideoOriginal: React.FC = () => {
-  const frame = useCurrentFrame();
-  const e = env(frame);
   if (!hayVideo) {
     return (
       <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, #1B1830 0%, ${NEGRO} 80%)`, alignItems: "center", justifyContent: "flex-end", paddingBottom: 260 }}>
@@ -234,16 +234,8 @@ const VideoOriginal: React.FC = () => {
           <Video src={staticFile(VIDEO)} muted objectFit="cover" style={base} />
         </AbsoluteFill>
       ) : null}
-      {/* Etalonaje: negros profundos, contraste de cine, color original del espectáculo. */}
-      <AbsoluteFill style={{ filter: "contrast(1.14) brightness(0.96) saturate(1.04)" }}>
-        <Video src={staticFile(VIDEO)} muted objectFit={ENCUADRE} style={base} />
-      </AbsoluteFill>
-      {/* Resplandor controlado: solo las luces altas, que respira con la música. */}
-      <AbsoluteFill style={{ mixBlendMode: "screen", opacity: (0.22 + e * 0.2) * INTENSIDAD_EFECTOS, filter: "brightness(0.9) contrast(2.6) blur(22px)" }}>
-        <Video src={staticFile(VIDEO)} muted objectFit={ENCUADRE} style={base} />
-      </AbsoluteFill>
-      {/* Dorados cálidos en medios tonos, sin teñir las luces. */}
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(255,190,110,0.10) 0%, rgba(255,170,80,0.06) 60%, rgba(30,10,0,0.18) 100%)", mixBlendMode: "soft-light" }} />
+      {/* Imagen original, sin corrección de color. */}
+      <Video src={staticFile(VIDEO)} muted objectFit={ENCUADRE} style={base} />
     </AbsoluteFill>
   );
 };
@@ -425,22 +417,6 @@ const DestellosReales: React.FC = () => {
   );
 };
 
-/** Reflejo cálido que acompaña los acentos de la ópera. */
-const PulsoMusical: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  if (frame < (REVELACION + 1) * fps) return null;
-  const g = desdeGolpe(frame);
-  const o = g < fps * 1.2 ? interpolate(g, [0, 3, fps * 1.2], [0, 0.28, 0], clamp) : 0;
-  const barrido = interpolate(g, [0, fps * 1.2], [-400, 1500], clamp);
-  return (
-    <AbsoluteFill style={{ pointerEvents: "none", mixBlendMode: "screen", opacity: o * INTENSIDAD_EFECTOS }}>
-      <AbsoluteFill style={{ background: `radial-gradient(ellipse at 50% 40%, ${ORO.calido} 0%, ${ORO.medio}00 60%)` }} />
-      <div style={{ position: "absolute", top: -200, bottom: -200, left: barrido, width: 160, rotate: "18deg", background: `linear-gradient(90deg, ${ORO.claro}00, ${ORO.claro}AA, ${ORO.claro}00)`, filter: "blur(18px)" }} />
-    </AbsoluteFill>
-  );
-};
-
 /* ---------- Título de película ---------- */
 
 const TituloPelicula: React.FC = () => {
@@ -548,21 +524,67 @@ const TituloPelicula: React.FC = () => {
 
 /* ---------- Cierre ---------- */
 
+/** Cierre: al apagarse las luces, el logo aparece con un destello navideño. */
 const Logo: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
-  const desde = durationInFrames - Math.round(LOGO_SEGUNDOS * fps);
+  const desde = FIN_VIDEO - Math.round(LOGO_SEGUNDOS * fps);
   if (frame < desde) return null;
-  const p = interpolate(frame, [desde, desde + fps], [0, 1], { ...clamp, easing: curva });
-  const destello = interpolate(frame, [desde + fps * 0.5, desde + fps * 1.6], [0, 1], clamp);
-  const fin = interpolate(frame, [durationInFrames - fps * 0.6, durationInFrames], [1, 0], clamp);
+  const r = frame - desde;
+  const velo = interpolate(r, [0, fps * 1.6], [0, 0.82], { ...clamp, easing: curva });
+  const p = interpolate(r, [fps * 0.5, fps * 1.7], [0, 1], { ...clamp, easing: Easing.bezier(0.16, 1, 0.3, 1) });
+  // La estrella llega en arco desde arriba a la izquierda y estalla junto al logo.
+  const viaje = interpolate(r, [0, fps * 1.1], [0, 1], { ...clamp, easing: Easing.bezier(0.3, 0, 0.2, 1) });
+  const [sx, sy] = bezier(viaje, [
+    [-80, 420],
+    [300, 380],
+    [700, 640],
+    [800, 865],
+  ]);
+  const estallido = interpolate(r, [fps * 1.05, fps * 2.2], [0, 1], { ...clamp, easing: Easing.bezier(0.1, 0.8, 0.3, 1) });
+  const halo = interpolate(r, [fps * 1.0, fps * 1.3, fps * 3], [0, 1, 0.35], clamp);
+  const fin = interpolate(frame, [durationInFrames - fps * 0.5, durationInFrames - 1], [1, 0], clamp);
   return (
     <AbsoluteFill style={{ pointerEvents: "none", opacity: fin }}>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(3,3,8,0) 60%, rgba(3,3,8,${0.55 * p}) 100%)` }} />
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1420, display: "flex", justifyContent: "center", opacity: p, translate: `0px ${(1 - p) * 20}px` }}>
-        <Img src={staticFile("marca/logo.png")} style={{ width: 380, filter: `drop-shadow(0 0 ${12 * p}px rgba(255,231,176,0.5))` }} />
+      <AbsoluteFill style={{ backgroundColor: NEGRO, opacity: velo }} />
+      <AbsoluteFill style={{ background: `radial-gradient(circle at 50% 47%, rgba(255,231,176,${0.22 * halo}) 0%, rgba(217,183,110,${0.08 * halo}) 30%, rgba(0,0,0,0) 55%)` }} />
+      {/* Estela de la estrella */}
+      {viaje < 1
+        ? Array.from({ length: 16 }).map((_, k) => {
+            const t = Math.max(0, viaje - k * 0.025);
+            const [x, y] = bezier(t, [
+              [-80, 420],
+              [300, 380],
+              [700, 640],
+              [800, 865],
+            ]);
+            const tam = 9 - k * 0.45;
+            return <div key={k} style={{ position: "absolute", left: x - tam, top: y - tam, width: tam * 2, height: tam * 2, borderRadius: "50%", background: `radial-gradient(circle, ${ORO.claro} 0%, ${ORO.medio}00 70%)`, opacity: (1 - k / 16) * 0.9 }} />;
+          })
+        : null}
+      <Estrella x={sx} y={sy} tam={70 + Math.sin(Math.PI * Math.min(1, estallido * 1.4)) * 90} o={viaje < 1 ? 1 : interpolate(estallido, [0, 1], [1, 0.55])} giro={frame * 1.5} />
+      {/* Estallido de chispas */}
+      {estallido > 0 && estallido < 1
+        ? Array.from({ length: 18 }).map((_, k) => {
+            const ang = (k / 18) * Math.PI * 2 + random(`cs${k}`) * 0.3;
+            const dist = (60 + random(`cd${k}`) * 160) * estallido;
+            const tam = 3 + random(`ct${k}`) * 5;
+            return <div key={k} style={{ position: "absolute", left: 800 + Math.cos(ang) * dist - tam, top: 865 + Math.sin(ang) * dist + estallido * 30 - tam, width: tam * 2, height: tam * 2, borderRadius: "50%", background: `radial-gradient(circle, #FFFFFF 0%, ${ORO.calido}CC 45%, ${ORO.medio}00 75%)`, opacity: 1 - estallido }} />;
+          })
+        : null}
+      {/* Logo */}
+      <div style={{ position: "absolute", left: 0, right: 0, top: 880, display: "flex", justifyContent: "center", opacity: p, scale: 0.94 + p * 0.06, filter: `blur(${(1 - p) * 10}px)` }}>
+        <Img src={staticFile("marca/logo.png")} style={{ width: 560, filter: `drop-shadow(0 0 ${18 * halo}px rgba(255,231,176,0.55))` }} />
       </div>
-      {destello > 0 && destello < 1 ? <Estrella x={350 + destello * 380} y={1452} tam={48} o={Math.sin(Math.PI * destello)} giro={frame * 3} /> : null}
+      {/* Brillos que titilan alrededor */}
+      {Array.from({ length: 7 }).map((_, k) => {
+        const inicio = fps * (1.6 + k * 0.22);
+        if (r < inicio) return null;
+        const fase = ((r - inicio) % Math.round(fps * 1.3)) / (fps * 1.3);
+        const x = 230 + random(`lx${k}`) * 620;
+        const y = 820 + random(`ly${k}`) * 260;
+        return <Estrella key={k} x={x} y={y} tam={16 + (k % 3) * 8} o={Math.sin(Math.PI * fase) * 0.85} giro={k * 25} />;
+      })}
     </AbsoluteFill>
   );
 };
@@ -570,6 +592,7 @@ const Logo: React.FC = () => {
 /* ---------- Composición ---------- */
 
 export const NavidadDePelicula: React.FC = () => {
+  const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const r = Math.round(REVELACION * fps);
   return (
@@ -583,18 +606,19 @@ export const NavidadDePelicula: React.FC = () => {
         <IntroArchivo />
       </Sequence>
       <Sequence name="Magia">
-        <Suspendidas />
-        <HilosDeLuz />
-        <PolvoDorado />
-        <DestellosReales />
-        <PulsoMusical />
+        <AbsoluteFill style={{ opacity: interpolate(frame, [FIN_VIDEO - fps * (LOGO_SEGUNDOS + 0.5), FIN_VIDEO - fps * (LOGO_SEGUNDOS - 1)], [1, 0], clamp) }}>
+          <Suspendidas />
+          <HilosDeLuz />
+          <PolvoDorado />
+          <DestellosReales />
+        </AbsoluteFill>
       </Sequence>
       <Resplandor />
       <TituloPelicula />
       <Logo />
-      <Grano fuerza={0.05} />
-      <Vineta fuerza={0.45} />
-      {hayVideo ? <Audio name="Audio original (ópera)" src={staticFile(VIDEO)} /> : null}
+      {hayVideo ? (
+        <Audio name="Audio original (ópera)" src={staticFile(VIDEO)} volume={(f) => interpolate(f, [fps * (FIN_MUSICA - FUNDIDO_MUSICA), fps * FIN_MUSICA], [1, 0], { ...clamp, easing: Easing.bezier(0.33, 0, 0.67, 1) })} />
+      ) : null}
     </AbsoluteFill>
   );
 };

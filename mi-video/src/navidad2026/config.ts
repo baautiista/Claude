@@ -19,8 +19,17 @@ export const REVELACION = 12.2;
 /** Tiempos del título (segundos): aparece con la revelación y se va suavemente. */
 export const TITULO = { entra: 12.5, sale: 17.4 } as const;
 
-/** Segundos finales con el logotipo. */
-export const LOGO_SEGUNDOS = 2.8;
+/** El logo entra estos segundos antes de que acabe el vídeo (cuando se apagan las luces). */
+export const LOGO_SEGUNDOS = 3.2;
+/** Segundos que el logo se queda en pantalla después de terminar el vídeo. */
+export const CIERRE_EXTRA = 1.2;
+/**
+ * La música se desvanece durante FUNDIDO_MUSICA segundos y termina en FIN_MUSICA.
+ * En la grabación el sonido se corta en seco en el 26,3 s (las luces se apagan después),
+ * así que el fundido acaba justo antes para que no se note el corte.
+ */
+export const FUNDIDO_MUSICA = 3.2;
+export const FIN_MUSICA = 26.2;
 
 /** Intensidad general de los efectos (0–1). 1 = la propuesta; bájalo si molestan. */
 export const INTENSIDAD_EFECTOS = 1;
