@@ -81,6 +81,12 @@ export const Defs: React.FC<{ readonly semilla?: number }> = ({ semilla = 3 }) =
     <pattern id="ladrillo" width="40" height="20" patternUnits="userSpaceOnUse">
       <path d="M0 0H40M0 10H40M10 0V10M30 10V20" stroke={P.tinta} strokeOpacity="0.18" strokeWidth="1.5" fill="none" />
     </pattern>
+    <filter id="sepiaF">
+      <feColorMatrix type="matrix" values="0.39 0.77 0.19 0 0  0.35 0.69 0.17 0 0  0.27 0.53 0.13 0 0  0 0 0 1 0" />
+    </filter>
+    <filter id="frio">
+      <feColorMatrix type="saturate" values="0.35" />
+    </filter>
     <linearGradient id="cieloDia" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stopColor="#8CC7DF" />
       <stop offset="1" stopColor="#E9E2CC" />
