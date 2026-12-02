@@ -119,7 +119,7 @@ export const TodoLoQueSeLeOlvidoRobar: React.FC = () => {
     const s = f / fps;
     const base = interpolate(
       s,
-      [0, 0.6, ini("tren") + 1.8, ini("autovia") - 0.3, ini("verja") + 9.8, fin("verja") - 0.2, fin("estigma"), nadie - 0.5, nadie - 0.1, fin("nadie") - 1.2, ini("verdadera") + 4.8, ini("verdadera") + 5.8, fin("sonrisa") - 2, fin("sonrisa")],
+      [0, 0.6, ini("tren") + 1.8, ini("autovia") - 0.3, fin("verja") - 2.4, fin("verja") - 0.2, fin("estigma"), nadie - 0.5, nadie - 0.1, fin("nadie") - 1.2, ini("verdadera") + 4.8, ini("verdadera") + 5.8, fin("sonrisa") - 2, fin("sonrisa")],
       [0, 0.42, 0.42, 0.34, 0.34, 0.55, 0.34, 0.25, 0, 0, 0.42, 0.7, 0.62, 0],
       clamp,
     );

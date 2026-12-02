@@ -93,31 +93,50 @@ export const ESCENAS: readonly EscenaGuion<EscenaId>[] = [
 
 export const PRONUNCIACION: Record<string, string> = { "19": "diecinueve" };
 
-/** Pausas tras las frases importantes. */
+/** Pausas tras las frases importantes (en el audio antes de acelerar). */
 export const PAUSAS_ENTRE_FRASES: Record<string, number> = {
-  gancho: 0.55,
-  suelo: 0.5,
-  fondeaderos: 0.45,
-  frontera: 0.45,
-  verja: 0.9,
-  oportunidades: 0.45,
-  eventos: 0.5,
-  estigma: 0.5,
+  gancho: 0.45,
+  suelo: 0.35,
+  fondeaderos: 0.35,
+  frontera: 0.35,
+  verja: 0.8,
+  oportunidades: 0.35,
+  eventos: 0.4,
+  estigma: 0.4,
 };
 
-/** Las escenas duran al menos esto (se añade silencio): la animación necesita su tiempo. */
+/** Duración mínima de escena (en el audio antes de acelerar: se divide por TEMPO). */
 export const DURACION_MINIMA_ESCENA: Record<string, number> = {
-  gancho: 11,
-  tren: 6.5,
-  autovia: 7.5,
-  suelo: 10,
-  verja: 13.5,
-  oportunidades: 11,
-  privilegiados: 8,
-  nadie: 5.5,
-  verdadera: 13,
-  sonrisa: 10,
+  gancho: 10,
+  tren: 5.5,
+  autovia: 6.5,
+  suelo: 8,
+  verja: 11,
+  oportunidades: 8,
+  privilegiados: 7,
+  nadie: 4.8,
+  verdadera: 9.5,
+  sonrisa: 8.5,
 };
 
-/** Voz habitual (andaluza), natural; algo de expresividad para la ironía. */
-export const AJUSTES_VOZ = { speed: 1.04, stability: 0.42, style: 0.35 };
+/** Voz habitual con el modelo expresivo: cada escena con su intención. */
+export const MODELO_VOZ = "eleven_v3";
+export const ETIQUETAS_VOZ: Record<string, string> = {
+  gancho: "[sarcastic]",
+  tren: "[ironic]",
+  autovia: "[ironic]",
+  suelo: "[critical]",
+  fondeaderos: "[indignant]",
+  frontera: "[explaining, firmly]",
+  verja: "[serious, solemn]",
+  oportunidades: "[reflective]",
+  eventos: "[ironic]",
+  estigma: "[firmly]",
+  privilegiados: "[sarcastic]",
+  nadie: "[serious, slowly]",
+  verdadera: "[warmly]",
+  sonrisa: "[warmly, smiling]",
+};
+export const AJUSTES_VOZ = { stability: 0.5 };
+/** Más ritmo sin cambiar el tono de la voz. */
+export const TEMPO = 1.27;

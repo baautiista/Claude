@@ -35,6 +35,12 @@ const config = (await import(`../src/${proyecto}/config.ts`)) as {
   AJUSTES_VOZ?: Record<string, number | boolean>;
   /** Duración mínima (s) de una escena: alarga el silencio tras su última frase (p. ej. para que quepa un vídeo entero). */
   DURACION_MINIMA_ESCENA?: Record<string, number>;
+  /** Modelo de ElevenLabs (p. ej. "eleven_v3", más expresivo). */
+  MODELO_VOZ?: string;
+  /** Indicaciones de interpretación por escena para eleven_v3 (p. ej. "[sarcastic]"); no se leen ni cuentan como palabras. */
+  ETIQUETAS_VOZ?: Record<string, string>;
+  /** Acelera (o frena) la locución final sin cambiar el tono (atempo) y ajusta los tiempos. */
+  TEMPO?: number;
 };
 const PAUSAS = config.PAUSAS_ENTRE_FRASES ?? {};
 const MINIMAS = config.DURACION_MINIMA_ESCENA ?? {};
@@ -72,6 +78,8 @@ let texto = "";
 for (const escena of ESCENAS) {
   if (texto.length > 0) texto += " ";
   rangos[escena.id] = [];
+  const etiqueta = config.ETIQUETAS_VOZ?.[escena.id];
+  if (etiqueta) texto += `${etiqueta} `;
   escena.frases.forEach((f, k) => {
     if (k > 0) texto += " ";
     const original = typeof f === "string" ? f : f.texto;
@@ -95,9 +103,12 @@ console.log(`Generando locución (${texto.length} caracteres) con la voz ${voz}�
 const url = `https://api.elevenlabs.io/v1/text-to-speech/${voz}/with-timestamps?output_format=mp3_44100_128`;
 const cuerpo = JSON.stringify({
   text: texto,
-  model_id: ELEVENLABS.modelo,
+  model_id: config.MODELO_VOZ ?? ELEVENLABS.modelo,
   language_code: "es",
-  voice_settings: { ...ELEVENLABS.ajustes, ...(config.AJUSTES_VOZ ?? {}) },
+  voice_settings:
+    config.MODELO_VOZ === "eleven_v3"
+      ? { stability: 0.5, similarity_boost: 0.75, use_speaker_boost: true, ...(config.AJUSTES_VOZ ?? {}) }
+      : { ...ELEVENLABS.ajustes, ...(config.AJUSTES_VOZ ?? {}) },
 });
 
 const conCurl = () =>
@@ -244,8 +255,22 @@ execFileSync(
   { stdio: "inherit" },
 );
 
+const TEMPO = config.TEMPO ?? 1;
+let final = recortado;
+if (TEMPO !== 1) {
+  final = join(tmp, "tempo.mp3");
+  execFileSync("npx", ["remotion", "ffmpeg", "-y", "-loglevel", "error", "-i", recortado, "-filter:a", `atempo=${TEMPO}`, "-b:a", "192k", final], { stdio: "inherit" });
+  for (const frase of todas) {
+    frase.inicio /= TEMPO;
+    frase.fin /= TEMPO;
+    for (const p of frase.palabras) {
+      p.inicio /= TEMPO;
+      p.fin /= TEMPO;
+    }
+  }
+}
 mkdirSync(`public/${proyecto}`, { recursive: true });
-writeFileSync(`public/${proyecto}/locucion.mp3`, readFileSync(recortado));
+writeFileSync(`public/${proyecto}/locucion.mp3`, readFileSync(final));
 writeFileSync(
   `src/${proyecto}/locucion-tiempos.json`,
   JSON.stringify({ voz, frases: tiempos }, null, 2) + "\n",
@@ -253,6 +278,6 @@ writeFileSync(
 
 const duracionVoz = segmentos.reduce((a, t) => a + (t.tipo === "audio" ? t.fin - t.inicio : t.dur), 0);
 console.log(`Pausas ajustadas: ${segmentos.length - 1}`);
-const duracion = duracionVoz + ELEVENLABS.colaFinal;
+const duracion = duracionVoz / (config.TEMPO ?? 1) + ELEVENLABS.colaFinal;
 console.log(`Listo: public/${proyecto}/locucion.mp3 (${duracion.toFixed(1)} s con la cola final)`);
 console.log(`Tiempos guardados en src/${proyecto}/locucion-tiempos.json`);
