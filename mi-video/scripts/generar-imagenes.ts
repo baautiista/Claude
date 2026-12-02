@@ -9,7 +9,8 @@
  * (public/robar/ia/personaje.png) para que sea siempre el mismo personaje.
  * La clave la inyecta el proxy (host fal.run); las imágenes vuelven en la respuesta (sync_mode).
  */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 
 const carpeta = process.argv[2] ?? "robar";
 const lote = process.argv[3] ?? "conceptos";
@@ -20,15 +21,17 @@ mkdirSync(salida, { recursive: true });
 type Pieza = { id: string; prompt: string; formato?: "9:16" | "16:9" | "1:1" | "21:9"; conPersonaje?: boolean };
 const config = JSON.parse(readFileSync(`src/${carpeta}/prompts.json`, "utf8")) as { estilo: string; personaje: string; lotes: Record<string, Pieza[]> };
 
+/** Llamada con curl (respeta el proxy del entorno, que inyecta la clave). */
 const llamar = async (modelo: string, cuerpo: Record<string, unknown>) => {
-  const r = await fetch(`https://fal.run/${modelo}`, {
-    method: "POST",
-    headers: { Authorization: "Key proxy-injected", "Content-Type": "application/json" },
-    body: JSON.stringify({ ...cuerpo, sync_mode: true, num_images: 1, output_format: "png", safety_tolerance: "2" }),
-  });
-  const texto = await r.text();
-  if (!r.ok) throw new Error(`${r.status} ${texto.slice(0, 300)}`);
-  const json = JSON.parse(texto) as { images: { url: string }[] };
+  const tmp = `${salida}/.peticion.json`;
+  writeFileSync(tmp, JSON.stringify({ ...cuerpo, sync_mode: true, num_images: 1, output_format: "png", safety_tolerance: "2" }));
+  const texto = execFileSync("curl", ["-s", "-m", "400", "-X", "POST", `https://fal.run/${modelo}`, "-H", "Authorization: Key proxy-injected", "-H", "Content-Type: application/json", "--data-binary", `@${tmp}`, "-w", "\n%{http_code}"], { maxBuffer: 1 << 30 }).toString();
+  unlinkSync(tmp);
+  const corte = texto.lastIndexOf("\n");
+  const codigo = texto.slice(corte + 1);
+  const cuerpoR = texto.slice(0, corte);
+  if (codigo !== "200") throw new Error(`${codigo} ${cuerpoR.slice(0, 300)}`);
+  const json = JSON.parse(cuerpoR) as { images: { url: string }[] };
   return json.images[0].url;
 };
 
@@ -36,8 +39,7 @@ const guardar = async (url: string, archivo: string) => {
   if (url.startsWith("data:")) {
     writeFileSync(archivo, Buffer.from(url.split(",")[1], "base64"));
   } else {
-    const r = await fetch(url);
-    writeFileSync(archivo, Buffer.from(await r.arrayBuffer()));
+    execFileSync("curl", ["-s", "-m", "200", "-o", archivo, url]);
   }
 };
 
