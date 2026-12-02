@@ -1,0 +1,43 @@
+{
+  "estilo": "Art direction: frame from a European auteur 2D animated short film. Painterly gouache and digital painting, high-end editorial illustration (The New Yorker / The Economist), cinematic concept art, mid-century Mediterranean travel poster sensibility, subtle risograph grain and visible paper texture integrated in the painting, organic brush strokes, atmospheric lighting, soft cast shadows, clear foreground / midground / background depth, intentional composition. Palette anchored on electric blue #1F5EFF, deep navy #061E5C, warm white #F7F3E8, ink black #171717, paper cream #E8DFC8, Mediterranean blue #71B8D5, terracotta #C66A49, warm yellow #EABF59, with a few small accents of lime green #C7EF00. Expressive, stylised but human characters, natural hands, clothes with folds. Not childish, not 3D, not plastic, no generic stock illustration, no text, no letters, no logos, no watermark.",
+  "personaje": "a charismatic man from La Línea de la Concepción (Andalusia, Spain) in his early fifties, warm tan skin, curly black hair greying at the temples, thick expressive eyebrows, generous nose, bushy black moustache, kind tired eyes, slightly rounded build, electric blue short-sleeved polo shirt with white collar, cream chino trousers with folds, terracotta canvas sneakers, carrying a huge empty cloth sack made of heavy cream canvas with terracotta and blue market stripes, a sewn yellow patch, wrinkles, weight and a drawstring.",
+  "lotes": {
+    "personaje": [
+      {
+        "id": "personaje",
+        "formato": "16:9",
+        "prompt": "Character model sheet of the protagonist on a plain warm paper background: full body turnaround (front, three-quarter, side, back) plus four facial expressions (bewildered, sad, sarcastic smile, warm genuine smile) and two hand studies holding the empty sack open and closed. Same character in every view, consistent proportions, painterly gouache rendering, soft shadows."
+      }
+    ],
+    "conceptos": [
+      {
+        "id": "concepto-1-gancho",
+        "conPersonaje": true,
+        "prompt": "Opening shot, saturated satirical energy: on a sunny street of La Línea de la Concepción (low 4–6 storey cream, ochre and terracotta apartment blocks with iron balconies, awnings, palm trees) the protagonist stands in the centre holding open his huge cloth sack and looks inside, puzzled: it is completely empty. Behind him, dominating the sky, the Rock of Gibraltar seen from the north, with its real silhouette: steep western flank, sheer white limestone north face with vertical ridges, green scrub along the ridge, antennas on the summit. Dramatic low camera angle, strong light, large empty electric-blue sky area in the upper third reserved for a title."
+      },
+      {
+        "id": "concepto-2-tren",
+        "conPersonaje": true,
+        "prompt": "Melancholic satire: an imaginary railway platform at the edge of La Línea at dusk. The protagonist sits alone on a weathered bench next to a dark grey station sign with a blank plate, his empty sack beside him, cobwebs on the bench, weeds growing between rusty tracks that end abruptly at a buffer stop in the sand. A big platform clock above. Long shadows, cold blue light turning to night, the Rock of Gibraltar faint in the distance. Wide composition with forced perspective along the tracks."
+      },
+      {
+        "id": "concepto-3-fondeaderos",
+        "conPersonaje": true,
+        "prompt": "Levante beach of La Línea de la Concepción, looking south: dunes with sparse vegetation and a hexagonal terracotta lifeguard tower in the foreground, calm sea with gentle waves, several huge anchored oil tankers and bulk carriers dwarfing the coast, the Rock of Gibraltar in soft morning haze on the right. Golden coins fly in long arcs from the ships towards the far horizon, passing high above the protagonist who stands on the sand holding his empty sack open towards the sky, hopeful. Atmospheric perspective, reflections on the water."
+      },
+      {
+        "id": "concepto-4-verja-1969",
+        "prompt": "1969 historical recreation, sepia and ink black on aged yellowed paper, halftone print texture, old documentary film look with scratches: a tall wrought-iron border gate (the Verja between La Línea and Gibraltar) closed, seen from the Spanish side; a row of women, men and children seen from behind holding the bars and looking towards the empty road on the other side, the Rock of Gibraltar looming above. Grave, silent, emotional mood. Painterly recreation, clearly an illustration, not a photograph."
+      },
+      {
+        "id": "concepto-5-estigma",
+        "prompt": "Surreal editorial metaphor: the skyline of La Línea de la Concepción (low apartment blocks, the white and ochre bell gable of the church of the Plaza de la Iglesia, palm trees, the Rock behind) half covered by huge dark crumpled newspaper sheets with illegible grey text and stamped labels; a giant painted hand tears one sheet away, revealing underneath a colourful, sunlit street full of life: families, students, an elderly couple, a fisherman with a net, a shopkeeper under an awning, young people with a laptop, an artist. Contrast of cold grey paper and warm colour."
+      },
+      {
+        "id": "concepto-6-final",
+        "conPersonaje": true,
+        "prompt": "Emotional finale at golden-hour sunset on the seafront promenade of La Línea de la Concepción: the protagonist, warmly smiling, his empty sack resting at his feet, shakes hands with a young visitor carrying a backpack and a suitcase who smiles back. Behind them the bay glows gold and pink, small white fishing boats of La Atunara, neighbours walking and chatting, palm trees, and the Rock of Gibraltar silhouetted against the setting sun with reflections on the sea. Warm, luminous, proud and tender Mediterranean animated-film atmosphere."
+      }
+    ]
+  }
+}
