@@ -21,7 +21,6 @@ const C = { azul: "#1F5EFF", oscuro: "#061E5C", blanco: "#FFFFFF", morado: "#7B3
 const T = { titular: FR.titular, cond: FR.condensada, texto: "Inter" } as const;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const p01 = (f: number, a: number, b: number) => interpolate(f, [a, b], [0, 1], clamp);
-const VIDEO = "pleno/pleno.mp4";
 
 /* ---------- Tiempos de la locución ---------- */
 
@@ -122,15 +121,16 @@ const PlanoPleno: React.FC<{ readonly desde: number; readonly quien: Quien; read
   const frame = useCurrentFrame();
   const z = interpolate(frame, [0, dur], [1.02, zoom], clamp);
   const origen = quien === "susana" ? "70% 42%" : quien === "franco" ? "50% 38%" : "50% 50%";
-  const trim = Math.round(desde * 30);
+  // fragmento ya recortado con FFmpeg (public/pleno/cortes/<décimas>.mp4): decodificación rápida
+  const src = `pleno/cortes/${Math.round(desde * 10)}.mp4`;
   return (
     <AbsoluteFill style={{ backgroundColor: C.negro }}>
       <AbsoluteFill style={{ filter: "blur(34px) brightness(0.45) saturate(1.2)", scale: 1.25 }}>
-        <Video src={staticFile(VIDEO)} trimBefore={trim} muted objectFit="cover" style={{ width: "100%", height: "100%" }} />
+        <Video src={staticFile(src)} muted objectFit="cover" style={{ width: "100%", height: "100%" }} />
       </AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 560, height: 608, overflow: "hidden", boxShadow: "0 30px 80px rgba(0,0,0,0.6)" }}>
         <div style={{ width: "100%", height: "100%", scale: z, transformOrigin: origen }}>
-          <Video src={staticFile(VIDEO)} trimBefore={trim} muted={mudo} objectFit="cover" style={{ width: "100%", height: "100%" }} />
+          <Video src={staticFile(src)} muted={mudo} objectFit="cover" style={{ width: "100%", height: "100%" }} />
         </div>
         <div style={{ position: "absolute", top: 18, right: 18, fontFamily: T.cond, fontWeight: 700, fontSize: 24, color: C.blanco, backgroundColor: "rgba(5,6,10,0.55)", padding: "3px 10px", letterSpacing: 1 }}>PLENO · 3 DIC 2026</div>
       </div>
@@ -639,7 +639,7 @@ export const PlenoGibraltar: React.FC = () => {
                 <>
                   <VisualVoz visual={c.visual} dur={c.dur} />
                   <Sequence layout="none">
-                    <Audio src={staticFile(VIDEO)} trimBefore={Math.round(c.a * 30)} />
+                    <Audio src={staticFile(`pleno/cortes/${Math.round(c.a * 10)}.mp4`)} />
                   </Sequence>
                 </>
               ) : (
