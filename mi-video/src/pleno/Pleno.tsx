@@ -61,42 +61,39 @@ type Pieza =
 const MONTAJE: readonly Pieza[] = [
   { tipo: "voz", id: "n1", visual: "teaser" },
   { tipo: "clip", a: 1213.0, b: 1217.7, quien: "franco", zoom: 1.35 },
-  { tipo: "pausa", dur: 4.4, visual: "titulo" },
+  { tipo: "pausa", dur: 2.4, visual: "titulo" },
   { tipo: "voz", id: "n2", visual: "votos" },
   { tipo: "voz", id: "n3", visual: "francoBroll" },
-  { tipo: "clip", a: 45.4, b: 51.95, quien: "franco" },
-  { tipo: "clip", a: 71.3, b: 76.7, quien: "franco", rotulo: "EL PP SE ABSTIENE EN LA VOTACIÓN DE URGENCIA" },
+  { tipo: "clip", a: 72.5, b: 76.7, quien: "franco", rotulo: "EL PP SE ABSTIENE EN LA VOTACIÓN DE URGENCIA" },
   { tipo: "voz", id: "n4", visual: "susanaBroll" },
-  { tipo: "clip", a: 620.25, b: 626.2, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
-  { tipo: "clip", a: 692.1, b: 694.8, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
-  { tipo: "clip", a: 706.35, b: 714.6, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
-  { tipo: "clip", a: 784.4, b: 792.9, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
+  { tipo: "clip", a: 620.2, b: 622.15, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
+  { tipo: "clip", a: 713.3, b: 716.3, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
+  { tipo: "clip", a: 787.8, b: 792.9, quien: "susana", rotulo: "EL PP DEFIENDE APLAZAR EL TRATADO PARA REVISARLO" },
   { tipo: "clip", a: 880.0, b: 882.2, quien: "franco", zoom: 1.3 },
-  { tipo: "clip", a: 927.3, b: 939.7, quien: "franco" },
-  { tipo: "voz", id: "n5", visual: "susanaBroll" },
-  { tipo: "clip", a: 958.75, b: 963.2, quien: "franco" },
-  { tipo: "clip", a: 997.6, b: 1003.1, quien: "franco" },
+  { tipo: "clip", a: 937.9, b: 939.7, quien: "franco", zoom: 1.3 },
+  { tipo: "clip", a: 958.7, b: 963.2, quien: "franco" },
+  { tipo: "clip", a: 997.7, b: 1003.1, quien: "franco" },
   { tipo: "voz", id: "n6", visual: "imperfecto" },
   { tipo: "voz", id: "n7", visual: "articulos" },
-  { tipo: "clip", a: 1005.55, b: 1034.3, quien: "sala", zoom: 1.15 },
-  { tipo: "pausa", dur: 2.6, visual: "articulos" },
-  { tipo: "clip", a: 1127.55, b: 1137.6, quien: "franco" },
+  { tipo: "clip", a: 1005.5, b: 1008.75, quien: "franco", zoom: 1.3 },
+  { tipo: "clip", a: 1024.5, b: 1026.2, quien: "sala" },
+  { tipo: "clip", a: 1032.7, b: 1034.35, quien: "franco", zoom: 1.3 },
+  { tipo: "pausa", dur: 1.8, visual: "articulos" },
+  { tipo: "clip", a: 1127.5, b: 1135.1, quien: "franco" },
   { tipo: "voz", id: "n8", visual: "ciudad" },
-  { tipo: "voz", id: "n9", visual: "reivindicaciones" },
-  { tipo: "clip", a: 1171.9, b: 1181.0, quien: "franco", zoom: 1.3 },
-  { tipo: "pausa", dur: 2.4, visual: "conAcuerdo" },
+  { tipo: "clip", a: 1176.15, b: 1181.05, quien: "franco", zoom: 1.3 },
+  { tipo: "pausa", dur: 1.8, visual: "conAcuerdo" },
   { tipo: "voz", id: "n10", visual: "cronologia" },
-  { tipo: "clip", a: 300.15, b: 305.7, quien: "franco" },
-  { tipo: "clip", a: 319.7, b: 326.4, quien: "franco", zoom: 1.3 },
+  { tipo: "clip", a: 319.6, b: 326.45, quien: "franco", zoom: 1.3 },
   { tipo: "voz", id: "n11", visual: "tension" },
-  { tipo: "clip", a: 1186.6, b: 1205.0, quien: "sala" },
-  { tipo: "clip", a: 1213.0, b: 1222.6, quien: "franco", zoom: 1.3 },
-  { tipo: "clip", a: 1225.4, b: 1229.6, quien: "sala" },
-  { tipo: "clip", a: 1245.0, b: 1262.4, quien: "sala", rotulo: "SUSANA GONZÁLEZ ABANDONA EL PLENO" },
+  { tipo: "clip", a: 1186.6, b: 1195.2, quien: "sala" },
+  { tipo: "clip", a: 1200.7, b: 1204.65, quien: "franco", zoom: 1.3 },
+  { tipo: "clip", a: 1221.0, b: 1223.6, quien: "franco", zoom: 1.3 },
+  { tipo: "clip", a: 1246.7, b: 1255.7, quien: "sala", rotulo: "SUSANA GONZÁLEZ ABANDONA EL PLENO" },
   { tipo: "voz", id: "n12", visual: "cierre" },
   { tipo: "clip", a: 1213.0, b: 1217.7, quien: "franco", visual: "recreacion" },
-  { tipo: "pausa", dur: 4.6, visual: "palabras" },
-  { tipo: "pausa", dur: 4.4, visual: "final" },
+  { tipo: "pausa", dur: 3.0, visual: "palabras" },
+  { tipo: "pausa", dur: 3.4, visual: "final" },
 ];
 
 type Colocada = Pieza & { readonly desde: number; readonly dur: number };
@@ -279,7 +276,7 @@ const Votos: React.FC = () => {
       <div style={{ position: "absolute", left: 60, right: 60, top: 230, fontFamily: T.cond, fontWeight: 800, fontSize: 40, color: C.lima, letterSpacing: 2 }}>1 DE DICIEMBRE · PARLAMENTO EUROPEO</div>
       <div style={{ position: "absolute", left: 60, right: 60, top: 290, fontFamily: T.titular, fontSize: 64, lineHeight: 1.05, color: C.blanco }}>Comisiones de Exteriores y Comercio</div>
       {barras.map((b, i) => {
-        const p = interpolate(frame, [20 + i * 10, 50 + i * 10], [0, 1], clamp);
+        const p = interpolate(frame, [8 + i * 6, 30 + i * 6], [0, 1], clamp);
         return (
           <div key={b.t} style={{ position: "absolute", left: 60, top: 520 + i * 190, width: 960 }}>
             <div style={{ height: 110, width: Math.max(8, (b.n / 59) * 820 * p), backgroundColor: b.c, boxShadow: "8px 8px 0 rgba(0,0,0,0.35)" }} />
@@ -288,7 +285,7 @@ const Votos: React.FC = () => {
           </div>
         );
       })}
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1130, opacity: p01(frame, 150, 165), borderTop: `6px solid ${C.lima}`, paddingTop: 18 }}>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 1130, opacity: p01(frame, 120, 132), borderTop: `6px solid ${C.lima}`, paddingTop: 18 }}>
         <div style={{ fontFamily: T.titular, fontSize: 92, color: C.blanco }}>16 DE DICIEMBRE</div>
         <div style={{ fontFamily: T.cond, fontWeight: 700, fontSize: 40, color: C.gris }}>Votación prevista en el Parlamento Europeo</div>
       </div>
@@ -365,7 +362,7 @@ const Reivindicaciones: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: "rgba(6,30,92,0.8)" }} />
       <div style={{ position: "absolute", left: 60, right: 60, top: 220, fontFamily: T.cond, fontWeight: 800, fontSize: 40, color: C.lima, letterSpacing: 2 }}>LO QUE PIDE LA MOCIÓN</div>
       {lista.map((t, i) => {
-        const p = p01(frame, 6 + i * 9, 16 + i * 9);
+        const p = p01(frame, 2 + i * 5, 10 + i * 5);
         return (
           <div key={t} style={{ position: "absolute", left: 60, right: 60, top: 300 + i * 90, display: "flex", alignItems: "center", gap: 20, opacity: p, translate: `${(1 - p) * -60}px 0px` }}>
             <div style={{ width: 22, height: 22, backgroundColor: i % 2 ? C.morado : C.azul, border: "3px solid #fff" }} />
@@ -384,8 +381,8 @@ const ConAcuerdo: React.FC = () => {
       <div style={{ position: "absolute", left: 60, right: 60, top: 620, fontFamily: T.titular, fontSize: 130, lineHeight: 1, color: C.blanco }}>
         <div style={{ opacity: p01(frame, 0, 8) }}>CON UN</div>
         <div style={{ opacity: p01(frame, 4, 12) }}>ACUERDO.</div>
-        <div style={{ opacity: p01(frame, 22, 30), color: C.oscuro }}>NO SIN UN</div>
-        <div style={{ opacity: p01(frame, 26, 34), color: C.oscuro }}>ACUERDO.</div>
+        <div style={{ opacity: p01(frame, 14, 20), color: C.oscuro }}>NO SIN UN</div>
+        <div style={{ opacity: p01(frame, 16, 22), color: C.oscuro }}>ACUERDO.</div>
       </div>
     </Fondo>
   );
@@ -406,7 +403,7 @@ const Cronologia: React.FC = () => {
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,6,10,0.85) 0%, rgba(5,6,10,0.55) 45%, rgba(5,6,10,0) 70%)" }} />
       <div style={{ position: "absolute", left: 100, top: 240, width: 6, height: interpolate(frame, [0, 120], [0, 780], clamp), backgroundColor: C.blanco }} />
       {hitos.map(([a, t], i) => {
-        const p = p01(frame, i * 24, i * 24 + 12);
+        const p = p01(frame, i * 16, i * 16 + 10);
         return (
           <div key={a} style={{ position: "absolute", left: 80, top: 220 + i * 160, display: "flex", alignItems: "center", gap: 28, opacity: p, translate: `${(1 - p) * -40}px 0px` }}>
             <div style={{ width: 46, height: 46, borderRadius: 23, backgroundColor: i === 0 ? C.lima : C.blanco, border: `6px solid ${C.negro}` }} />
@@ -429,12 +426,12 @@ const Titulo: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: "rgba(5,6,10,0.62)" }} />
       <div style={{ position: "absolute", left: 60, right: 60, top: 520, fontFamily: T.titular, fontSize: 118, lineHeight: 0.98, color: C.blanco }}>
         {["LA LÍNEA", "NO PUEDE", "PERMITIRSE", "OTRO 1969"].map((l, i) => (
-          <div key={l} style={{ opacity: p01(frame, 24 + i * 5, 34 + i * 5), color: i === 3 ? C.lima : C.blanco }}>
+          <div key={l} style={{ opacity: p01(frame, 6 + i * 4, 14 + i * 4), color: i === 3 ? C.lima : C.blanco }}>
             {l}
           </div>
         ))}
       </div>
-      <div style={{ position: "absolute", left: 60, right: 60, top: 1020, fontFamily: T.cond, fontWeight: 700, fontSize: 46, lineHeight: 1.15, color: C.gris, opacity: p01(frame, 50, 62) }}>El futuro del acuerdo de Gibraltar desata la tensión en el pleno municipal.</div>
+      <div style={{ position: "absolute", left: 60, right: 60, top: 1020, fontFamily: T.cond, fontWeight: 700, fontSize: 46, lineHeight: 1.15, color: C.gris, opacity: p01(frame, 26, 36) }}>El futuro del acuerdo de Gibraltar desata la tensión en el pleno municipal.</div>
     </AbsoluteFill>
   );
 };
@@ -448,7 +445,7 @@ const Palabras: React.FC = () => {
       <AbsoluteFill style={{ backgroundColor: "rgba(6,30,92,0.6)" }} />
       <div style={{ position: "absolute", left: 60, right: 60, top: 520, fontFamily: T.titular, fontSize: 84, lineHeight: 1.12, color: C.blanco }}>
         {ps.map((p, i) => (
-          <div key={p} style={{ opacity: p01(frame, i * 28, i * 28 + 10), color: i === 3 ? C.lima : C.blanco }}>
+          <div key={p} style={{ opacity: p01(frame, i * 22, i * 22 + 8), color: i === 3 ? C.lima : C.blanco }}>
             {p}
           </div>
         ))}
@@ -480,12 +477,12 @@ const VisualVoz: React.FC<{ readonly visual: Visual; readonly dur: number }> = (
       return (
         <Sucesion
           planos={[
-            { dur: 3.0, el: plano(700, "susana", 3) },
-            { dur: 2.6, el: plano(1022, "franco", 2.6, 1.3) },
-            { dur: 2.8, el: plano(1208, "franco", 2.8, 1.35) },
-            { dur: 3.2, el: plano(1250, "sala", 3.2) },
-            { dur: 4.0, el: <RecreacionVerja /> },
-            { dur: dur - 15.6, el: <CruceIlustrado /> },
+            { dur: dur * 0.17, el: plano(700, "susana", dur * 0.17) },
+            { dur: dur * 0.16, el: plano(1022, "franco", dur * 0.16, 1.3) },
+            { dur: dur * 0.16, el: plano(1208, "franco", dur * 0.16, 1.35) },
+            { dur: dur * 0.17, el: plano(1250, "sala", dur * 0.17) },
+            { dur: dur * 0.16, el: <RecreacionVerja /> },
+            { dur: dur * 0.18, el: <CruceIlustrado /> },
           ]}
         />
       );
@@ -505,10 +502,10 @@ const VisualVoz: React.FC<{ readonly visual: Visual; readonly dur: number }> = (
       return (
         <Sucesion
           planos={[
-            { dur: 3.2, el: <CruceIlustrado /> },
-            { dur: 3.4, el: <Foto src="pleno/comercios.jpg" dur={100} pie="Centro de La Línea" /> },
-            { dur: 3.4, el: <Foto src="pleno/barca-atardecer.jpg" dur={100} pie="Pescadores" dir={-1} /> },
-            { dur: dur - 10, el: <Foto src="pleno/aerea-penon.jpg" dur={aFrames(dur - 10)} pie="La Línea y el Peñón" /> },
+            { dur: 2.2, el: <CruceIlustrado /> },
+            { dur: 2.0, el: <Foto src="pleno/comercios.jpg" dur={60} pie="Centro de La Línea" /> },
+            { dur: 2.0, el: <Foto src="pleno/barca-atardecer.jpg" dur={60} pie="Pescadores" dir={-1} /> },
+            { dur: dur - 6.2, el: <Reivindicaciones /> },
           ]}
         />
       );
@@ -524,10 +521,10 @@ const VisualVoz: React.FC<{ readonly visual: Visual; readonly dur: number }> = (
       return (
         <Sucesion
           planos={[
-            { dur: 4.2, el: <Foto src="pleno/aerea-penon.jpg" dur={130} pie="La Línea y el Peñón" /> },
-            { dur: 3.6, el: <CruceIlustrado /> },
-            { dur: 3.6, el: <Foto src="pleno/barca-atardecer.jpg" dur={110} pie="Pescadores" /> },
-            { dur: dur - 11.4, el: <Foto src="pleno/plaza-iglesia.jpg" dur={aFrames(dur - 11.4)} pie="Centro de La Línea" dir={-1} /> },
+            { dur: dur * 0.3, el: <Foto src="pleno/aerea-penon.jpg" dur={aFrames(dur * 0.3)} pie="La Línea y el Peñón" /> },
+            { dur: dur * 0.25, el: <CruceIlustrado /> },
+            { dur: dur * 0.2, el: <Foto src="pleno/barca-atardecer.jpg" dur={aFrames(dur * 0.2)} pie="Pescadores" /> },
+            { dur: dur * 0.25, el: <Foto src="pleno/plaza-iglesia.jpg" dur={aFrames(dur * 0.25)} pie="Centro de La Línea" dir={-1} /> },
           ]}
         />
       );

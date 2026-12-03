@@ -4,53 +4,36 @@
  */
 import type { EscenaGuion } from "../marca/guion";
 
-export type EscenaId = "n1" | "n2" | "n3" | "n4" | "n5" | "n6" | "n7" | "n8" | "n9" | "n10" | "n11" | "n12";
+export type EscenaId = "n1" | "n2" | "n3" | "n4" | "n6" | "n7" | "n8" | "n10" | "n11" | "n12";
 
 const e = (id: EscenaId, frases: string[]): EscenaGuion<EscenaId> => ({ id, nombre: id, inicio: 0, fin: 1, frases });
 
+/** Locución condensada (versión de 2 minutos y medio): mismos contenidos, menos palabras. */
 export const ESCENAS: readonly EscenaGuion<EscenaId>[] = [
   e("n1", [
-    "El acuerdo de Gibraltar ha provocado este jueves uno de los momentos de mayor tensión del pleno del Ayuntamiento de La Línea.",
-    "El Partido Popular se ha abstenido en la votación de urgencia de una moción en defensa del tratado.",
-    "Una postura que ha provocado un intenso enfrentamiento con el alcalde, Juan Franco, quien ha advertido de las consecuencias que podría tener para la ciudad poner en riesgo el acuerdo.",
+    "El acuerdo de Gibraltar ha provocado este jueves uno de los momentos de mayor tensión del pleno de La Línea.",
+    "El PP se abstuvo en la urgencia de una moción en defensa del tratado y el alcalde, Juan Franco, advirtió de lo que supondría para la ciudad ponerlo en riesgo.",
   ]),
-  e("n2", [
-    "El origen de este debate está en la votación celebrada el pasado 1 de diciembre en las comisiones de Exteriores y Comercio del Parlamento Europeo.",
-    "El acuerdo recibió el respaldo de la mayoría, aunque contó con votos en contra de representantes del Partido Popular y Vox.",
-  ]),
-  e("n3", ["Ante esta situación, Juan Franco llevó por la vía de urgencia una moción al pleno municipal para fijar la posición del Ayuntamiento en defensa del acuerdo y de los intereses de La Línea."]),
-  e("n4", ["A la portavoz del Partido Popular, Susana González, no le pareció un asunto para una moción de urgencia y defendió la petición de Alberto Núñez Feijóo de aplazar el tratado hasta que se produzca el cambio de Gobierno."]),
-  e("n5", ["Otro de los argumentos del debate fue la falta de participación de La Línea durante las negociaciones."]),
-  e("n6", [
-    "El alcalde reconoce las deficiencias del proceso negociador y las cuestiones que todavía están pendientes de resolver.",
-    "Sin embargo, considera que esas carencias deben abordarse mediante el desarrollo del tratado y no poniendo en riesgo su continuidad.",
-  ]),
-  e("n7", ["Durante el debate, Juan Franco pidió a la portavoz popular que concretara qué aspectos del tratado deberían modificarse."]),
+  e("n2", ["El origen: el 1 de diciembre, las comisiones de Exteriores y Comercio del Parlamento Europeo respaldaron el acuerdo, con votos en contra del PP y Vox."]),
+  e("n3", ["Por eso Franco llevó por urgencia una moción en defensa del acuerdo y de los intereses de La Línea."]),
+  e("n4", ["Para la portavoz del PP, Susana González, no era asunto de urgencia. Defendió la petición de Feijóo de aplazar el tratado hasta el cambio de Gobierno."]),
+  e("n6", ["El alcalde reconoce las carencias de la negociación, pero considera que deben resolverse desarrollando el tratado, no poniendo en riesgo su continuidad."]),
+  e("n7", ["Y pidió al PP que concretara qué cambiaría."]),
   e("n8", [
-    "Más allá del enfrentamiento político, el futuro del acuerdo afecta directamente a miles de personas.",
-    "Trabajadores que cruzan diariamente la frontera, empresas que desarrollan su actividad en Gibraltar y familias cuya estabilidad económica depende de las relaciones entre ambos territorios.",
+    "Más allá del choque político, el acuerdo afecta a miles de trabajadores, empresas y familias.",
+    "Sin Verja quedan problemas por resolver, pero su cierre llevaría a la ciudad a un callejón sin salida.",
   ]),
-  e("n9", [
-    "La eliminación de la Verja no ha solucionado todos los problemas de La Línea pero su cierre llevaría a la ciudad a un callejón sin salida.",
-    "Todavía quedan importantes cuestiones laborales, económicas, sociales y medioambientales por resolver.",
-  ]),
-  e("n10", [
-    "Para comprender la preocupación expresada durante el pleno hay que mirar hacia atrás.",
-    "En 1969, el cierre de la Verja separó familias, provocó la pérdida de miles de oportunidades laborales y marcó profundamente el desarrollo económico y social de La Línea.",
-    "Durante años, esta ciudad sufrió las consecuencias de decisiones políticas tomadas lejos de sus calles.",
-    "Una realidad que forma parte de la memoria colectiva de generaciones de linenses.",
-  ]),
-  e("n11", ["El debate fue aumentando de intensidad hasta desembocar en reiteradas llamadas al orden por parte del alcalde."]),
-  e("n12", [
-    "La Línea lleva décadas reclamando que las decisiones sobre Gibraltar tengan en cuenta a quienes viven junto a su frontera.",
-    "La ciudad necesita respuestas para sus trabajadores, sus pensionistas, sus pescadores y sus empresas.",
-    "Necesita inversiones, infraestructuras, oportunidades y garantías para su futuro.",
-  ]),
+  e("n10", ["La Línea ya conoce las consecuencias: en 1969, el cierre de la Verja separó familias y destruyó miles de oportunidades.", "Una herida que forma parte de su memoria colectiva."]),
+  e("n11", ["El debate terminó con reiteradas llamadas al orden."]),
+  e("n12", ["La Línea reclama que las decisiones sobre Gibraltar cuenten con quienes viven junto a su frontera: respuestas para sus trabajadores, pensionistas, pescadores y empresas."]),
 ];
 
 export const PRONUNCIACION: Record<string, string> = { "1": "uno", "1969": "mil novecientos sesenta y nueve", Vox: "Vox" };
 
-export const PAUSAS_ENTRE_FRASES: Record<string, number> = { n1: 0.3, n10: 0.4, n12: 0.35 };
+export const PAUSAS_ENTRE_FRASES: Record<string, number> = { n1: 0.25, n8: 0.25, n10: 0.3 };
 
 /** Voz habitual, tono periodístico natural. */
 export const AJUSTES_VOZ = { speed: 1.2, stability: 0.45, style: 0.25 };
+
+/** Un 10 % más de ritmo sin cambiar el tono de la voz. */
+export const TEMPO = 1.1;
