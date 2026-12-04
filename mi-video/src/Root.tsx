@@ -44,18 +44,24 @@ import { AlumbradoNavidad, duracionAlumbrado } from "./alumbrado/Alumbrado";
 import { MiniaturaAlumbrado } from "./alumbrado/Miniatura";
 import { TodoLoQueSeLeOlvidoRobar, duracionRobar } from "./robar/Robar";
 import { MiniaturaRobar } from "./robar/Miniatura";
+import { CuandoLaLineaLuchoPorAndalucia, duracionAndalucia } from "./andalucia/Andalucia";
+import { MiniaturaAndalucia } from "./andalucia/Miniatura";
 import { PlenoGibraltar, duracionPleno } from "./pleno/Pleno";
 import { NavidadDePelicula, duracionNavidad, FPS_NAVIDAD } from "./navidad2026/NavidadDePelicula";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="Especial-4D">
+        <Composition id="CuandoLaLineaLuchoPorAndalucia" component={CuandoLaLineaLuchoPorAndalucia} durationInFrames={duracionAndalucia} fps={FPS} width={1080} height={1920} />
+        <Still id="Miniatura" component={MiniaturaAndalucia} width={1080} height={1920} />
+      </Folder>
       <Folder name="Pleno">
         <Composition id="PlenoGibraltarOtro1969" component={PlenoGibraltar} durationInFrames={duracionPleno} fps={FPS} width={1080} height={1920} />
       </Folder>
       <Folder name="Opinion-animada">
         <Composition id="TodoLoQueSeLeOlvidoRobar" component={TodoLoQueSeLeOlvidoRobar} durationInFrames={duracionRobar} fps={FPS} width={1080} height={1920} />
-        <Still id="Miniatura" component={MiniaturaRobar} width={1080} height={1920} />
+        <Still id="MiniaturaTodoLoQueSeLeOlvidoRobar" component={MiniaturaRobar} width={1080} height={1920} />
       </Folder>
       <Folder name="Navidad">
         <Composition id="NavidadDePelicula2026" component={NavidadDePelicula} durationInFrames={duracionNavidad} fps={FPS_NAVIDAD} width={1080} height={1920} />
