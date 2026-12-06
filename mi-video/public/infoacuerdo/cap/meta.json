@@ -1,0 +1,83 @@
+{
+ "mapa": {
+  "toque": {
+   "x": 88.5,
+   "y": 129.5
+  }
+ },
+ "doc": {
+  "botonPagina": {
+   "x": 263.84375,
+   "y": 1132.375
+  }
+ },
+ "verif": {
+  "boton": {
+   "x": 70.0703125,
+   "y": 340.96875
+  },
+  "escritos": 23,
+  "total": 63
+ },
+ "chat": {
+  "boton": {
+   "x": 354,
+   "y": 586.40625
+  },
+  "escritos": 17,
+  "total": 62
+ },
+ "simu": {
+  "t1": {
+   "x": 105.25,
+   "y": 214.25
+  },
+  "t2": {
+   "x": 284.75,
+   "y": 464.375
+  },
+  "scroll0": 0
+ },
+ "comp": {
+  "rango": {
+   "min": 0,
+   "max": 100,
+   "v": 50
+  },
+  "pos": {
+   "x": 78.421875,
+   "y": 79.578125,
+   "width": 216.25,
+   "height": 16
+  }
+ },
+ "verif2": {
+  "boton": {
+   "x": 70.0703125,
+   "y": 340.96875
+  },
+  "escritos": 31,
+  "texto": "Con el tratado España renuncia a la soberanía sobre Gibraltar.",
+  "yResultado": 967.96875,
+  "total": 42,
+  "textoResultado": "\nCon el tratado España renuncia a la soberanía sobre Gibraltar.\nLos trabajadores de La Línea cobrarán el paro en España aunque trabajen en Gibraltar.\nEl acuerdo da 500 millones de euros al Campo de Gibraltar.\nLa Guardia Civil hará los controles en la Verja.\nRespaldada por el acuerdo\nContradicha por el acuerdo\nParcialmente correcta\nNecesita contexto\nNo está regulada en el acuerdo\nNo puede verificarse con las fuentes disponibles\n\nContradicha por el acuerdo\n\n«Con el tratado España renuncia a la soberanía sobre Gibraltar.»\nEl acuerdo salvaguarda expresamente la posición jurídica de España y no implica renuncia alguna a la soberanía sobre Gibraltar.\n\nEl artículo 2 establece explícitamente que el acuerdo y sus medidas de aplicación se entienden sin perjuicio de las respectivas posiciones jurídicas de España y del Reino Unido respecto a la soberanía y la jurisdicción. Añade además que no afecta"
+ },
+ "chat2": {
+  "boton": {
+   "x": 354,
+   "y": 586.40625
+  },
+  "escritos": 17,
+  "respuesta": "Close\nGIB IA\n\nRespuestas basadas en el texto del acuerdo, con sus artículos. No sustituye el asesoramiento de un profesional.\n\n¿Qué dicen de los pensionistas?\n\nLO REGULA EL TEXTO\n\nEl acuerdo garantiza la protección social de los pensionistas de España y Gibraltar, asegurando su cobertura sanitaria (prestaciones en especie), el cobro de prestaciones económicas y límites en las retenciones sobre sus pensiones.\n\nEXPLICACIÓN\n\nLos titulares de pensiones de España o de Gibraltar, junto con sus familias, tienen derecho a prestaciones en especie en su lugar de residencia; si la legislación de residencia no las otorgara, se cubrirán a cargo del otro territorio si allí correspondieran (C8, C6). Las prestaciones en metálico son abonadas conforme a las reglas de la institución responsable de la asistencia médica (C2). Asimismo, las retenciones por cotizaciones sobre las pensiones recibidas nunca podrán superar lo que se retendría por la misma cuantía a nivel local (C1). El texto también establece las normas para subsidios de defunción (C3) y la cobertura durante el trámite de solicitud (C5).\n\nEN LA PRÁCTICA\n\nQuien viva en España o Gibraltar cobrando pensión de una o ambas partes mantiene la asistencia médica garantizada para sí y su familia en su país de residencia, no sufrirá retenciones abusivas y sus familiares tendrán derecho a subsidios por fallecimiento.\n\nCONDICIONES, EXCEPCIONES Y PENDIENTES\n\nEl acceso efectivo y la institución que asume los costes dependen del lugar de residencia legal y del cumplimiento previo de los períodos y condiciones de seguro exigidos en la legislación correspondiente.\n\nBASE JURÍDICA\n\nAnexo 36, art. SSCI.22 — Cotizaciones de los titulares de pensiones\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO I — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD ASIMILADAS · PDF pág. 951 · impresa 26\nVer extracto\nAnexo 31, art. SSC.23.1 — Prestaciones en metálico para titulares de pensión\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 1 — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD ASIMILADAS · PDF pág. 861 · impresa 37\nVer extracto\nAnexo 31, art. SSC.35.1 — Abono de prestaciones en caso de fallecimiento del titular de una pensión\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 3 — SUBSIDIOS DE DEFUNCIÓN · PDF pág. 871 · impresa 47\nVer extracto\nAnexo 31, a",
+  "inicioRespuesta": 21,
+  "total": 46
+ },
+ "comp2": {
+  "pos": {
+   "x": 78.421875,
+   "y": 407.578125,
+   "width": 216.25,
+   "height": 16
+  }
+ }
+}

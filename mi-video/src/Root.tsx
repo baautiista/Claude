@@ -46,15 +46,20 @@ import { TodoLoQueSeLeOlvidoRobar, duracionRobar } from "./robar/Robar";
 import { MiniaturaRobar } from "./robar/Miniatura";
 import { CuandoLaLineaLuchoPorAndalucia, duracionAndalucia } from "./andalucia/Andalucia";
 import { MiniaturaAndalucia } from "./andalucia/Miniatura";
+import { DURACION_INFOACUERDO, InfoAcuerdoReel, MiniaturaInfoAcuerdo } from "./infoacuerdo/InfoAcuerdoReel";
 import { PlenoGibraltar, duracionPleno } from "./pleno/Pleno";
 import { NavidadDePelicula, duracionNavidad, FPS_NAVIDAD } from "./navidad2026/NavidadDePelicula";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Folder name="InfoAcuerdo">
+        <Composition id="InfoAcuerdoReel" component={InfoAcuerdoReel} durationInFrames={DURACION_INFOACUERDO} fps={30} width={1080} height={1920} />
+        <Still id="Miniatura" component={MiniaturaInfoAcuerdo} width={1080} height={1920} />
+      </Folder>
       <Folder name="Especial-4D">
         <Composition id="CuandoLaLineaLuchoPorAndalucia" component={CuandoLaLineaLuchoPorAndalucia} durationInFrames={duracionAndalucia} fps={FPS} width={1080} height={1920} />
-        <Still id="Miniatura" component={MiniaturaAndalucia} width={1080} height={1920} />
+        <Still id="MiniaturaCuandoLaLineaLuchoPorAndalucia" component={MiniaturaAndalucia} width={1080} height={1920} />
       </Folder>
       <Folder name="Pleno">
         <Composition id="PlenoGibraltarOtro1969" component={PlenoGibraltar} durationInFrames={duracionPleno} fps={FPS} width={1080} height={1920} />
