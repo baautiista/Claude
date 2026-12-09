@@ -1,0 +1,55 @@
+{
+ "mapa": {
+  "toque": {
+   "x": 88.2,
+   "y": 208
+  }
+ },
+ "doc": {
+  "toque": {
+   "x": 263.8,
+   "y": 244.6
+  },
+  "tras": 15,
+  "total": 25
+ },
+ "verif": {
+  "toque": {
+   "x": 70.1,
+   "y": 486.2
+  },
+  "escritos": 31,
+  "total": 44
+ },
+ "chat": {
+  "toque": {
+   "x": 354,
+   "y": 598.4
+  },
+  "escritos": 17,
+  "espera": 21,
+  "respuesta": "Close\nGIB IA\nCerrar\n\nResponde con el texto del acuerdo y sus artículos. No sustituye a un profesional.\n\n¿Qué dicen de los pensionistas?\n\nLO REGULA EL TEXTO\n\nEl acuerdo garantiza la protección social de los pensionistas de España y Gibraltar, asegurando su cobertura sanitaria (prestaciones en especie), el cobro de prestaciones económicas y límites en las retenciones sobre sus pensiones.\n\nEXPLICACIÓN\n\nLos titulares de pensiones de España o de Gibraltar, junto con sus familias, tienen derecho a prestaciones en especie en su lugar de residencia; si la legislación de residencia no las otorgara, se cubrirán a cargo del otro territorio si allí correspondieran (C8, C6). Las prestaciones en metálico son abonadas conforme a las reglas de la institución responsable de la asistencia médica (C2). Asimismo, las retenciones por cotizaciones sobre las pensiones recibidas nunca podrán superar lo que se retendría por la misma cuantía a nivel local (C1). El texto también establece las normas para subsidios de defunción (C3) y la cobertura durante el trámite de solicitud (C5).\n\nEN LA PRÁCTICA\n\nQuien viva en España o Gibraltar cobrando pensión de una o ambas partes mantiene la asistencia médica garantizada para sí y su familia en su país de residencia, no sufrirá retenciones abusivas y sus familiares tendrán derecho a subsidios por fallecimiento.\n\nCONDICIONES, EXCEPCIONES Y PENDIENTES\n\nEl acceso efectivo y la institución que asume los costes dependen del lugar de residencia legal y del cumplimiento previo de los períodos y condiciones de seguro exigidos en la legislación correspondiente.\n\nBASE JURÍDICA\n\nAnexo 36, art. SSCI.22 — Cotizaciones de los titulares de pensiones\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO I — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD ASIMILADAS · PDF pág. 951 · impresa 26\nVer extracto\nAnexo 31, art. SSC.23.1 — Prestaciones en metálico para titulares de pensión\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 1 — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD ASIMILADAS · PDF pág. 861 · impresa 37\nVer extracto\nAnexo 31, art. SSC.35.1 — Abono de prestaciones en caso de fallecimiento del titular de una pensión\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 3 — SUBSIDIOS DE DEFUNCIÓN · PDF pág. 871 · impresa 47\nVer extracto\nAnexo 31, art. SSC.21.1 — Ausencia de derecho a prestaciones en especie con arreglo a la legislación del lugar de residencia\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 1 — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD ASIMILADAS · PDF pág. 859 · impresa 35\nVer extracto\nAnexo 31, art. SSC.20\nTÍTULO III — DISPOSICIONES PARTICULARES APLICABLES A LAS DISTINTAS CATEGORÍAS DE PRESTACIONES · CAPÍTULO 1 — PRESTACIONES DE ENFERMEDAD, DE MATERNIDAD Y DE PATERNIDAD A",
+  "inicio": 21,
+  "total": 42
+ },
+ "simu": {
+  "t1": {
+   "x": 103.5,
+   "y": 641.4
+  },
+  "t2": {
+   "x": 286.5,
+   "y": 641.4
+  },
+  "yGuia": 1433.359375,
+  "total": 18
+ },
+ "comp": {
+  "pos": {
+   "x": 78.421875,
+   "y": 560.375,
+   "width": 216.25,
+   "height": 16
+  }
+ }
+}
