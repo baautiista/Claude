@@ -1,6 +1,7 @@
 # Quizás el problema no sea Gibraltar — InfoLinense · Opinión
 
-Vídeo de opinión ilustrado y animado (SVG + Remotion), 1080 × 1920, 30 fps, ≈ 1:40.
+Vídeo de opinión ilustrado y animado (SVG + Remotion), 1080 × 1920, 30 fps, ≈ 1:24.
+Versión de ritmo rápido: voz joven de creador de contenido («Gabriel Blanco», ElevenLabs multilingual v2 a velocidad nativa 1,12, ≈ 186 ppm), solo la pregunta final se ralentiza ligeramente; música a ~120 BPM con percusión; tipografía cinética, zooms de golpe y destellos sincronizados con las palabras clave.
 Composiciones (carpeta *Opinion-animada*): `QuizasElProblemaNoEsGibraltar` (con subtítulos),
 `QuizasElProblemaNoEsGibraltarSinSubtitulos` y la portada `Miniatura`.
 
@@ -13,7 +14,7 @@ Composiciones (carpeta *Opinion-animada*): `QuizasElProblemaNoEsGibraltar` (con 
   titulares reales.
 
 ## Archivos
-- `config.ts` — guion literal de la locución por escenas (eleven_v3, voz habitual, sin acelerar).
+- `config.ts` — guion literal de la locución por escenas y ajustes de voz.
 - `estilo.tsx`, `personajes.tsx`, `decorados.tsx` — sistema visual, personajes y escenarios
   (el mapa aéreo de La Línea y Gibraltar usa coordenadas reales simplificadas).
 - `escenas1-3.tsx` — las siete escenas. `Verguenza.tsx` — montaje, subtítulos y mezcla.

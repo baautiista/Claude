@@ -14,7 +14,7 @@ import { EmigrarCadaManana, GrandesPalabras } from "./escenas2";
 import { Lejos, PreguntaFinal, VerjaEnMadrid } from "./escenas3";
 import datos from "./locucion-tiempos.json";
 
-const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 2.4, maxCaracteresSubtitulo: 26 });
+const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 1.6, maxCaracteresSubtitulo: 26 });
 export const duracionVerguenza = tiempos.duracionTotal();
 const S = (escena: EscenaId, frase: number, palabra?: string, mas = 0) => tiempos.segundoDe({ escena, frase, palabra, mas });
 const ini = (id: EscenaId) => tiempos.getEscena(id).inicio;
@@ -94,6 +94,95 @@ const Subtitulos: React.FC<{ readonly captions: Caption[] }> = ({ captions }) =>
   );
 };
 
+/* ---------- Tipografía cinética (palabras contundentes) ---------- */
+
+type Cinetica = { readonly escena: EscenaId; readonly frase: number; readonly palabra: string; readonly texto: string; readonly color?: string };
+const CINETICAS: Cinetica[] = [
+  { escena: "dos", frase: 0, palabra: "Madrid", texto: "MADRID" },
+  { escena: "dos", frase: 0, palabra: "trastos", texto: "¡SE TIRAN LOS TRASTOS!", color: P.rojo },
+  { escena: "dos", frase: 0, palabra: "aquí", texto: "AQUÍ", color: P.amarillo },
+  { escena: "dos", frase: 0, palabra: "mañana", texto: "CADA MAÑANA", color: P.amarillo },
+  { escena: "emigrar", frase: 0, palabra: "Quizás...", texto: "QUIZÁS…" },
+  { escena: "emigrar", frase: 0, palabra: "tratado.", texto: "¿EL TRATADO?", color: P.rojo },
+  { escena: "emigrar", frase: 1, palabra: "vergonzoso", texto: "VERGONZOSO", color: P.rojo },
+  { escena: "emigrar", frase: 1, palabra: "territorio", texto: "OTRO TERRITORIO" },
+  { escena: "emigrar", frase: 1, palabra: "tierra.", texto: "SU PROPIA TIERRA", color: P.amarillo },
+  { escena: "emigrar", frase: 2, palabra: "Españoles", texto: "ESPAÑOLES" },
+  { escena: "emigrar", frase: 2, palabra: "Muy", texto: "MUY ESPAÑOLES", color: P.rojo },
+  { escena: "palabras", frase: 0, palabra: "boca", texto: "SE LLENAN LA BOCA", color: P.rojo },
+  { escena: "palabras", frase: 1, palabra: "aquí", texto: "AQUÍ SEGUIMOS", color: P.amarillo },
+  { escena: "lejos", frase: 0, palabra: "lejos", texto: "DEMASIADO LEJOS", color: P.rojo },
+  { escena: "madrid", frase: 2, palabra: "normalizaría", texto: "¿SE NORMALIZARÍA?", color: P.rojo },
+  { escena: "final", frase: 1, palabra: "nosotros", texto: "NOSOTROS", color: P.amarillo },
+  { escena: "final", frase: 2, palabra: "pregunto...", texto: "PREGUNTO…" },
+];
+const momentos = () => CINETICAS.map((c) => ({ ...c, en: tiempos.segundoDe({ escena: c.escena, frase: c.frase, palabra: c.palabra }) }));
+
+const PalabrasCineticas: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const lista = useMemo(momentos, []);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {lista.map((c, i) => {
+        const dt = t - c.en + 0.05;
+        if (dt < 0 || dt > 1.15) return null;
+        const entra = interpolate(dt, [0, 0.12], [1.9, 1], clamp);
+        const sale = interpolate(dt, [0.95, 1.15], [1, 0], clamp);
+        const sacude = dt < 0.18 ? Math.sin(dt * 90) * 10 * (1 - dt / 0.18) : 0;
+        const tam = c.texto.length > 14 ? 92 : c.texto.length > 9 ? 116 : 150;
+        return (
+          <AbsoluteFill key={i} style={{ alignItems: "center", justifyContent: "center", paddingTop: 260 + (i % 2) * 80 }}>
+            <div
+              style={{
+                fontFamily: F.titular,
+                fontSize: tam,
+                lineHeight: 0.95,
+                letterSpacing: -tam * 0.03,
+                color: c.color ?? P.blanco,
+                textAlign: "center",
+                maxWidth: 960,
+                transform: `translate(${sacude}px, 0) rotate(${i % 2 ? 3 : -3}deg) scale(${entra * sale})`,
+                opacity: sale,
+                textShadow: `7px 7px 0 ${P.carbon}, -2px -2px 0 ${P.carbon}, 2px -2px 0 ${P.carbon}, -2px 2px 0 ${P.carbon}`,
+              }}
+            >
+              {c.texto}
+            </div>
+          </AbsoluteFill>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/** Zoom de golpe en cada palabra contundente y en cada cambio de escena; crece a lo largo del vídeo. */
+const Golpes: React.FC<{ readonly children: React.ReactNode; readonly total: number }> = ({ children, total }) => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const lista = useMemo(() => [...momentos().map((m) => m.en), ...ESCENAS.slice(1).map((e) => tiempos.getEscena(e.id).inicio)], []);
+  const fuerza = 0.035 + 0.04 * Math.min(1, t / total);
+  const final = tiempos.segundoDe({ escena: "final", frase: 3 }) - 1;
+  let z = 0;
+  for (const m of lista) {
+    const dt = t - m;
+    if (dt >= 0 && dt < 0.6) z += fuerza * Math.exp(-dt * 9);
+  }
+  if (t > final) z = 0;
+  return <AbsoluteFill style={{ transform: `scale(${1 + z})` }}>{children}</AbsoluteFill>;
+};
+
+/** Destello en los cortes de escena. */
+const Destellos: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / 30;
+  const cortes = ESCENAS.slice(1).map((e) => tiempos.getEscena(e.id).inicio);
+  const c = cortes.find((x) => t >= x - 0.05 && t < x + 0.2);
+  if (c === undefined) return null;
+  const o = interpolate(t - c, [-0.05, 0, 0.2], [0, 0.85, 0], clamp);
+  return <AbsoluteFill style={{ backgroundColor: cortes.indexOf(c) % 2 ? P.azul : P.blanco, opacity: o, mixBlendMode: "screen" }} />;
+};
+
 /* ---------- Sonido ---------- */
 
 const Sfx: React.FC<{ readonly src: string; readonly en: number; readonly vol?: number; readonly dur?: number }> = ({ src, en, vol = 0.4, dur = 3 }) => {
@@ -109,7 +198,7 @@ const Ambiente: React.FC<{ readonly src: string; readonly desde: number; readonl
   const n = aFrames(hasta - desde);
   return (
     <Sequence name={`Ambiente ${src}`} from={aFrames(desde)} durationInFrames={n} layout="none">
-      <Audio src={staticFile(`verguenza/sfx/${src}.mp3`)} loop volume={(f) => interpolate(f, [0, 12, n - 12, n], [0, vol, vol, 0], clamp)} />
+      <Audio src={staticFile(`verguenza/sfx/${src}.mp3`)} loop volume={(f) => 0.7 * interpolate(f, [0, 12, n - 12, n], [0, vol, vol, 0], clamp)} />
     </Sequence>
   );
 };
@@ -128,14 +217,15 @@ export const QuizasElProblemaNoEsGibraltar: React.FC<{ readonly subtitulos: bool
     const s = fr / fps;
     return interpolate(
       s,
-      [0, 0.5, pero - 0.2, pero + 0.3, ini("emigrar"), ini("madrid"), fin("madrid"), S("final", 2) - 0.3, pregunta - 0.3, pregunta + 0.5, quizas - 0.6, quizas + 0.6, total - 1.2, total],
-      [0, 0.3, 0.3, 0.1, 0.3, 0.32, 0.3, 0.26, 0.1, 0.03, 0.03, 0.38, 0.38, 0],
+      [0, 0.05, pero - 0.2, pero + 0.3, ini("emigrar"), ini("madrid"), fin("madrid"), S("final", 2) - 0.3, pregunta - 0.3, pregunta + 0.5, quizas - 0.6, quizas + 0.6, total - 1.2, total],
+      [0, 0.34, 0.34, 0.14, 0.34, 0.36, 0.34, 0.28, 0.1, 0.04, 0.04, 0.42, 0.42, 0],
       clamp,
     );
   };
   const palabras = [S("ruido", 0, "soberanía"), S("ruido", 0, "banderas"), S("ruido", 0, "cede"), S("ruido", 1, "culpas"), S("ruido", 1, "platós"), S("ruido", 1, "Congreso")];
   return (
     <AbsoluteFill style={{ backgroundColor: P.marino }}>
+      <Golpes total={total}>
       {PIEZAS.map(({ id, C }, k) => {
         const desde = k === 0 ? 0 : aFrames(ini(id));
         const hasta = k === PIEZAS.length - 1 ? duracionVerguenza : aFrames(ini(PIEZAS[k + 1].id));
@@ -146,6 +236,9 @@ export const QuizasElProblemaNoEsGibraltar: React.FC<{ readonly subtitulos: bool
           </Sequence>
         );
       })}
+      </Golpes>
+      <Destellos />
+      <PalabrasCineticas />
       <Papel tono={0.12} grano={0.13} />
       {subtitulos ? (
         <Sequence name="Subtítulos" durationInFrames={aFrames(pregunta - 0.1)}>
@@ -156,6 +249,12 @@ export const QuizasElProblemaNoEsGibraltar: React.FC<{ readonly subtitulos: bool
       <Audio name="Locución" src={staticFile("verguenza/locucion.mp3")} />
       <Audio name="Música" src={staticFile("verguenza/musica.mp3")} volume={volMusica} />
 
+      {momentos().map((m, i) => (
+        <Sfx key={`k${i}`} src={m.escena === "dos" && m.palabra === "mañana" ? "tick" : "impacto"} en={m.en - 0.03} vol={0.32} dur={1} />
+      ))}
+      {ESCENAS.slice(1).map((e) => (
+        <Sfx key={`c${e.id}`} src="whoosh" en={ini(e.id) - 0.25} vol={0.35} dur={1} />
+      ))}
       {/* 1. Congreso → cocina → frontera */}
       <Ambiente src="murmullo" desde={0} hasta={S("dos", 0, "aquí")} vol={0.4} />
       <Sfx src="papeles" en={0.1} vol={0.55} />

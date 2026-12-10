@@ -113,7 +113,7 @@ export const DosRealidades: React.FC<PropsEscena> = ({ d, w }) => {
         </Lienzo>
         <AbsoluteFill>
           <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-            <Cifra11000 x={540} y={430} celda={42} p={prog(f, fOnce - 4, fOnce + 40, suave)} />
+            <Cifra11000 x={540} y={430} celda={31} p={prog(f, fOnce - 4, fOnce + 40, suave)} />
             <Etiqueta texto="TRABAJADORES ESPAÑOLES CRUZAN A GIBRALTAR" x={540} y={820} tam={34} desde={fOnce + 30} fondo={P.marino} />
           </svg>
         </AbsoluteFill>

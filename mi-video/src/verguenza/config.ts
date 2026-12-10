@@ -70,18 +70,21 @@ export const ESCENAS: readonly EscenaGuion<EscenaId>[] = [
   },
 ];
 
-/** Silencios entre frases (s): respiración y pausas dramáticas antes de las preguntas. */
-export const PAUSAS_ENTRE_FRASES: Record<string, number> = { dos: 0.45, ruido: 0.6, emigrar: 0.55, palabras: 0.6, madrid: 0.75, final: 1.0 };
+/** Silencios entre frases (s): muy breves; algo más largos antes de las preguntas que pegan. */
+export const PAUSAS_ENTRE_FRASES: Record<string, number> = { dos: 0.12, ruido: 0.22, emigrar: 0.12, palabras: 0.15, lejos: 0.1, madrid: 0.3, final: 0.42 };
 
-export const MODELO_VOZ = "eleven_v3";
-export const ETIQUETAS_VOZ: Record<string, string> = {
-  dos: "[direct, restrained indignation]",
-  ruido: "[slightly ironic, quick]",
-  emigrar: "[reflective, slower]",
-  palabras: "[ironic]",
-  lejos: "[firm, growing indignation]",
-  madrid: "[questioning, deliberate]",
-  final: "[emotional, human, slowing down]",
+/** Voz joven de creador de contenido periodístico (ElevenLabs, «Gabriel Blanco», español peninsular). */
+export const VOZ_ID = "RwzBDEn5f6FIgpAjH9YN";
+export const MODELO_VOZ = "eleven_multilingual_v2";
+export const ETIQUETAS_VOZ_V3: Record<string, string> = {
+  dos: "[energetic, indignant, fast-paced]",
+  ruido: "[sarcastic, fast, punchy]",
+  emigrar: "[fast-paced, indignant, punchy]",
+  palabras: "[fast-paced, ironic, punchy]",
+  lejos: "[indignant, emphatic]",
+  madrid: "[challenging, emphatic]",
+  final: "[firm, emotional, slightly slower]",
 };
-export const AJUSTES_VOZ = { stability: 0.5 };
+/** Toma elegida: multilingual v2 a velocidad nativa 1,12; la pregunta final se ralentizó un 12 % y respira 0,3 s antes. */
+export const AJUSTES_VOZ = { speed: 1.12, stability: 0.36, similarity_boost: 0.8, style: 0.45, use_speaker_boost: true };
 export const TEMPO = 1;
