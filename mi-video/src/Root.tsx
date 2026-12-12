@@ -48,6 +48,7 @@ import { CuandoLaLineaLuchoPorAndalucia, duracionAndalucia } from "./andalucia/A
 import { MiniaturaAndalucia } from "./andalucia/Miniatura";
 import { ConSubtitulos, duracionVerguenza, SinSubtitulos } from "./verguenza/Verguenza";
 import { MiniaturaVerguenza } from "./verguenza/Miniatura";
+import { AmigoInvisibleLinense, duracionAmigo, MiniaturaAmigo } from "./amigo/Amigo";
 import { DURACION_INFOACUERDO, InfoAcuerdoReel, MiniaturaInfoAcuerdo } from "./infoacuerdo/InfoAcuerdoReel";
 import { PlenoGibraltar, duracionPleno } from "./pleno/Pleno";
 import { NavidadDePelicula, duracionNavidad, FPS_NAVIDAD } from "./navidad2026/NavidadDePelicula";
@@ -66,10 +67,14 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Pleno">
         <Composition id="PlenoGibraltarOtro1969" component={PlenoGibraltar} durationInFrames={duracionPleno} fps={FPS} width={1080} height={1920} />
       </Folder>
+      <Folder name="Amigo-Invisible">
+        <Composition id="AmigoInvisibleLinense" component={AmigoInvisibleLinense} durationInFrames={duracionAmigo} fps={FPS} width={1080} height={1920} />
+        <Still id="Miniatura" component={MiniaturaAmigo} width={1080} height={1920} />
+      </Folder>
       <Folder name="Opinion-animada">
         <Composition id="QuizasElProblemaNoEsGibraltar" component={ConSubtitulos} durationInFrames={duracionVerguenza} fps={FPS} width={1080} height={1920} />
         <Composition id="QuizasElProblemaNoEsGibraltarSinSubtitulos" component={SinSubtitulos} durationInFrames={duracionVerguenza} fps={FPS} width={1080} height={1920} />
-        <Still id="Miniatura" component={MiniaturaVerguenza} width={1080} height={1920} />
+        <Still id="MiniaturaQuizasElProblemaNoEsGibraltar" component={MiniaturaVerguenza} width={1080} height={1920} />
         <Composition id="TodoLoQueSeLeOlvidoRobar" component={TodoLoQueSeLeOlvidoRobar} durationInFrames={duracionRobar} fps={FPS} width={1080} height={1920} />
         <Still id="MiniaturaTodoLoQueSeLeOlvidoRobar" component={MiniaturaRobar} width={1080} height={1920} />
       </Folder>
