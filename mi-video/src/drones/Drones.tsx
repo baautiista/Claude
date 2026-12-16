@@ -146,7 +146,7 @@ const TramoAudio: React.FC<{ readonly tr: (typeof LINEA)[number]; readonly ultim
   const [a0, a1] = tr.a ?? [tr.v[1], tr.v[2]];
   return (
     <Audio
-      src={clipEsp(tr.aClip ?? tr.id)}
+      src={staticFile(`drones/aud-${tr.aClip ?? tr.id}.m4a`)}
       trimBefore={MARGEN * FPS}
       trimAfter={Math.round((MARGEN + a1 - a0) * FPS)}
       volume={(f) => interpolate(f, [0, c, n - c, n], [tr.id === "apertura" ? 1 : 0, 1, 1, ultimo ? 0 : 0.2], clamp)}
