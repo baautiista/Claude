@@ -8,7 +8,7 @@ import { ThreeCanvas } from "@remotion/three";
 import { AbsoluteFill, Easing, Img, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { MARCA } from "../marca/marca";
 import { ESCENAS } from "./config";
-import { Escenario } from "./Gracias3D";
+import { Escenario, useModeloGracias } from "./Gracias3D";
 import datos from "./locucion-tiempos.json";
 
 const SERIF = "Fraunces";
@@ -251,6 +251,7 @@ export const PromoAmigoInvisible: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const s = frame / fps;
+  const geo = useModeloGracias();
   const abre: [number, number, number] = [0, 1, 2].map((i) => p(s, ABRE[i], ABRE[i] + 0.7, Easing.bezier(0.2, 1.3, 0.5, 1)) * (1 - p(s, 11.7, 12.6))) as [number, number, number];
   const volMusica = (fr: number) => {
     const t = fr / fps;
@@ -264,7 +265,7 @@ export const PromoAmigoInvisible: React.FC = () => {
       <Cielo />
       <Destellos />
       <ThreeCanvas width={width} height={height} camera={{ fov: 40, near: 0.1, far: 50, position: [0, 1.2, 4.6] }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} style={{ position: "absolute", inset: 0 }}>
-        <Escenario abre={abre} />
+        {geo ? <Escenario abre={abre} geo={geo} /> : null}
       </ThreeCanvas>
       {/* viñeta */}
       <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(2,8,30,0.65) 100%)" }} />
@@ -297,11 +298,12 @@ export const PromoAmigoInvisible: React.FC = () => {
 /** Portada vertical: las Tres Gracias con gorro y el titular. */
 export const MiniaturaPromoAmigo: React.FC = () => {
   const { width, height } = useVideoConfig();
+  const geo = useModeloGracias();
   return (
     <AbsoluteFill style={{ backgroundColor: NOCHE }}>
       <Cielo />
       <ThreeCanvas width={width} height={height} camera={{ fov: 40, near: 0.1, far: 50, position: [0, 1.2, 4.6] }} gl={{ alpha: true, antialias: true, preserveDrawingBuffer: true }} style={{ position: "absolute", inset: 0 }}>
-        <Escenario abre={[0, 0, 0]} />
+        {geo ? <Escenario abre={[0, 0, 0]} geo={geo} /> : null}
       </ThreeCanvas>
       <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 45%, rgba(0,0,0,0) 55%, rgba(2,8,30,0.65) 100%)" }} />
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 270 }}>
