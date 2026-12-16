@@ -34,7 +34,7 @@ const PIEZAS: { readonly id: EscenaId; readonly C: React.FC<Props> }[] = [
   { id: "cierre", C: Cierre },
 ];
 
-const CLAVES = /^(badén|badenes|error|errores|responde|público|144\.000|euros|cláusula|37|39|responsable|defectos|garantía|riesgo|ventura|empresa|adjudicataria|ayuntamiento|coste|dirección|facultativa|inspeccionar|deficiencias|recepción|rectificación|control|velocidad|accidente|parque|infantil|heridos|vulnerables|atropellos|responsabilidad|compartida|vida)$/i;
+const CLAVES = /^(badén|badenes|error|errores|responde|público|pagará|euro|supervisión|supervisada|cláusula|37|39|responsable|defectos|garantía|riesgo|ventura|empresa|adjudicataria|ayuntamiento|coste|dirección|facultativa|inspeccionar|deficiencias|recepción|rectificación|control|velocidad|accidente|parque|infantil|heridos|vulnerables|atropellos|responsabilidad|compartida|vida)$/i;
 
 const Subtitulos: React.FC<{ readonly captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
@@ -115,7 +115,7 @@ export const BadenesLaLinea: React.FC = () => {
     const s = fr / fps;
     return interpolate(
       s,
-      [0, 0.4, pero - 0.3, pero, S("pero", 0, "existe"), S("pero", 0, "existe") + 1, acc - 0.5, acc + 0.5, sirven - 0.5, sirven + 0.8, cierre, cierre + 1, total - 1.5, total],
+      [0, 0.4, pero - 0.3, pero, S("pero", 0, "pregunta:"), S("pero", 0, "pregunta:") + 1, acc - 0.5, acc + 0.5, sirven - 0.5, sirven + 0.8, cierre, cierre + 1, total - 1.5, total],
       [0, 0.2, 0.2, 0.0, 0.0, 0.2, 0.2, 0.09, 0.09, 0.2, 0.2, 0.28, 0.28, 0],
       clamp,
     );
@@ -144,18 +144,19 @@ export const BadenesLaLinea: React.FC = () => {
       <Ambiente src="obra" desde={0} hasta={ini("contrato")} vol={0.18} />
       <Sfx src="alerta" en={S("intro", 0, "error")} vol={0.3} />
       <Sfx src="papel" en={ini("contrato") + 0.1} vol={0.35} />
-      <Sfx src="contador" en={S("contrato", 0, "144.000", -0.3)} vol={0.3} />
-      <Sfx src="pop" en={S("clausula37", 0, "responsable")} vol={0.25} dur={0.6} />
+      <Sfx src="sello" en={S("contrato", 0, "empresa", -0.1)} vol={0.3} />
+      <Sfx src="pop" en={S("clausula37", 0, "responde")} vol={0.25} dur={0.6} />
       <Sfx src="pop" en={S("clausula37", 0, "defectos")} vol={0.25} dur={0.6} />
       <Sfx src="sello" en={S("clausula37", 0, "garantía.", 0.3)} vol={0.4} />
+      <Sfx src="sello" en={S("coste", 1, "pagará", -0.1)} vol={0.45} />
       <Sfx src="papel" en={S("coste", 1, "imputables", -0.1)} vol={0.3} />
       <Sfx src="check" en={S("coste", 2, "adjudicataria")} vol={0.3} />
-      <Sfx src="pop" en={S("control", 0, "inspeccionar")} vol={0.25} dur={0.6} />
-      <Sfx src="papel" en={S("control", 0, "comprobar")} vol={0.25} />
+      <Sfx src="pop" en={S("control", 0, "inspecciona")} vol={0.25} dur={0.6} />
+      <Sfx src="papel" en={S("control", 0, "comprueba")} vol={0.25} />
       <Sfx src="alerta" en={S("recepcion", 1, "deficiencias")} vol={0.3} />
-      <Sfx src="check" en={S("recepcion", 2, "control.", -0.3)} vol={0.35} />
-      <Ambiente src="calle" desde={S("pero", 0, "existe")} hasta={acc} vol={0.15} />
-      <Sfx src="coche" en={S("velocidad", 0, "permitida.", -0.4)} vol={0.35} dur={3} />
+      <Sfx src="check" en={S("recepcion", 2, "corregir.", -0.3)} vol={0.35} />
+      <Ambiente src="calle" desde={S("pero", 0, "pregunta:")} hasta={acc} vol={0.15} />
+      <Sfx src="coche" en={S("velocidad", 0, "límite.", -0.4)} vol={0.35} dur={3} />
       <Sfx src="frenada" en={S("sirven", 1, "atropellos,")} vol={0.3} dur={2} />
       <Sfx src="frenada" en={S("reflexion", 1, "respetar", -0.2)} vol={0.25} dur={2} />
       <Ambiente src="calle" desde={ini("reflexion")} hasta={cierre + 1.5} vol={0.12} />

@@ -158,10 +158,9 @@ export const Intro: React.FC<Props> = ({ d, w }) => {
 
 export const Contrato: React.FC<Props> = ({ d, w }) => {
   const f = useCurrentFrame();
-  const fCifra = w(0, "144.000");
+  const fCifra = w(0, "empresa");
   const doc = p(f, 0, 18, golpe);
-  const cuenta = interpolate(f, [fCifra - 10, fCifra + 30], [0, 144158.52], { ...clamp, easing: suave });
-  const txt = cuenta.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/ |\s/g, ".");
+  const adj = p(f, fCifra - 6, fCifra + 10, salto);
   const fProy = w(0, "proyecto");
   const conjunto = p(f, fCifra + 30, fCifra + 50);
   const foto = p(f, w(1, "obligaciones.") - 30, w(1, "obligaciones.") - 10);
@@ -179,10 +178,10 @@ export const Contrato: React.FC<Props> = ({ d, w }) => {
           <Renglones x={-280} y={-90} w={560} n={3} />
           <rect x={-290} y={10} width={580} height={130} rx={12} fill="#EEF3FF" />
           <text x={-270} y={48} fontFamily={F.texto} fontWeight={700} fontSize={22} fill={C.grisOscuro} letterSpacing={2}>
-            IMPORTE DE ADJUDICACIÓN
+            ADJUDICATARIA
           </text>
-          <text x={-270} y={118} fontFamily={F.display} fontWeight={800} fontSize={68} fill={C.azul}>
-            {txt} €
+          <text x={-270} y={112} fontFamily={F.display} fontWeight={800} fontSize={60} fill={C.azul} opacity={adj} transform={`translate(${(1 - adj) * -30} 0)`}>
+            Empresa privada
           </text>
           <Renglones x={-280} y={180} w={560} n={3} />
         </Documento>
@@ -192,7 +191,7 @@ export const Contrato: React.FC<Props> = ({ d, w }) => {
         <path d="M 120 1220 L 960 1220" stroke={C.lima} strokeWidth={6} />
         <path d="M 120 1220 L 120 1250 M 960 1220 L 960 1250" stroke={C.lima} strokeWidth={6} />
         <text x={540} y={1200} textAnchor="middle" fontFamily={F.rotulo} fontWeight={800} fontSize={30} fill={C.lima} letterSpacing={2}>
-          CIFRA DEL CONJUNTO DEL PROYECTO
+          UN PROYECTO, VARIAS ACTUACIONES
         </text>
         {[0, 1, 2, 3, 4].map((i) => {
           const x = 180 + i * 180;
@@ -230,7 +229,7 @@ export const Contrato: React.FC<Props> = ({ d, w }) => {
  * 3. CLÁUSULA 37
  * ======================================================= */
 
-const RESALTES = ["responsable", "defectos", "garantía."];
+const RESALTES = ["responde", "defectos", "garantía."];
 
 /** Subrayado de marcador que se dibuja de izquierda a derecha. */
 const Marca: React.FC<{ readonly children: React.ReactNode; readonly p: number }> = ({ children, p: e }) => (
@@ -252,7 +251,7 @@ export const Clausula37: React.FC<Props> = ({ w }) => {
           </text>
           <foreignObject x={-320} y={-180} width={640} height={370}>
             <div style={{ fontFamily: F.texto, fontWeight: 600, fontSize: 34, lineHeight: 1.55, color: C.marino }}>
-              La empresa adjudicataria es <Marca p={marcas[0]}>responsable</Marca> de los <Marca p={marcas[1]}>defectos constructivos</Marca> durante la ejecución de la obra y hasta que finalice el <Marca p={marcas[2]}>periodo de garantía</Marca>.
+              La empresa adjudicataria <Marca p={marcas[0]}>responde</Marca> de los <Marca p={marcas[1]}>defectos constructivos</Marca> durante la ejecución de la obra y hasta que finalice el <Marca p={marcas[2]}>periodo de garantía</Marca>.
             </div>
           </foreignObject>
           <Renglones x={-310} y={200} w={620} n={3} />
@@ -286,6 +285,8 @@ export const Coste: React.FC<Props> = ({ d, w }) => {
   const fRiesgo = w(0, "riesgo");
   const fAyto = w(1, "Ayuntamiento");
   const fImput = w(1, "imputables");
+  const fNoPaga = w(1, "pagará");
+  const noPaga = p(f, fNoPaga - 4, fNoPaga + 8, salto);
   const fAdj = w(2, "adjudicataria");
   const viaje = p(f, fImput - 4, fImput + 30, suave);
   const escudo = p(f, fAyto - 4, fAyto + 12, salto);
@@ -349,6 +350,16 @@ export const Coste: React.FC<Props> = ({ d, w }) => {
         <rect x={-100} y={48} width={200} height={14} rx={7} fill="#D7DEEE" />
       </g>
       <Tic x={810} y={760} r={50} p={p(f, fAdj, fAdj + 12, salto)} />
+      {/* sello: el Ayuntamiento no paga los errores de la empresa */}
+      <g transform={`translate(270 735) rotate(-6) scale(${lerp(1.6, 0.92, noPaga)})`} opacity={noPaga}>
+        <rect x={-235} y={-58} width={470} height={116} rx={10} fill={C.marino} stroke={C.lima} strokeWidth={8} />
+        <text x={0} y={-8} textAnchor="middle" fontFamily={F.display} fontWeight={800} fontSize={38} fill={C.lima}>
+          NO PAGA
+        </text>
+        <text x={0} y={32} textAnchor="middle" fontFamily={F.texto} fontWeight={700} fontSize={22} fill={C.blanco}>
+          los errores de la empresa
+        </text>
+      </g>
       <foreignObject x={0} y={0} width={1080} height={1920}>
         <Titular texto="Si el error es de la empresa, *la empresa paga.*" desde={4} y={280} tam={56} />
         <Cuerpo texto="Cláusulas 37 y 39" desde={fRiesgo} y={480} tam={34} />
@@ -364,8 +375,8 @@ export const Coste: React.FC<Props> = ({ d, w }) => {
 
 export const Control: React.FC<Props> = ({ w }) => {
   const f = useCurrentFrame();
-  const fInsp = w(0, "inspeccionar");
-  const fComp = w(0, "comprobar");
+  const fInsp = w(0, "inspecciona");
+  const fComp = w(0, "comprueba");
   const libro = p(f, fComp - 6, fComp + 16, salto);
   const nivel = interpolate(f, [fInsp, fInsp + 40], [-12, 6], clamp);
   return (
@@ -426,10 +437,10 @@ const FASES = ["Construcción", "Inspección", "Corrección", "Recepción"];
 
 export const Recepcion: React.FC<Props> = ({ d, w }) => {
   const f = useCurrentFrame();
-  const fCump = w(0, "comprobar");
+  const fCump = w(0, "comprobarla.");
   const fDef = w(1, "deficiencias");
   const fCorr = w(1, "corregirse.");
-  const fCtrl = w(2, "control.");
+  const fCtrl = w(2, "corregir.");
   const fases = [6, fCump, fDef, fCtrl - 10];
   const paso = interpolate(f, [6, fCump, fDef, fCorr, fCtrl - 10], [0, 1, 1.6, 2.2, 3], clamp);
   const x = 150 + paso * 260;
@@ -465,6 +476,13 @@ export const Recepcion: React.FC<Props> = ({ d, w }) => {
       </g>
       <foreignObject x={0} y={0} width={1080} height={1920}>
         <Titular texto="Antes de *aceptar* una obra, se comprueba" desde={2} y={290} tam={64} />
+        {f >= w(2, "supervisión,") - 6 ? (
+          <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", opacity: p(f, w(2, "supervisión,") - 6, w(2, "supervisión,") + 6) }}>
+            <div style={{ fontFamily: F.rotulo, fontWeight: 800, fontSize: 40, color: C.marino, background: C.lima, padding: "12px 26px", letterSpacing: 1, transform: `scale(${0.85 + 0.15 * p(f, w(2, "supervisión,") - 6, w(2, "supervisión,") + 8, salto)})` }}>
+              GRACIAS A LA SUPERVISIÓN, SE CORRIGE
+            </div>
+          </div>
+        ) : null}
       </foreignObject>
       {d < 0 ? null : null}
     </Lienzo>
@@ -478,8 +496,8 @@ export const Recepcion: React.FC<Props> = ({ d, w }) => {
 export const Pero: React.FC<Props> = ({ d, w }) => {
   const f = useCurrentFrame();
   const fPreg = w(1);
-  const pero = p(f, 0, 10, salto) * (1 - p(f, w(0, "existe") - 6, w(0, "existe") + 4));
-  const calle = p(f, w(0, "existe") - 6, w(0, "existe") + 14);
+  const pero = p(f, 0, 10, salto) * (1 - p(f, w(0, "pregunta:") - 6, w(0, "pregunta:") + 4));
+  const calle = p(f, w(0, "pregunta:") - 6, w(0, "pregunta:") + 14);
   return (
     <AbsoluteFill style={{ backgroundColor: "#020A22" }}>
       <AbsoluteFill style={{ opacity: calle }}>
@@ -567,7 +585,7 @@ export const CalleLinense: React.FC<{ readonly f: number; readonly velocidad?: n
 
 export const Velocidad: React.FC<Props> = ({ d, w }) => {
   const f = useCurrentFrame();
-  const fPerm = w(0, "permitida.");
+  const fPerm = w(0, "límite.");
   const fQuejas = w(1, "quejas");
   const fRed = w(1, "reductores");
   const v = interpolate(f, [0, fPerm - 10, fPerm + 10], [20, 30, 62], { ...clamp, easing: suave }) + Math.sin(f / 3) * (f > fPerm ? 1.5 : 0);
