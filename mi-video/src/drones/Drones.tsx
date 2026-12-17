@@ -1,86 +1,226 @@
 /**
- * «Un cuento de Navidad en el cielo de La Línea»: montaje del espectáculo de drones (≈ 2:50, 1080 × 1920).
- * Fuentes (vídeos reales de InfoLinense):
- *  - public/drones/esp-*.mp4: tramos del espectáculo con la narración (original 4K HDR de 13:20, convertido a 1080p SDR).
- *  - public/drones/despegue.mp4: despegue y aterrizaje de los drones en la pista, con el Peñón al fondo.
- * Se conserva la voz del narrador y la música originales; cada tramo es una frase del cuento con su figura.
- * Hueco previsto: cuando llegue el vídeo desde otra perspectiva, se añade como fuente "otra" en TRAMOS.
+ * «Un cuento de Navidad en el cielo de La Línea»: montaje navideño del espectáculo de drones (≈ 2:55, 1080 × 1920).
+ * Fuentes (vídeos facilitados por InfoLinense):
+ *  - Vista aérea (horizontal 4K, con el audio limpio del espectáculo): public/drones/aer-<id>.mp4 y aud2-<id>.m4a.
+ *  - Vista desde tierra (vertical, con el Peñón): public/drones/esp-<id>.mp4 (1 s de margen antes de cada tramo).
+ *  - Despegue y aterrizaje en la pista: public/drones/despegue.mp4.
+ * Las dos grabaciones van sincronizadas: tiempo aéreo = tiempo desde tierra + 15,85 s.
+ * Toda la narración y la música son el audio de la vista aérea; cada tramo alterna las dos perspectivas.
  */
+import { loadFont } from "@remotion/fonts";
 import { Audio } from "@remotion/media";
-import { AbsoluteFill, Img, interpolate, OffthreadVideo, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { COLOR, FUENTE, MARCA } from "../marca/marca";
-import palabras from "./palabras.json";
+import { AbsoluteFill, Easing, Img, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { MARCA } from "../marca/marca";
+import palabras from "./palabras2.json";
+import config from "./tramos2.json";
+
+const SERIF = "Fraunces";
+const SANS = "Plus Jakarta Sans";
+loadFont({ family: SERIF, url: staticFile("amigo/fonts/fraunces-latin-400-normal.woff2"), weight: "400" });
+loadFont({ family: SERIF, url: staticFile("amigo/fonts/fraunces-latin-600-normal.woff2"), weight: "600" });
+loadFont({ family: SERIF, url: staticFile("amigo/fonts/fraunces-latin-400-italic.woff2"), weight: "400", style: "italic" });
+for (const w of ["500", "700", "800"]) loadFont({ family: SANS, url: staticFile(`amigo/fonts/plus-jakarta-sans-latin-${w}-normal.woff2`), weight: w });
 
 const FPS = 30;
-const CRUCE = 0.35; // segundos de fundido entre tramos
+const CRUCE = 0.4;
+const FIRMA = 3.2;
+const MARGEN = 1;
+const ORO = "#E3C06A";
+const ORO_CLARO = "#F6E2A8";
+const CREMA = "#F7F1E3";
+const NOCHE = "#050F33";
+const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const suave = Easing.bezier(0.25, 0.1, 0.15, 1);
+const p = (f: number, a: number, b: number, e: (t: number) => number = suave) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
 
-type Fuente = "esp" | "desp";
-type Tramo = {
-  readonly id: string;
-  /** vídeo: fuente y segundos [desde, hasta] */
-  readonly v: readonly [Fuente, number, number];
-  /** audio del espectáculo: segundos [desde, hasta] (por defecto, el mismo tramo del vídeo) */
-  readonly a?: readonly [number, number];
-  /** recorte de audio (public/drones/esp-<clip>.mp4) si no es el del propio tramo */
-  readonly aClip?: string;
-};
+/* ---------- Línea de tiempo ---------- */
 
-const TRAMOS: readonly Tramo[] = [
-  { id: "apertura", v: ["esp", 769.8, 773.8], a: [60.0, 64.0], aClip: "musica" },
-  { id: "intro", v: ["desp", 15.0, 32.4], a: [39.1, 56.5] },
-  { id: "arbol", v: ["esp", 81.6, 92.0] },
-  { id: "soldado", v: ["esp", 104.6, 113.2] },
-  { id: "reloj", v: ["esp", 149.8, 159.0] },
-  { id: "ratones", v: ["esp", 227.6, 236.5] },
-  { id: "batalla", v: ["esp", 274.8, 283.8] },
-  { id: "clara", v: ["esp", 331.0, 339.4] },
-  { id: "principe", v: ["esp", 364.8, 374.0] },
-  { id: "reino", v: ["esp", 404.2, 414.2] },
-  { id: "corazon", v: ["esp", 480.6, 489.25] },
-  { id: "esferas", v: ["esp", 516.0, 525.4] },
-  { id: "reyes", v: ["esp", 546.6, 557.3] },
-  { id: "cruz", v: ["esp", 576.6, 587.2] },
-  { id: "museo", v: ["esp", 639.2, 648.6] },
-  { id: "diez", v: ["esp", 694.6, 703.4] },
-  { id: "magico", v: ["esp", 767.2, 776.0] },
-  { id: "final", v: ["desp", 50.0, 62.0], a: [796.9, 800.5] },
-];
-const FIRMA = 2.4;
+type Fuente = "aer" | "esp" | "desp";
+type Pieza = { readonly fuente: Fuente; readonly src: string; readonly desde: number; readonly dur: number };
+type TramoCfg = { readonly id: string; readonly a: readonly number[]; readonly orden?: string; readonly piezas?: readonly (readonly (string | number)[])[] };
 
-/** Línea de tiempo: cada tramo empieza CRUCE segundos antes de que acabe el anterior. */
+const TRAMOS = (config.tramos as TramoCfg[]).map((t) => {
+  const [a0, a1] = t.a;
+  const dur = a1 - a0;
+  let piezas: Pieza[];
+  if (t.piezas) {
+    // piezas explícitas: [fuente, segundo de la fuente, duración]
+    piezas = t.piezas.map(([fuente, desde, d]) => {
+      const f = fuente as Fuente;
+      const src = f === "desp" ? "drones/despegue.mp4" : `drones/aer-${t.id}.mp4`;
+      // los recortes aéreos empiezan 1 s antes del primer segundo aéreo usado en el tramo
+      const base = f === "aer" ? (t.piezas!.find((q) => q[0] === "aer")![1] as number) - MARGEN : 0;
+      return { fuente: f, src, desde: (desde as number) - base, dur: d as number };
+    });
+  } else {
+    // mitad aérea y mitad desde tierra, en el orden indicado (sincronizadas)
+    const d1 = Math.round(dur * 0.5 * 10) / 10;
+    const aer = (desde: number, d: number): Pieza => ({ fuente: "aer", src: `drones/aer-${t.id}.mp4`, desde: MARGEN + desde, dur: d });
+    const esp = (desde: number, d: number): Pieza => ({ fuente: "esp", src: `drones/esp-${t.id}.mp4`, desde: MARGEN + desde, dur: d });
+    piezas = t.orden === "aer" ? [aer(0, d1), esp(d1, dur - d1)] : [esp(0, d1), aer(d1, dur - d1)];
+  }
+  return { id: t.id, a0, a1, dur, piezas };
+});
+
 const LINEA = (() => {
   let t = 0;
   return TRAMOS.map((tr, i) => {
-    const dur = tr.v[2] - tr.v[1];
-    const r = { ...tr, en: t, dur };
-    t += dur - (i < TRAMOS.length - 1 ? CRUCE : 0);
+    const r = { ...tr, en: t };
+    t += tr.dur - (i < TRAMOS.length - 1 ? CRUCE : 0);
     return r;
   });
 })();
 const FIN_TRAMOS = LINEA[LINEA.length - 1].en + LINEA[LINEA.length - 1].dur;
 export const DURACION_DRONES = Math.round((FIN_TRAMOS + FIRMA) * FPS);
 
-/**
- * Del original (4K HDR, 13:20) solo se convierten los tramos usados, con 1 s de margen:
- * public/drones/esp-<id>.mp4 empieza 1 s antes del segundo indicado en TRAMOS.
- */
-const MARGEN = 1;
-const clipEsp = (id: string) => staticFile(`drones/esp-${id}.mp4`);
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+/* ---------- Ambiente navideño: cielo, estrellas y destellos ---------- */
 
-/* ---------- Subtítulos de la narración ---------- */
+const Destellos: React.FC<{ readonly n?: number; readonly fuerza?: number }> = ({ n = 60, fuerza = 1 }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <defs>
+          <radialGradient id="halo">
+            <stop offset="0" stopColor={ORO_CLARO} stopOpacity="0.9" />
+            <stop offset="1" stopColor={ORO} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {Array.from({ length: n }).map((_, i) => {
+          const vel = 0.3 + random(`v${i}`) * 0.9;
+          const x = random(`x${i}`) * 1080 + Math.sin(frame / 45 + i) * 12;
+          const y = ((random(`y${i}`) * 2100 + frame * vel) % 2100) - 90;
+          const r = 1.2 + random(`r${i}`) * 3.2;
+          const tw = 0.3 + 0.7 * Math.abs(Math.sin(frame / (9 + (i % 7)) + i));
+          return <circle key={i} cx={x} cy={y} r={r} fill={i % 3 ? CREMA : ORO_CLARO} opacity={0.42 * tw * fuerza} />;
+        })}
+        {Array.from({ length: 6 }).map((_, i) => {
+          // destellos en cruz que aparecen y desaparecen
+          const ciclo = 70 + (i % 3) * 20;
+          const t = ((frame + i * 37) % ciclo) / ciclo;
+          const e = Math.sin(t * Math.PI);
+          const x = random(`gx${i}-${Math.floor((frame + i * 37) / ciclo)}`) * 1000 + 40;
+          const y = random(`gy${i}-${Math.floor((frame + i * 37) / ciclo)}`) * 1500 + 120;
+          return (
+            <g key={`g${i}`} transform={`translate(${x} ${y}) scale(${e * fuerza})`} opacity={e * 0.9 * fuerza}>
+              <circle r={14} fill="url(#halo)" />
+              <path d="M 0 -22 L 3 -3 L 22 0 L 3 3 L 0 22 L -3 3 L -22 0 L -3 -3 Z" fill={ORO_CLARO} />
+            </g>
+          );
+        })}
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+const Cielo: React.FC = () => <AbsoluteFill style={{ background: `radial-gradient(130% 70% at 50% 40%, #0F2668 0%, #081948 40%, ${NOCHE} 80%)` }} />;
+
+/** Estrella de Navidad dibujada con trazo dorado, halo y rayos. */
+const Estrella: React.FC<{ readonly e: number; readonly x: number; readonly y: number; readonly tam?: number }> = ({ e, x, y, tam = 1 }) => {
+  const frame = useCurrentFrame();
+  const puntas = 8;
+  const pts = Array.from({ length: puntas * 2 }).map((_, i) => {
+    const r = i % 2 ? 26 : i % 4 === 0 ? 110 : 62;
+    const a = (i / (puntas * 2)) * Math.PI * 2 - Math.PI / 2;
+    return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`;
+  });
+  const largo = 1400;
+  return (
+    <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <radialGradient id="aura">
+          <stop offset="0" stopColor={ORO_CLARO} stopOpacity="0.85" />
+          <stop offset="0.35" stopColor={ORO} stopOpacity="0.35" />
+          <stop offset="1" stopColor={ORO} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <g transform={`translate(${x} ${y}) scale(${tam})`}>
+        <circle r={260 * e} fill="url(#aura)" opacity={0.8 * e} />
+        <g transform={`rotate(${frame * 0.25})`} opacity={0.55 * e}>
+          {Array.from({ length: 16 }).map((_, i) => (
+            <rect key={i} x={-1.5} y={-300 * e} width={3} height={190 * e} fill={ORO_CLARO} opacity={i % 2 ? 0.35 : 0.7} transform={`rotate(${i * 22.5})`} />
+          ))}
+        </g>
+        <path d={`M ${pts.join(" L ")} Z`} fill={ORO} fillOpacity={p(e, 0.6, 1)} stroke={ORO_CLARO} strokeWidth={5} strokeDasharray={largo} strokeDashoffset={largo * (1 - Math.min(1, e * 1.4))} strokeLinejoin="round" />
+        <circle r={12} fill="#FFFFFF" opacity={e} />
+      </g>
+    </svg>
+  );
+};
+
+/* ---------- Vídeo ---------- */
+
+/** Pieza aérea (horizontal) encajada en vertical: recorte central, bordes fundidos al cielo. */
+const Aerea: React.FC<{ readonly pz: Pieza; readonly n: number }> = ({ pz, n }) => {
+  const frame = useCurrentFrame();
+  const z = interpolate(frame, [0, n], [1.0, 1.07]);
+  const ancho = 1720;
+  const alto = (ancho * 9) / 16;
+  return (
+    <AbsoluteFill>
+      <Cielo />
+      <div style={{ position: "absolute", left: (1080 - ancho) / 2, top: 560, width: ancho, height: alto, transform: `scale(${z})`, transformOrigin: "50% 60%", WebkitMaskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%)", maskImage: "linear-gradient(180deg, transparent 0%, #000 22%, #000 82%, transparent 100%)" }}>
+        <OffthreadVideo src={staticFile(pz.src)} muted trimBefore={Math.round(pz.desde * FPS)} trimAfter={Math.round((pz.desde + pz.dur + 0.5) * FPS)} style={{ width: "100%", height: "100%" }} />
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const Vertical: React.FC<{ readonly pz: Pieza; readonly n: number }> = ({ pz, n }) => {
+  const frame = useCurrentFrame();
+  const z = interpolate(frame, [0, n], [1.0, 1.06]);
+  return (
+    <AbsoluteFill style={{ transform: `scale(${z})` }}>
+      <OffthreadVideo src={staticFile(pz.src)} muted trimBefore={Math.round(pz.desde * FPS)} trimAfter={Math.round((pz.desde + pz.dur + 0.5) * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    </AbsoluteFill>
+  );
+};
+
+const PiezaVideo: React.FC<{ readonly pz: Pieza; readonly primera: boolean }> = ({ pz, primera }) => {
+  const frame = useCurrentFrame();
+  const n = Math.round((pz.dur + CRUCE) * FPS);
+  const op = primera ? 1 : interpolate(frame, [0, CRUCE * FPS], [0, 1], clamp);
+  return <AbsoluteFill style={{ opacity: op }}>{pz.fuente === "aer" ? <Aerea pz={pz} n={n} /> : <Vertical pz={pz} n={n} />}</AbsoluteFill>;
+};
+
+const TramoVideo: React.FC<{ readonly tr: (typeof LINEA)[number] }> = ({ tr }) => {
+  const frame = useCurrentFrame();
+  const c = Math.round(CRUCE * FPS);
+  let t = 0;
+  return (
+    <AbsoluteFill style={{ opacity: interpolate(frame, [0, c], [0, 1], clamp) }}>
+      {tr.piezas.map((pz, k) => {
+        const desde = Math.round(t * FPS);
+        t += pz.dur;
+        return (
+          <Sequence key={k} from={desde} durationInFrames={Math.round((pz.dur + CRUCE) * FPS)} layout="none">
+            <PiezaVideo pz={pz} primera={k === 0} />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+const TramoAudio: React.FC<{ readonly tr: (typeof LINEA)[number]; readonly ultimo: boolean }> = ({ tr, ultimo }) => {
+  const n = Math.round((tr.dur + (ultimo ? 1 : 0)) * FPS);
+  const c = Math.round(CRUCE * FPS);
+  return (
+    <Audio
+      src={staticFile(`drones/aud2-${tr.id}.m4a`)}
+      trimBefore={MARGEN * FPS}
+      trimAfter={Math.round((MARGEN + tr.dur + (ultimo ? 1 : 0)) * FPS)}
+      volume={(f) => interpolate(f, [0, c, n - c, n], [tr.id === "apertura" ? 0 : 0.15, 1, 1, ultimo ? 0 : 0.15], clamp)}
+    />
+  );
+};
+
+/* ---------- Subtítulos ---------- */
 
 type Pal = { readonly t: string; readonly a: number; readonly b: number };
-/** Palabras del narrador colocadas en la línea de tiempo del montaje. */
-const SUBS: Pal[] = LINEA.flatMap((tr) => {
-  const [a0, a1] = tr.a ?? [tr.v[1], tr.v[2]];
-  if (tr.id === "apertura") return [];
-  return (palabras as Pal[])
-    .filter((w) => w.a >= a0 && w.b <= a1 + 0.05)
-    .filter((w) => !(w.a >= 489.2 && w.a < 490)) // voces del público tras «soñar»
-    .map((w) => ({ t: w.t, a: tr.en + (w.a - a0), b: tr.en + (w.b - a0) }));
-});
-/** Páginas: se corta en pausas, en final de frase o a los ~30 caracteres. */
+const SUBS: Pal[] = LINEA.flatMap((tr) =>
+  (palabras as Pal[]).filter((w) => w.a >= tr.a0 && w.b <= tr.a1 + 0.05).map((w) => ({ t: w.t, a: tr.en + (w.a - tr.a0), b: tr.en + (w.b - tr.a0) })),
+);
 const PAGINAS: Pal[][] = (() => {
   const ps: Pal[][] = [];
   let act: Pal[] = [];
@@ -96,6 +236,7 @@ const PAGINAS: Pal[][] = (() => {
   if (act.length) ps.push(act);
   return ps;
 })();
+const DORADAS = /navidad|línea|corazón|sueños?|soñar|magia|mágico|cruz|herrera|arte|reyes|cascanueces|clara|estrella|ilusión|príncipe|reino|feliz/i;
 
 const Subtitulos: React.FC = () => {
   const frame = useCurrentFrame();
@@ -106,9 +247,9 @@ const Subtitulos: React.FC = () => {
   const d = (s - pg[0].a) * FPS;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 400, paddingLeft: 90, paddingRight: 90 }}>
-      <div style={{ fontFamily: FUENTE.texto, fontWeight: 800, fontSize: 50, lineHeight: 1.2, textAlign: "center", color: COLOR.blanco, background: "rgba(6,30,92,0.78)", padding: "12px 26px 14px", borderRadius: 14, opacity: interpolate(d, [0, 3], [0, 1], clamp), translate: `0px ${interpolate(d, [0, 5], [10, 0], clamp)}px` }}>
+      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 48, lineHeight: 1.2, textAlign: "center", color: CREMA, background: "rgba(5,15,51,0.62)", border: "2px solid rgba(227,192,106,0.4)", padding: "12px 26px 14px", borderRadius: 18, textShadow: "0 2px 10px rgba(0,0,0,0.6)", opacity: interpolate(d, [0, 3], [0, 1], clamp), translate: `0px ${interpolate(d, [0, 5], [10, 0], clamp)}px` }}>
         {pg.map((w, k) => (
-          <span key={k} style={{ color: s >= w.a ? (/navidad|línea|corazón|sueños?|soñar|magia|cruz|herrera|arte|reyes|cascanueces|clara/i.test(w.t) ? COLOR.lima : COLOR.blanco) : "rgba(255,255,255,0.45)" }}>
+          <span key={k} style={{ color: s >= w.a ? (DORADAS.test(w.t) ? ORO : CREMA) : "rgba(247,241,227,0.45)" }}>
             {k ? " " : ""}
             {w.t}
           </span>
@@ -118,118 +259,102 @@ const Subtitulos: React.FC = () => {
   );
 };
 
-/* ---------- Tramos de vídeo con fundido ---------- */
+/* ---------- Rótulos navideños ---------- */
 
-const TramoVideo: React.FC<{ readonly tr: (typeof LINEA)[number]; readonly ultimo: boolean }> = ({ tr, ultimo }) => {
-  const frame = useCurrentFrame();
-  const n = Math.round(tr.dur * FPS);
-  const c = Math.round(CRUCE * FPS);
-  const op = interpolate(frame, [0, c], [0, 1], clamp);
-  const zoom = interpolate(frame, [0, n], [1.0, 1.06]);
-  return (
-    <AbsoluteFill style={{ opacity: tr.id === "apertura" ? 1 : op }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})` }}>
-        {tr.v[0] === "esp" ? (
-          <OffthreadVideo src={clipEsp(tr.id)} muted trimBefore={MARGEN * FPS} trimAfter={Math.round((MARGEN + tr.dur) * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        ) : (
-          <OffthreadVideo src={staticFile("drones/despegue.mp4")} muted trimBefore={Math.round(tr.v[1] * FPS)} trimAfter={Math.round(tr.v[2] * FPS)} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-        )}
-      </AbsoluteFill>
-      {ultimo ? null : null}
-    </AbsoluteFill>
-  );
-};
+const Oro: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => (
+  <span style={{ background: `linear-gradient(180deg, ${ORO_CLARO} 0%, ${ORO} 55%, #B8902F 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{children}</span>
+);
 
-const TramoAudio: React.FC<{ readonly tr: (typeof LINEA)[number]; readonly ultimo: boolean }> = ({ tr, ultimo }) => {
-  const n = Math.round(tr.dur * FPS);
-  const c = Math.round(CRUCE * FPS);
-  const [a0, a1] = tr.a ?? [tr.v[1], tr.v[2]];
-  return (
-    <Audio
-      src={staticFile(`drones/aud-${tr.aClip ?? tr.id}.m4a`)}
-      trimBefore={MARGEN * FPS}
-      trimAfter={Math.round((MARGEN + a1 - a0) * FPS)}
-      volume={(f) => interpolate(f, [0, c, n - c, n], [tr.id === "apertura" ? 1 : 0, 1, 1, ultimo ? 0 : 0.2], clamp)}
-    />
-  );
-};
-
-/* ---------- Rótulos ---------- */
+const Titulo: React.FC<{ readonly e: number; readonly e2: number }> = ({ e, e2 }) => (
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: 560, paddingLeft: 70, paddingRight: 70 }}>
+    <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 84, color: ORO_CLARO, opacity: e, transform: `translateY(${(1 - e) * 24}px)`, textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>Un cuento de Navidad</div>
+    <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 104, lineHeight: 1.02, color: CREMA, textAlign: "center", letterSpacing: -1.5, marginTop: 10, opacity: e2, transform: `translateY(${(1 - e2) * 30}px) scale(${0.95 + 0.05 * e2})`, textShadow: "0 6px 34px rgba(0,0,0,0.65)" }}>
+      en el cielo de <Oro>La Línea</Oro>
+    </div>
+    <div style={{ width: 420 * e2, height: 3, background: `linear-gradient(90deg, transparent, ${ORO}, transparent)`, marginTop: 30 }} />
+  </AbsoluteFill>
+);
 
 const Apertura: React.FC = () => {
   const f = useCurrentFrame();
-  const e = interpolate(f, [4, 20], [0, 1], { ...clamp, easing: (x) => 1 - (1 - x) ** 3 });
-  const sal = interpolate(f, [100, 116], [0, 1], clamp);
+  const estrella = p(f, 4, 46, Easing.bezier(0.3, 0.8, 0.3, 1));
+  const sal = p(f, 245, 280);
   return (
     <AbsoluteFill style={{ opacity: 1 - sal }}>
-      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,30,92,0.85) 0%, rgba(6,30,92,0.35) 30%, rgba(6,30,92,0) 45%)" }} />
-      <div style={{ position: "absolute", left: 80, top: 210, background: COLOR.azul, color: COLOR.blanco, fontFamily: FUENTE.rotulo, fontWeight: 800, fontSize: 28, letterSpacing: 4, padding: "8px 20px", clipPath: `inset(0 ${(1 - e) * 100}% 0 0)` }}>NAVIDAD</div>
-      <div style={{ position: "absolute", left: 80, right: 80, top: 290, fontFamily: FUENTE.display, fontWeight: 800, fontSize: 92, lineHeight: 1.02, color: COLOR.blanco, letterSpacing: -2, opacity: e, transform: `translateY(${(1 - e) * 30}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>
-        Un cuento de Navidad <span style={{ color: COLOR.lima }}>en el cielo de La Línea</span>
-      </div>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,15,51,0.85) 0%, rgba(5,15,51,0.55) 40%, rgba(5,15,51,0.2) 70%, rgba(5,15,51,0.6) 100%)" }} />
+      <Estrella e={estrella} x={540} y={400} />
+      <Titulo e={p(f, 30, 52)} e2={p(f, 42, 70, Easing.bezier(0.3, 1.35, 0.6, 1))} />
     </AbsoluteFill>
-  );
-};
-
-const Etiqueta: React.FC = () => {
-  const f = useCurrentFrame();
-  const e = interpolate(f, [6, 18], [0, 1], clamp) * interpolate(f, [150, 165], [1, 0], clamp);
-  return (
-    <div style={{ position: "absolute", left: 80, top: 210, opacity: e, display: "flex", gap: 12, alignItems: "center" }}>
-      <div style={{ background: COLOR.azul, color: COLOR.blanco, fontFamily: FUENTE.rotulo, fontWeight: 800, fontSize: 28, letterSpacing: 4, padding: "8px 20px" }}>NAVIDAD</div>
-      <div style={{ fontFamily: FUENTE.rotulo, fontWeight: 700, fontSize: 30, color: COLOR.blanco, textShadow: "0 2px 12px rgba(0,0,0,0.8)" }}>Espectáculo de drones</div>
-    </div>
   );
 };
 
 const Firma: React.FC = () => {
   const f = useCurrentFrame();
-  const e = interpolate(f, [0, 12], [0, 1], clamp);
+  const e = p(f, 0, 16);
   return (
-    <AbsoluteFill style={{ backgroundColor: COLOR.azul, clipPath: `circle(${e * 120}% at 50% 50%)`, justifyContent: "center", alignItems: "center" }}>
-      <Img src={MARCA.logo} style={{ width: 560, opacity: interpolate(f, [8, 18], [0, 1], clamp) }} />
+    <AbsoluteFill style={{ opacity: e }}>
+      <Cielo />
+      <Destellos n={70} />
+      <Estrella e={p(f, 2, 34)} x={540} y={560} tam={0.8} />
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 800 }}>
+        <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 120, color: CREMA, opacity: p(f, 10, 26), transform: `translateY(${(1 - p(f, 10, 30)) * 20}px)`, textShadow: "0 6px 30px rgba(0,0,0,0.6)" }}>
+          ¡Feliz <Oro>Navidad</Oro>!
+        </div>
+        <Img src={MARCA.logo} style={{ width: 380, marginTop: 70, opacity: p(f, 24, 40) }} />
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/** Brillo dorado breve en cada cambio de tramo. */
+const Brillo: React.FC = () => {
+  const f = useCurrentFrame();
+  const e = Math.sin(p(f, 0, 18) * Math.PI);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", background: `radial-gradient(60% 40% at 50% 38%, rgba(246,226,168,${0.22 * e}) 0%, rgba(246,226,168,0) 70%)` }}>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920">
+        <g transform={`translate(540 560) scale(${e * 1.4}) rotate(${f * 3})`} opacity={e}>
+          <path d="M 0 -40 L 5 -5 L 40 0 L 5 5 L 0 40 L -5 5 L -40 0 L -5 -5 Z" fill={ORO_CLARO} />
+        </g>
+      </svg>
     </AbsoluteFill>
   );
 };
 
 /* ---------- Composición ---------- */
 
-export const DronesNavidad: React.FC = () => {
-  const { fps } = useVideoConfig();
-  return (
-    <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      {LINEA.map((tr, i) => {
-        const ultimo = i === LINEA.length - 1;
-        return (
-          <Sequence key={tr.id} name={tr.id} from={Math.round(tr.en * fps)} durationInFrames={Math.round(tr.dur * fps)} premountFor={fps}>
-            <TramoVideo tr={tr} ultimo={ultimo} />
-            <TramoAudio tr={tr} ultimo={ultimo} />
-          </Sequence>
-        );
-      })}
-      <Sequence name="Apertura" durationInFrames={Math.round(4.2 * fps)}>
-        <Apertura />
+export const DronesNavidad: React.FC = () => (
+  <AbsoluteFill style={{ backgroundColor: NOCHE }}>
+    {LINEA.map((tr, i) => (
+      <Sequence key={tr.id} name={tr.id} from={Math.round(tr.en * FPS)} durationInFrames={Math.round((tr.dur + (i === LINEA.length - 1 ? 1 : 0)) * FPS)} premountFor={FPS}>
+        <TramoVideo tr={tr} />
+        <TramoAudio tr={tr} ultimo={i === LINEA.length - 1} />
       </Sequence>
-      <Sequence name="Etiqueta" from={Math.round(LINEA[1].en * fps)} durationInFrames={Math.round(6 * fps)}>
-        <Etiqueta />
+    ))}
+    <Destellos n={40} fuerza={0.7} />
+    {LINEA.slice(2, -1).map((tr) => (
+      <Sequence key={`b-${tr.id}`} from={Math.round(tr.en * FPS)} durationInFrames={20} layout="none">
+        <Brillo />
       </Sequence>
-      <Subtitulos />
-      <Sequence name="Firma" from={Math.round(FIN_TRAMOS * fps) - 6}>
-        <Firma />
-      </Sequence>
-    </AbsoluteFill>
-  );
-};
+    ))}
+    <Sequence name="Apertura" durationInFrames={Math.round(9.6 * FPS)}>
+      <Apertura />
+    </Sequence>
+    <Subtitulos />
+    <Sequence name="Firma" from={Math.round(FIN_TRAMOS * FPS) - 8}>
+      <Firma />
+    </Sequence>
+  </AbsoluteFill>
+);
 
-/** Portada: el cascanueces sobre el Peñón y el titular. */
+/** Portada: el cascanueces sobre el Peñón, estrella, brillos y titular. */
 export const MiniaturaDrones: React.FC = () => (
-  <AbsoluteFill style={{ backgroundColor: "#000" }}>
-    <OffthreadVideo src={clipEsp("portada")} muted trimBefore={MARGEN * FPS} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(6,30,92,0.9) 0%, rgba(6,30,92,0.4) 30%, rgba(6,30,92,0) 45%)" }} />
-    <div style={{ position: "absolute", left: 80, top: 210, background: COLOR.azul, color: COLOR.blanco, fontFamily: FUENTE.rotulo, fontWeight: 800, fontSize: 32, letterSpacing: 4, padding: "8px 20px" }}>NAVIDAD</div>
-    <div style={{ position: "absolute", left: 80, right: 80, top: 300, fontFamily: FUENTE.display, fontWeight: 800, fontSize: 100, lineHeight: 1.02, color: COLOR.blanco, letterSpacing: -2 }}>
-      Un cuento de Navidad <span style={{ color: COLOR.lima }}>en el cielo de La Línea</span>
-    </div>
-    <Img src={MARCA.logo} style={{ position: "absolute", left: 80, bottom: 200, width: 300 }} />
+  <AbsoluteFill style={{ backgroundColor: NOCHE }}>
+    <OffthreadVideo src={staticFile("drones/esp-portada.mp4")} muted trimBefore={MARGEN * FPS} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,15,51,0.92) 0%, rgba(5,15,51,0.55) 34%, rgba(5,15,51,0.1) 55%, rgba(5,15,51,0.5) 100%)" }} />
+    <Destellos n={50} />
+    <Estrella e={1} x={540} y={330} tam={0.75} />
+    <Titulo e={1} e2={1} />
+    <Img src={MARCA.logo} style={{ position: "absolute", left: 390, bottom: 180, width: 300 }} />
   </AbsoluteFill>
 );

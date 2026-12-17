@@ -1,0 +1,24 @@
+{
+  "desfase": 15.85,
+  "tramos": [
+    { "id": "apertura", "a": [3.4, 13.2], "piezas": [["aer", 3.4, 9.8]] },
+    { "id": "intro", "a": [54.9, 72.4], "piezas": [["desp", 15.0, 9.0], ["aer", 63.9, 8.5]] },
+    { "id": "arbol", "a": [97.45, 107.85], "orden": "aer" },
+    { "id": "soldado", "a": [120.45, 129.05], "orden": "esp" },
+    { "id": "reloj", "a": [165.65, 174.85], "orden": "aer" },
+    { "id": "ratones", "a": [243.45, 252.35], "orden": "esp" },
+    { "id": "batalla", "a": [290.65, 299.65], "orden": "aer" },
+    { "id": "clara", "a": [346.85, 355.25], "orden": "esp" },
+    { "id": "principe", "a": [380.65, 389.85], "orden": "aer" },
+    { "id": "reino", "a": [420.05, 430.05], "orden": "esp" },
+    { "id": "corazon", "a": [496.45, 505.9], "orden": "aer" },
+    { "id": "esferas", "a": [531.85, 541.25], "orden": "esp" },
+    { "id": "reyes", "a": [562.45, 573.15], "orden": "aer" },
+    { "id": "cruz", "a": [592.45, 603.05], "orden": "esp" },
+    { "id": "museo", "a": [655.05, 664.45], "orden": "aer" },
+    { "id": "diez", "a": [710.45, 719.25], "orden": "esp" },
+    { "id": "magico", "a": [783.05, 791.85], "orden": "aer" },
+    { "id": "termina", "a": [812.9, 819.7], "piezas": [["desp", 50.0, 6.8]] },
+    { "id": "feliz", "a": [859.3, 867.4], "piezas": [["aer", 856.0, 8.1]] }
+  ]
+}
