@@ -265,11 +265,11 @@ const Oro: React.FC<{ readonly children: React.ReactNode }> = ({ children }) => 
   <span style={{ background: `linear-gradient(180deg, ${ORO_CLARO} 0%, ${ORO} 55%, #B8902F 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>{children}</span>
 );
 
-const Titulo: React.FC<{ readonly e: number; readonly e2: number }> = ({ e, e2 }) => (
-  <AbsoluteFill style={{ alignItems: "center", paddingTop: 560, paddingLeft: 70, paddingRight: 70 }}>
+const Titulo: React.FC<{ readonly e: number; readonly e2: number; readonly y?: number }> = ({ e, e2, y = 560 }) => (
+  <AbsoluteFill style={{ alignItems: "center", paddingTop: y, paddingLeft: 70, paddingRight: 70 }}>
     <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 84, color: ORO_CLARO, opacity: e, transform: `translateY(${(1 - e) * 24}px)`, textShadow: "0 4px 30px rgba(0,0,0,0.6)" }}>Un cuento de Navidad</div>
-    <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 104, lineHeight: 1.02, color: CREMA, textAlign: "center", letterSpacing: -1.5, marginTop: 10, opacity: e2, transform: `translateY(${(1 - e2) * 30}px) scale(${0.95 + 0.05 * e2})`, textShadow: "0 6px 34px rgba(0,0,0,0.65)" }}>
-      en el cielo de <Oro>La Línea</Oro>
+    <div style={{ fontFamily: SERIF, fontWeight: 600, fontSize: 96, lineHeight: 1.04, color: CREMA, textAlign: "center", letterSpacing: -1.5, marginTop: 10, opacity: e2, transform: `translateY(${(1 - e2) * 30}px) scale(${0.95 + 0.05 * e2})`, textShadow: "0 6px 34px rgba(0,0,0,0.65)" }}>
+      en el cielo de <span style={{ whiteSpace: "nowrap" }}><Oro>La Línea</Oro></span>
     </div>
     <div style={{ width: 420 * e2, height: 3, background: `linear-gradient(90deg, transparent, ${ORO}, transparent)`, marginTop: 30 }} />
   </AbsoluteFill>
@@ -351,10 +351,10 @@ export const DronesNavidad: React.FC = () => (
 export const MiniaturaDrones: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: NOCHE }}>
     <OffthreadVideo src={staticFile("drones/esp-portada.mp4")} muted trimBefore={MARGEN * FPS} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,15,51,0.92) 0%, rgba(5,15,51,0.55) 34%, rgba(5,15,51,0.1) 55%, rgba(5,15,51,0.5) 100%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(5,15,51,0.7) 0%, rgba(5,15,51,0.1) 22%, rgba(5,15,51,0.1) 52%, rgba(5,15,51,0.9) 72%, rgba(5,15,51,0.95) 100%)" }} />
     <Destellos n={50} />
-    <Estrella e={1} x={540} y={330} tam={0.75} />
-    <Titulo e={1} e2={1} />
+    <Estrella e={1} x={540} y={250} tam={0.6} />
+    <Titulo e={1} e2={1} y={1180} />
     <Img src={MARCA.logo} style={{ position: "absolute", left: 390, bottom: 180, width: 300 }} />
   </AbsoluteFill>
 );
