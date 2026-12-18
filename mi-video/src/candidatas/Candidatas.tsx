@@ -171,7 +171,7 @@ const Diosa: React.FC<{ readonly id: Id }> = ({ id }) => {
       {/* destello y onda de luz */}
       <AbsoluteFill style={{ background: `radial-gradient(60% 40% at 50% 44%, rgba(255,250,225,${flash}) 0%, rgba(255,230,150,${flash * 0.8}) 45%, rgba(255,210,110,0) 100%)` }} />
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        <circle cx={540} cy={850} r={300 + anillo * 1400} fill="none" stroke="#FFF6D0" strokeWidth={30 * (1 - anillo)} opacity={1 - anillo} />
+        {f >= T.golpe ? <circle cx={540} cy={850} r={300 + anillo * 1400} fill="none" stroke="#FFF6D0" strokeWidth={30 * (1 - anillo)} opacity={1 - anillo} /> : null}
       </svg>
       <Explosion f={f - T.golpe} />
       <Confeti t={t} n={80} colores={OROS} semilla="dc1" estallido={{ x: 80, y: 1980, t0: T.golpe / FPS }} />
