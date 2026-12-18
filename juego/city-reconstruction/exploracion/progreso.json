@@ -1,5 +1,149 @@
 {
 "edificios": {
+"B-w1387264327": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1387264327",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w720874799": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w720874799",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1347199960": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1347199960",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w257433026": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w257433026",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1153373360": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1153373360",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1327914034": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1327914034",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w108197586": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w108197586",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w257431096": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w257431096",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w42896656": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w42896656",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w769139281": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w769139281",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1247820568": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1247820568",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1220988670": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1220988670",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1327914038": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1327914038",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w692428477": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w692428477",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1220983272": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1220983272",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1267129653": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1267129653",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1259462253": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1259462253",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1087131240": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1087131240",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
 "B-r18344388": {
 "estado": "VALIDANDO",
 "intentos": 0,
@@ -143,6 +287,278 @@
 "lote": "AURORA-01",
 "revisar": 0,
 "actualizado": "2026-10-18 20:53:35"
+},
+"B-w297237751": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w297237751",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1347193501": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1347193501",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w719422967": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w719422967",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w720862894": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w720862894",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1329606844": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1329606844",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1296318896": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1296318896",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1475236311": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1475236311",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1333188073": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1333188073",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1354218026": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w1354218026",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877660169": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877660170": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877664496": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877664505": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877664504": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877664489": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w1086864320": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877664488": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-r19148123": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673090": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673086": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673089": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673088": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673087": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673091": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673062": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673065": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673066": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673063": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673071": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673070": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877673068": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "CEN01-SOL",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w257431100": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "AYUNTAMIENTO",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877660201": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w877660201",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
+},
+"B-w877660200": {
+"estado": "PENDIENTE",
+"intentos": 0,
+"error": null,
+"lote": "S-B-w877660200",
+"revisar": 0,
+"actualizado": "2026-12-18 02:51:21"
 }
 },
 "sectores": {
