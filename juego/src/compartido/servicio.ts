@@ -1,4 +1,5 @@
 import type { Almacen } from "./almacen.ts";
+import { nivelDeXP, UMBRALES } from "./vida/progresion.ts";
 
 /**
  * Lógica de autoridad del juego. La ejecuta el servidor (servidor/index.ts) y,
@@ -126,6 +127,11 @@ export class Servicio {
     this.hash = d.hash;
     this.aleatorio = d.aleatorio;
     this.avisar = d.avisar ?? (() => {});
+  }
+
+  /** Hora de la autoridad (inyectable en las pruebas). */
+  reloj() {
+    return this.ahora();
   }
 
   nuevoId(prefijo: string) {
@@ -516,5 +522,6 @@ export class Servicio {
   }
 }
 
-export const NIVELES = [0, 15, 40, 80, 130, 200, 290, 400, 530, 680, 850, 1050];
-export const nivelDe = (xp: number) => NIVELES.filter((x) => xp >= x).length;
+/** 100 niveles (ver compartido/vida/progresion.ts); los primeros umbrales son los de siempre. */
+export const NIVELES = UMBRALES;
+export const nivelDe = (xp: number) => nivelDeXP(xp);

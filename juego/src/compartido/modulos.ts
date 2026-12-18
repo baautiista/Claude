@@ -9,6 +9,8 @@ import type { Contexto, Servicio } from "./servicio.ts";
 
 export interface Extra {
   escena: string;
+  /** Última posición conocida del jugador en la ciudad (coordenadas del mapa), si está en ella. */
+  pos?: [number, number];
   /** Difunde un evento a todos los de la escena del jugador. */
   aviso: (ev: Record<string, unknown>) => void;
 }

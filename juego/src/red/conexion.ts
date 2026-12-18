@@ -3,6 +3,7 @@ import { registrarModulos } from "../compartido/modulos.ts";
 import { datosDesdeLinea, fijarMapa } from "../compartido/hogar/datos.ts";
 import "../compartido/hogar/hogar.ts";
 import "../compartido/ciudad/correcciones.ts";
+import "../compartido/vida/vida.ts";
 import { DATOS } from "../datos/mapa.ts";
 
 fijarMapa(datosDesdeLinea(DATOS));
@@ -273,7 +274,7 @@ export class Conexion {
     const s = this.servicio!;
     const ctx: Contexto = { jugador: this.jugador };
     const m = this.modulosLocales!;
-    if (op in m.ops) return (await m.ops[op](ctx, args, { escena: this.escena, aviso: (ev) => this.recibir(ev) })) as T;
+    if (op in m.ops) return (await m.ops[op](ctx, args, { escena: this.escena, pos: this.escena === "ciudad" ? this.pos ?? undefined : undefined, aviso: (ev) => this.recibir(ev) })) as T;
     switch (op) {
       case "salas": return [{ nombre: "Esta partida", jugadores: 1, capacidad: 1 }] as T;
       case "unirseSala": return { sala: this.sala } as T;
@@ -339,7 +340,17 @@ export class Conexion {
   /* ── Tiempo real ────────────────────────────────────────────────── */
 
   private ultimoMov = "";
+  /** Última posición del jugador en la ciudad (coordenadas del mapa). */
+  pos: [number, number] | null = null;
+
+  /** Fija la posición en la autoridad antes de una operación que la comprueba. */
+  async fijarPosicion(x: number, y: number) {
+    this.pos = [x, y];
+    if (this.modo === "servidor") await this.llamar("posicion", { x, y });
+  }
+
   mover(x: number, y: number, r: number, anim: string, datos: { nombre: string; ropa: string; piel: string; nivel: number; gesto?: string; gestoT?: number }) {
+    this.pos = [x, y];
     if (this.modo === "local") {
       red.publicar({ nombre: datos.nombre, ropa: datos.ropa, piel: datos.piel, nivel: datos.nivel, x, y, emote: datos.gesto as never, emoteT: datos.gestoT });
       return;

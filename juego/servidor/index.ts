@@ -19,6 +19,7 @@ import { registrarModulos } from "../src/compartido/modulos.ts";
 import { datosDesdeLinea, fijarMapa } from "../src/compartido/hogar/datos.ts";
 import "../src/compartido/hogar/hogar.ts";
 import "../src/compartido/ciudad/correcciones.ts";
+import "../src/compartido/vida/vida.ts";
 
 const RAIZ = dirname(fileURLToPath(import.meta.url));
 const DIST = normalize(join(RAIZ, "..", "dist"));
@@ -85,6 +86,14 @@ const tiempoReal: Record<string, (c: Conexion, args: Record<string, unknown>) =>
       .map((o) => ({ ...publico(o), distancia: Math.round(Math.hypot(o.x - c.x, o.y - c.y)), amigo: servicio.sonAmigos(yo, o.jugador!) }))
       .sort((a, b) => a.distancia - b.distancia)
       .slice(0, 30);
+  },
+  /** Fija la posición antes de una operación que la comprueba (no depende del ritmo de «mov»). */
+  posicion: (c, a) => {
+    const x = Number(a.x), y = Number(a.y);
+    if (!Number.isFinite(x) || !Number.isFinite(y) || Math.abs(x) > 20000 || Math.abs(y) > 20000) throw new ErrorJuego("posicion", "Posición no válida.");
+    c.x = x;
+    c.y = y;
+    return { ok: true };
   },
   enLinea: (c) => [...new Set([...conexiones.values()].filter((o) => o.jugador && o.jugador !== c.jugador).map((o) => o.jugador!))],
   /** Cambiar de escena (entrar o salir de una casa); los módulos validan el permiso. */
@@ -168,7 +177,7 @@ async function atenderRPC(c: Conexion, msg: { id: number; op: string; args?: Rec
       default: {
         if (!c.jugador) throw new ErrorJuego("sesion", "Tienes que entrar con tu cuenta.");
         if (msg.op in tiempoReal) res = tiempoReal[msg.op](c, args);
-        else if (modulos.ops[msg.op]) res = await modulos.ops[msg.op](ctx, args, { escena: c.escena, aviso: (ev) => difundir(claveEscena(c), ev) });
+        else if (modulos.ops[msg.op]) res = await modulos.ops[msg.op](ctx, args, { escena: c.escena, pos: c.escena === "ciudad" && (c.x || c.y) ? [c.x, c.y] : undefined, aviso: (ev) => difundir(claveEscena(c), ev) });
         else if (OPS_SERVICIO.has(msg.op)) res = (servicio as unknown as Record<string, (c: Contexto, a: unknown) => unknown>)[msg.op](ctx, args);
         else throw new ErrorJuego("op", "Operación desconocida.");
       }

@@ -8,6 +8,7 @@ import type { Almacen, Coleccion } from "../src/compartido/almacen.ts";
 const COLECCIONES: Coleccion[] = [
   "jugadores", "usuarios", "sesiones", "partidas", "operaciones", "amistades", "bloqueos", "denuncias", "mensajes",
   "invitaciones", "inmuebles", "interiores", "inventarios", "contratos", "encargos", "carreras", "turnos", "negocios", "ofertas", "correcciones",
+  "vidas", "mundo", "locales", "grupos", "intercambios", "idempotencia",
 ];
 
 export class AlmacenSQLite implements Almacen {

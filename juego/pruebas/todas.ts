@@ -7,6 +7,7 @@ import { fase2 } from "./fase2.ts";
 import { ciudad, EDITOR_PRUEBA } from "./ciudad.ts";
 import { Servidor } from "./utilidades.ts";
 import { viviendas } from "./viviendas.ts";
+import { vida } from "./vida.ts";
 
 process.env.EDITORES = EDITOR_PRUEBA;
 const srv = new Servidor();
@@ -17,6 +18,7 @@ try {
   informes.push(await fase2(srv));
   informes.push(await ciudad(srv));
   informes.push(await viviendas());
+  informes.push(await vida(srv));
 } finally {
   await srv.parar();
   srv.limpiar();
