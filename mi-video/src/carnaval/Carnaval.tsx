@@ -5,8 +5,7 @@
  *
  * CONTINUACIÓN (parte 2, la revelación):
  *  - Último fotograma de esta parte: FOTOGRAMA_FINAL (índice) — la parte 2 empieza en FOTOGRAMA_FINAL + 1.
- *  - La música (public/carnaval/musica.mp3, 62 s) se corta en SEGUNDO_CORTE_MUSICA; la parte 2 debe seguir
- *    reproduciendo el mismo archivo desde ese segundo. Redoble: 38,5–48 s; estallido de la revelación: 48 s.
+ *  - Sin música de fondo (a petición): solo locución y efectos breves. Si se añade música, que sea sobre el vídeo ya unido.
  *  - El fondo dorado es <FondoSuspense t={...} />: para continuar sin saltos, renderizarlo en la parte 2 con
  *    t = SEGUNDO_FINAL + segundos transcurridos (es una función del tiempo, sin estado).
  */
@@ -25,7 +24,6 @@ const FPS = 30;
 export const SEGUNDO_FINAL = 42.6;
 export const DURACION_CARNAVAL = Math.round(SEGUNDO_FINAL * FPS); // 1278 fotogramas
 export const FOTOGRAMA_FINAL = DURACION_CARNAVAL - 1; // 1277
-export const SEGUNDO_CORTE_MUSICA = DURACION_CARNAVAL / FPS; // 42,6 s
 
 const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 1.03, maxCaracteresSubtitulo: 24 });
 const S = (escena: EscenaId, frase: number, palabra?: string, mas = 0) => tiempos.segundoDe({ escena, frase, palabra, mas });
@@ -40,7 +38,10 @@ const p = (f: number, a: number, b: number, e: (t: number) => number = suave) =>
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const img = (n: string) => staticFile(`carnaval/${n}.png`);
 
-const CARNAVAL = ["#FFD23F", "#FF3E7F", "#3EC1FF", "#7CE04A", "#B266FF", "#FF8A1E", "#FFFFFF"];
+const CARNAVAL = ["#FFD23F", "#FF3E7F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E", "#FFFFFF"];
+const AZUL = "#0141EF";
+const AZUL_CLARO = "#3A86FF";
+const MARINO = "#01207A";
 const PLATA = ["#FFFFFF", "#DDE3EE", "#B9C3D6", "#8C98B0", "#EEF2F8"];
 const OROS = ["#FFF1B8", "#F6D36B", "#E3B04B", "#C9922E", "#FFFFFF"];
 const DISPLAY = FUENTE.display;
@@ -193,8 +194,8 @@ const Apertura: React.FC = () => {
   const anio = p(f, 30, 42, salto);
   const prota = p(f, fr(S("apertura", 0, "protagonistas") - ini("apertura")) - 4, fr(S("apertura", 0, "protagonistas") - ini("apertura")) + 8, salto);
   return (
-    <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #6B2BD9 0%, #3A1480 55%, #1C0A47 100%)" }}>
-      <Rayos t={t} colores={["#FF3E7F", "#FFD23F", "#3EC1FF", "#7CE04A", "#B266FF", "#FF8A1E"]} op={0.28} cy={880} />
+    <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #3A86FF 0%, #0141EF 55%, #01207A 100%)" }}>
+      <Rayos t={t} colores={["#FF3E7F", "#FFD23F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E"]} op={0.28} cy={880} />
       <Serpentinas t={t} />
       {/* logos frente a frente */}
       <div style={{ position: "absolute", top: 300, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 36 }}>
@@ -205,16 +206,16 @@ const Apertura: React.FC = () => {
       {/* título */}
       <AbsoluteFill style={{ alignItems: "center", paddingTop: 640 }}>
         <div style={{ transform: `scale(${lerp(2.2, 1, tit)})`, opacity: Math.min(1, tit * 3) }}>
-          <Cinetico texto="Carnaval de la" e={1} tam={78} borde="#1C0A47" giro={0} />
+          <Cinetico texto="Carnaval de la" e={1} tam={78} borde={MARINO} giro={0} />
         </div>
         <div style={{ marginTop: 12, transform: `scale(${lerp(2.2, 1, tit)}) rotate(-4deg)`, opacity: Math.min(1, tit * 3) }}>
-          <Cinetico texto="Concha Fina" e={1} tam={132} color="#FFD23F" borde="#1C0A47" giro={0} />
+          <Cinetico texto="Concha Fina" e={1} tam={132} color="#FFD23F" borde={MARINO} giro={0} />
         </div>
         <div style={{ marginTop: 18, transform: `translateY(${(1 - anio) * 200}px) scale(${lerp(0.3, 1, anio)})`, opacity: Math.min(1, anio * 3) }}>
           <Cinetico texto="2027" e={1} tam={210} color="#FF3E7F" borde="#FFFFFF" giro={0} />
         </div>
         <div style={{ marginTop: 26 }}>
-          <Cinetico texto="Los protagonistas" e={prota} tam={64} fondo="#FFD23F" color="#1C0A47" giro={-3} />
+          <Cinetico texto="Los protagonistas" e={prota} tam={64} fondo="#FFD23F" color={MARINO} giro={-3} />
         </div>
       </AbsoluteFill>
       <Confeti t={t} n={90} estallido={{ x: 120, y: 1950, t0: 0.5 }} semilla="ea" />
@@ -295,7 +296,7 @@ const Lampara: React.FC<{ readonly t: number }> = ({ t }) => (
   </svg>
 );
 
-const PREGONEROS: Persona = { id: "pregoneros", color: "#4B32AD", color2: "#5F42BA", escena: "pregoneros" };
+const PREGONEROS: Persona = { id: "pregoneros", color: AZUL, color2: AZUL_CLARO, escena: "pregoneros" };
 const INFANTIL: Persona = { id: "infantil", color: "#1C7C60", color2: "#36937A", escena: "infantil" };
 const MOMO: Persona = { id: "momo", color: "#BC5E74", color2: "#D16B86", escena: "momo" };
 
@@ -314,7 +315,7 @@ const Pregoneros: React.FC<{ readonly d: number }> = ({ d }) => {
         <>
           <Corazon e={cor} t={t} />
           <AbsoluteFill style={{ alignItems: "center", paddingTop: 1000 }}>
-            <Cinetico texto="Unidos por el Carnaval" e={chip} tam={50} fondo="#FFD23F" color="#2A1268" giro={-4} />
+            <Cinetico texto="Unidos por el Carnaval" e={chip} tam={50} fondo="#FFD23F" color={MARINO} giro={-4} />
           </AbsoluteFill>
         </>
       }
@@ -383,25 +384,47 @@ const textoPlata: React.CSSProperties = {
   filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.45))",
 };
 
-/** Voláor (pez volador plateado) que cruza volando. */
-const Volaor: React.FC<{ readonly t: number; readonly t0: number; readonly y0: number; readonly dir?: 1 | -1; readonly escala?: number }> = ({ t, t0, y0, dir = 1, escala = 1 }) => {
-  const k = (t - t0) / 2.2;
+/** Voláor (pez volador plateado del diseño, entero) que cruza volando. */
+const Volaor: React.FC<{ readonly t: number; readonly t0: number; readonly y0: number; readonly dir?: 1 | -1; readonly escala?: number; readonly pequeno?: boolean; readonly arco?: number }> = ({ t, t0, y0, dir = 1, escala = 1, pequeno = false, arco = 240 }) => {
+  const k = (t - t0) / 2.4;
   if (k < 0 || k > 1) return null;
-  const x = dir === 1 ? lerp(-500, 1300, k) : lerp(1300, -500, k);
-  const y = y0 - Math.sin(k * Math.PI) * 260;
-  const ang = Math.cos(k * Math.PI) * -18 * dir;
+  const w = pequeno ? 379 : 755;
+  const h = pequeno ? 289 : 571;
+  const x = dir === 1 ? lerp(-w * escala - 40, 1080 + 40, k) : lerp(1080 + 40, -w * escala - 40, k);
+  const y = y0 - Math.sin(k * Math.PI) * arco;
+  const ang = Math.cos(k * Math.PI) * -14;
   return (
-    <div style={{ position: "absolute", left: x - 300, top: y - 300, width: 600, height: 600, transform: `rotate(${ang}deg) scale(${escala * dir}, ${escala})` }}>
-      {/* el pez grande de la capa del diseño, recortado */}
-      <Img src={img("volaores-peces")} style={{ position: "absolute", width: 1080, height: 1350, left: -267, top: -442, clipPath: "inset(40% 20% 30% 25%)", transform: `scaleY(${1 + Math.sin(t * 30) * 0.04})` }} />
-    </div>
+    <Img
+      src={img(pequeno ? "volaor-pez-pequeno" : "volaor-pez-grande")}
+      style={{ position: "absolute", left: x, top: y - (h * escala) / 2, width: w * escala, height: h * escala, transform: `scaleX(${dir === 1 ? -1 : 1}) rotate(${ang}deg) scaleY(${1 + Math.sin(t * 26) * 0.035})`, filter: "drop-shadow(0 14px 24px rgba(0,0,0,0.45))" }}
+    />
   );
 };
+
+/** Asteriscos plateados del diseño, dibujados en vector para que nunca queden cortados al girar. */
+const Asteriscos: React.FC<{ readonly t: number }> = ({ t }) => (
+  <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+    {[
+      [120, 300, 150],
+      [960, 520, 190],
+      [80, 1350, 210],
+      [1000, 1550, 140],
+      [560, 1780, 120],
+      [880, 120, 110],
+    ].map(([x, y, r], i) => (
+      <g key={i} transform={`translate(${x} ${y}) rotate(${t * (i % 2 ? 10 : -8) + i * 20}) scale(${1 + Math.sin(t * 1.5 + i) * 0.05})`} opacity={0.16}>
+        {[0, 1, 2, 3, 4, 5].map((k) => (
+          <rect key={k} x={-r * 0.16} y={-r} width={r * 0.32} height={r * 2} rx={r * 0.08} fill="#DDE3EE" transform={`rotate(${k * 30})`} />
+        ))}
+      </g>
+    ))}
+  </svg>
+);
 
 type Premiado = { readonly id: string; readonly capas: readonly string[]; readonly recorte?: string; readonly nombre: readonly string[]; readonly premio: string };
 const PREMIADOS: readonly Premiado[] = [
   { id: "bau", capas: ["volaor-bau-collage"], recorte: "volaor-bau-recorte", nombre: ["“Bau” Miguel Ángel", "Bautista Crespo"], premio: "Voláor de Plata · Carnavalero en activo" },
-  { id: "valdivia", capas: ["volaor-valdivia-collage", "volaor-valdivia-foto"], nombre: ["Miguel Ángel", "Valdivia Brito"], premio: "Voláor de Plata · Carnavalero en descanso" },
+  { id: "valdivia", capas: ["volaor-valdivia-collage"], recorte: "volaor-valdivia-recorte", nombre: ["Miguel Ángel", "Valdivia Brito"], premio: "Voláor de Plata · Carnavalero en descanso" },
   { id: "faeles", capas: ["volaor-faeles-foto"], nombre: ["Los Faeles"], premio: "Voláor de Plata póstumo · 1ª agrupación linense en el Falla" },
 ];
 
@@ -416,11 +439,11 @@ const Tarjeta: React.FC<{ readonly pr: Premiado; readonly f: number; readonly du
   const W = 1000;
   const H = 1250;
   return (
-    <div style={{ position: "absolute", left: 40, top: 250, width: W, height: H, transform: `translateX(${(1 - e) * 1100 - sal * 1100}px) rotate(${(1 - e) * 8 - sal * 8}deg)` }}>
+    <div style={{ position: "absolute", left: 40, top: 285, width: W, height: H, transform: `translateX(${(1 - e) * 1100 - sal * 1100}px) rotate(${(1 - e) * 8 - sal * 8}deg)` }}>
       <Img src={img("volaor-marco")} style={{ position: "absolute", inset: 0, width: W, height: H }} />
       {/* fotos dentro del marco (las capas del diseño ya vienen colocadas en su sitio) */}
       {pr.capas.map((c, i) => (
-        <Img key={c} src={img(c)} style={{ position: "absolute", inset: 0, width: W, height: H, opacity: i === 0 ? 1 : cambio }} />
+        <Img key={c} src={img(c)} style={{ position: "absolute", inset: 0, width: W, height: H, opacity: i === 0 ? 1 : cambio, clipPath: "inset(0 0 30% 0)" }} />
       ))}
       {/* reflejo plateado que barre el marco */}
       <div style={{ position: "absolute", left: "7%", top: "6.5%", width: "86%", height: "69%", overflow: "hidden", mixBlendMode: "screen", pointerEvents: "none" }}>
@@ -449,9 +472,8 @@ const Volaores: React.FC<{ readonly d: number }> = ({ d }) => {
   const titSal = p(f, marcas[0] - 4, marcas[0] + 6);
   return (
     <AbsoluteFill style={{ background: `radial-gradient(110% 70% at 50% 40%, #1E3F8F 0%, ${AZUL_PLATA} 55%, #050F2E 100%)` }}>
-      <Img src={img("volaor-asteriscos")} style={{ position: "absolute", left: -120, top: 0, width: 1320, height: 1650, opacity: 0.18, clipPath: "inset(0 0 9% 0)", transform: `rotate(${t * 4}deg) scale(1.2)` }} />
-      <Img src={img("volaor-deco")} style={{ position: "absolute", left: 0, top: ((t * 120) % 400) - 200, width: 1080, height: 1350, opacity: 0.7 }} />
-      <Confeti t={t} n={40} colores={PLATA} semilla="plata" velocidad={0.8} />
+      <Asteriscos t={t} />
+      <Confeti t={t} n={60} colores={PLATA} semilla="plata" velocidad={0.8} />
       {/* título */}
       <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: 1 - titSal }}>
         <div style={{ transform: `scale(${lerp(2, 1, tit)})`, opacity: Math.min(1, tit * 2), textAlign: "center" }}>
@@ -460,15 +482,17 @@ const Volaores: React.FC<{ readonly d: number }> = ({ d }) => {
         </div>
       </AbsoluteFill>
       {/* rótulo fijo arriba mientras pasan las tarjetas */}
-      <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", opacity: titSal, fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, textTransform: "uppercase", letterSpacing: 2, ...textoPlata }}>Voláores de Plata 2027</div>
+      <div style={{ position: "absolute", top: 200, left: 0, right: 0, textAlign: "center", opacity: titSal, fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, textTransform: "uppercase", letterSpacing: 2, ...textoPlata }}>Voláores de Plata 2027</div>
       {PREMIADOS.map((pr, i) => (
         <Sequence key={pr.id} from={marcas[i]} durationInFrames={marcas[i + 1] - marcas[i] + 8} layout="none">
           <Tarjeta pr={pr} f={f - marcas[i]} dur={marcas[i + 1] - marcas[i] + 8} />
         </Sequence>
       ))}
-      <Volaor t={t} t0={0.2} y0={1100} />
-      <Volaor t={t} t0={marcas[1] / FPS - 0.6} y0={1500} dir={-1} escala={0.8} />
-      <Volaor t={t} t0={marcas[2] / FPS - 0.5} y0={1200} escala={0.9} />
+      {/* los voláores vuelan por zonas sin texto: bajo el título al principio y por la franja inferior entre tarjetas */}
+      <Volaor t={t} t0={0.05} y0={1480} escala={0.7} arco={120} />
+      <Volaor t={t} t0={0.35} y0={560} dir={-1} pequeno escala={0.9} arco={90} />
+      <Volaor t={t} t0={marcas[1] / FPS - 0.9} y0={1800} dir={-1} escala={0.42} arco={60} />
+      <Volaor t={t} t0={marcas[2] / FPS - 0.9} y0={1800} escala={0.42} arco={60} />
     </AbsoluteFill>
   );
 };
@@ -651,7 +675,7 @@ const Subtitulos: React.FC = () => {
           const activa = ms >= c.startMs && ms < c.endMs + 80;
           const dicha = ms >= c.startMs;
           return (
-            <span key={k} style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 54, textTransform: "uppercase", color: activa ? "#FFD23F" : dicha ? "#FFFFFF" : "rgba(255,255,255,0.55)", WebkitTextStroke: "9px #160A33", paintOrder: "stroke fill", display: "inline-block", transform: `translateY(${activa ? -4 : 0}px)`, marginLeft: "0.2em", marginRight: "0.2em" }}>
+            <span key={k} style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 54, textTransform: "uppercase", color: activa ? "#FFD23F" : dicha ? "#FFFFFF" : "rgba(255,255,255,0.55)", WebkitTextStroke: "9px #01207A", paintOrder: "stroke fill", display: "inline-block", transform: `translateY(${activa ? -4 : 0}px)`, marginLeft: "0.2em", marginRight: "0.2em" }}>
               {c.text.trim()}
             </span>
           );
@@ -682,7 +706,7 @@ const PIEZAS: { readonly id: EscenaId; readonly C: React.FC<{ readonly d: number
 ];
 
 const TRANSICION: Record<string, readonly string[]> = {
-  pregoneros: ["#FFD23F", "#FF3E7F", "#4B32AD"],
+  pregoneros: ["#FFD23F", "#FF3E7F", AZUL],
   infantil: ["#FF8A1E", "#7CE04A", "#1C7C60"],
   momo: ["#3EC1FF", "#FFD23F", "#BC5E74"],
   volaores: ["#FFFFFF", "#B9C3D6", "#0D2156"],
@@ -692,14 +716,9 @@ const TRANSICION: Record<string, readonly string[]> = {
 export const CarnavalProtagonistas: React.FC = () => {
   const frame = useCurrentFrame();
   const s = frame / FPS;
-  const volMusica = (f: number) => {
-    const t = f / FPS;
-    // bajo la voz, más presencia en las transiciones y crece en el redoble; SIN fundido final
-    return interpolate(t, [0, 0.3, 3.2, 38.2, 39.5, SEGUNDO_FINAL], [0.0, 0.42, 0.28, 0.28, 0.55, 0.72], clamp);
-  };
   const logos = p(frame, fr(ini("pregoneros")), fr(ini("pregoneros")) + 12) * (1 - p(frame, fr(ini("suspense")) - 20, fr(ini("suspense"))));
   return (
-    <AbsoluteFill style={{ backgroundColor: "#1C0A47" }}>
+    <AbsoluteFill style={{ backgroundColor: MARINO }}>
       {PIEZAS.map(({ id, C }, k) => {
         const desde = k === 0 ? 0 : fr(ini(id));
         const hasta = k === PIEZAS.length - 1 ? DURACION_CARNAVAL : fr(ini(PIEZAS[k + 1].id));
@@ -719,7 +738,6 @@ export const CarnavalProtagonistas: React.FC = () => {
         <Subtitulos />
       </Sequence>
       <Audio name="Locución" src={staticFile("carnaval/locucion.mp3")} />
-      <Audio name="Música" src={staticFile("carnaval/musica.mp3")} volume={volMusica} />
       <Sfx src="confeti" en={0.45} vol={0.4} />
       <Sfx src="golpe" en={0.6} vol={0.35} />
       {Object.keys(TRANSICION).map((id) => (
@@ -737,17 +755,17 @@ export const CarnavalProtagonistas: React.FC = () => {
 
 /** Portada: los dos medios, el Carnaval 2027 y los protagonistas. */
 export const MiniaturaCarnaval: React.FC = () => (
-  <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #6B2BD9 0%, #3A1480 55%, #1C0A47 100%)" }}>
-    <Rayos t={0.4} colores={["#FF3E7F", "#FFD23F", "#3EC1FF", "#7CE04A", "#B266FF", "#FF8A1E"]} op={0.25} cy={1000} />
+  <AbsoluteFill style={{ background: "radial-gradient(90% 60% at 50% 45%, #3A86FF 0%, #0141EF 55%, #01207A 100%)" }}>
+    <Rayos t={0.4} colores={["#FF3E7F", "#FFD23F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E"]} op={0.25} cy={1000} />
     <Img src={img("pregoneros-recorte")} style={{ position: "absolute", left: -180, top: 640, width: 980, height: 1225 }} />
     <Img src={img("momo-recorte")} style={{ position: "absolute", left: 380, top: 700, width: 900, height: 1125 }} />
     <Img src={img("infantil-recorte")} style={{ position: "absolute", left: 120, top: 860, width: 860, height: 1075 }} />
-    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(28,10,71,0.95) 0%, rgba(28,10,71,0.6) 30%, rgba(28,10,71,0) 45%)" }} />
+    <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(1,32,122,0.95) 0%, rgba(1,32,122,0.6) 30%, rgba(1,32,122,0) 45%)" }} />
     <Logos e={1} arriba={130} />
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 300 }}>
-      <Cinetico texto="Protagonistas del" e={1} tam={70} giro={0} borde="#1C0A47" />
+      <Cinetico texto="Protagonistas del" e={1} tam={70} giro={0} borde={MARINO} />
       <div style={{ marginTop: 10 }}>
-        <Cinetico texto="Carnaval 2027" e={1} tam={120} color="#FFD23F" borde="#1C0A47" giro={-3} />
+        <Cinetico texto="Carnaval 2027" e={1} tam={120} color="#FFD23F" borde={MARINO} giro={-3} />
       </div>
       <div style={{ marginTop: 16 }}>
         <Cinetico texto="Concha Fina" e={1} tam={56} fondo="#FF3E7F" color="#FFFFFF" giro={2} />

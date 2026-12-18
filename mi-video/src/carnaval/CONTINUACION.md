@@ -2,7 +2,7 @@
 
 Vídeo conjunto **Carnavalinense × InfoLinense**. Esta parte termina **exactamente** en
 «Y nuestra Diosa del Carnaval de la Concha Fina 2027 será…», sobre un fondo dorado que sigue en movimiento.
-No hay fundido, ni créditos, ni logos de cierre, ni final musical.
+No hay fundido, ni créditos, ni logos de cierre.
 
 ## Datos de corte
 
@@ -15,22 +15,12 @@ No hay fundido, ni créditos, ni logos de cierre, ni final musical.
 | Fin de la última palabra («será…») | 41,57 s (fotograma 1247) |
 | Fotograma de referencia | `out/carnaval/ultimo-fotograma-1277.png` |
 
-## Música
+## Sonido
 
-- Archivo: `public/carnaval/musica.mp3` (61,99 s, instrumental carnavalero generado con ElevenLabs Music: caja, bombo y guitarras).
-- Esta parte usa la música de **0,000 s a 42,600 s**, sin fundido. **La parte 2 debe continuar el mismo archivo desde 42,600 s.**
-- Secciones del archivo:
-  - 0–3,5 s apertura
-  - 3,5–22,5 s groove de comparsa
-  - 22,5–33 s plata (más ligero, brillos)
-  - 33–38,5 s Diosa (emotivo)
-  - **38,5–48 s redoble de caja en crescendo, sin resolver**
-  - **48 s: estallido** (bombo + platillo)
-  - 48–62 s groove de celebración
-
-  La revelación cae de forma natural en **48,0 s de música = 5,4 s después del corte** (fotograma 1440 del vídeo completo).
-- Volumen de la música al final de la parte 1: **0,72** (sobre 1). La parte 2 debe empezar con ese mismo volumen.
-- Audio final sin normalizar ni comprimir, para que el empalme sea idéntico. Si se normaliza, hay que aplicar la misma ganancia fija a las dos partes, o hacerlo después de unirlas.
+- **Sin música de fondo** (a petición de InfoLinense): solo la locución y efectos breves (confeti, barridos, brillos).
+- No hay ningún efecto sonando en el corte: el vídeo acaba en silencio tras «será…» (la voz termina en 41,57 s).
+- Si se añade música, ponerla sobre el vídeo ya unido, para que sea continua.
+- El archivo `public/carnaval/musica.mp3` (61,99 s, con redoble de 38,5 a 48 s y estallido a 48 s) se queda en el proyecto por si se quiere usar en la pieza completa.
 
 ## Fondo dorado (continuidad visual)
 
