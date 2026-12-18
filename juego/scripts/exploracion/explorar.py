@@ -755,6 +755,52 @@ def siguiente(a):
 
 # ── Panel ────────────────────────────────────────────────────────────
 
+def punto_de_vista(e):
+    """Punto de la calle desde el que mirar la fachada del edificio: 8 m delante de su fachada
+    a la calle más larga, mirando hacia el centro. Devuelve (lon, lat, rumbo)."""
+    import math
+    d = json.loads(e["datos"])
+    h = d.get("huella") or []
+    caras = d.get("caras") or []
+    mejor = None
+    n = len(h)
+    area2 = sum(h[i][0] * h[(i + 1) % n][1] - h[(i + 1) % n][0] * h[i][1] for i in range(n)) if n >= 3 else 0
+    for i in range(n):
+        if caras and i < len(caras) and caras[i] != "calle":
+            continue
+        (x0, y0), (x1, y1) = h[i], h[(i + 1) % n]
+        lar = math.hypot(x1 - x0, y1 - y0)
+        if lar > 1 and (not mejor or lar > mejor[0]):
+            nx, ny = ((y1 - y0) / lar, -(x1 - x0) / lar) if area2 > 0 else (-(y1 - y0) / lar, (x1 - x0) / lar)
+            mejor = (lar, (x0 + x1) / 2 + nx * 8, (y0 + y1) / 2 + ny * 8)
+    cx, cy = (mejor[1], mejor[2]) if mejor else (e["x"], e["y"] + 10)
+    rumbo = (math.degrees(math.atan2(e["x"] - cx, -(e["y"] - cy))) + 360) % 360
+    lon, lat = a_lonlat(cx, cy)
+    return round(lon, 6), round(lat, 6), round(rumbo)
+
+
+def buscar_edificios(c, q, limite=60):
+    """Edificios por id, calle o lote, con los enlaces para verlos en Street View o Apple Maps."""
+    q = (q or "").strip()
+    filas = c.execute("""SELECT DISTINCT e.* FROM edificios e LEFT JOIN edificio_calle ec ON ec.edificio=e.id
+                         WHERE e.id LIKE ? OR ec.calle LIKE ? OR e.lote LIKE ? OR e.barrio LIKE ? LIMIT ?""",
+                      (f"%{q}%", f"%{q}%", f"%{q}%", f"%{q}%", limite)).fetchall()
+    out = []
+    for e in filas:
+        lon, lat, rumbo = punto_de_vista(e)
+        calles = [r[0] for r in c.execute("SELECT calle FROM edificio_calle WHERE edificio=?", (e["id"],))]
+        fotos = c.execute("SELECT COUNT(*) FROM foto_edificio WHERE edificio=?", (e["id"],)).fetchone()[0]
+        nombre = urllib.parse.quote(f"{calles[0] if calles else ''}, La Línea de la Concepción")
+        out.append({
+            "id": e["id"], "barrio": e["barrio"], "calles": calles, "estado": e["estado"], "lote": e["lote"], "fotos": fotos,
+            "lon": lon, "lat": lat, "rumbo": rumbo,
+            # API oficial de URL de Google Maps y esquema público de Apple Maps: se abren en el navegador del usuario.
+            "streetView": f"https://www.google.com/maps/@?api=1&map_action=pano&viewpoint={lat},{lon}&heading={rumbo}&pitch=8&fov=80",
+            "appleMaps": f"https://maps.apple.com/?ll={lat},{lon}&z=19&t=k&q={nombre}",
+        })
+    return out
+
+
 def estadisticas(c):
     t = lambda q, *p: c.execute(q, p).fetchone()[0]  # noqa: E731
     por_barrio = []
@@ -807,6 +853,14 @@ def panel(a):
         def do_GET(self):  # noqa: N802
             if self.path.startswith("/api/estado"):
                 d = json.dumps(estadisticas(conectar()), ensure_ascii=False).encode()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.end_headers()
+                self.wfile.write(d)
+                return
+            if self.path.startswith("/api/edificios"):
+                q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query).get("q", [""])[0]
+                d = json.dumps(buscar_edificios(conectar(), q), ensure_ascii=False).encode()
                 self.send_response(200)
                 self.send_header("Content-Type", "application/json; charset=utf-8")
                 self.end_headers()

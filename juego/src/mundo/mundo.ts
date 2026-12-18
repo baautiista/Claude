@@ -86,6 +86,8 @@ export interface FichaEdificio {
   idx: number;
   /** Punto del mapa delante de su fachada (para ir andando). */
   punto: Punto;
+  /** Centro del edificio (para mirar hacia él desde la calle). */
+  centro: Punto;
 }
 
 const NOMBRE_ESTILO: Record<number, string> = {
@@ -3271,7 +3273,7 @@ export class Mundo {
       const d = (z.rotulo[0] - b.x) ** 2 + (z.rotulo[1] - b.y) ** 2;
       if (d < dB) (dB = d), (barrio = z.nombre);
     }
-    return { tipo: NOMBRE_ESTILO[b.estilo] ?? "Edificio", plantas: b.pl, calle, barrio, comercio: b.tienda, punto, idx: b.idx };
+    return { tipo: NOMBRE_ESTILO[b.estilo] ?? "Edificio", plantas: b.pl, calle, barrio, comercio: b.tienda, punto, centro: [b.x, b.y], idx: b.idx };
   }
 
   /* ── Sincronizar con la partida ─────────────────────────────────────── */

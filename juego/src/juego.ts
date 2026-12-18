@@ -1,4 +1,5 @@
-import { LUGARES, nodoCercano, ZONAS, zonaDeLugar, type LugarId, type Punto, type Zona } from "./datos/mapa";
+import { visoresEdificio } from "./compartido/visores";
+import { DATOS, LUGARES, nodoCercano, ZONAS, zonaDeLugar, type LugarId, type Punto, type Zona } from "./datos/mapa";
 import { PERSONAJES, type PersonajeId } from "./datos/personajes";
 import {
   dormir, esMadrugada, g, ganarXP, guardar, HABILIDADES, hora, nivel, NIVELES, pasarTiempo, progresoNivel, sinLeer, VIENTOS, type Estado, type Habilidad,
@@ -529,6 +530,15 @@ export class Juego {
       /vivienda|casa/i.test(f.tipo) || f.comercio || f.plantas > 1
         ? this.boton({ icono: html(iconoJuego("edificio", 26)), titulo: "Viviendas en este edificio", sub: "Hogar Linense: precios, planos y visitas", fn: () => void import("./ui/hogar").then((m) => m.abrirHogar(this, { edificio: f.idx })) })
         : null,
+      // Consulta visual del edificio real en el navegador (se abre fuera del juego; no se copia nada).
+      (() => {
+        const v = visoresEdificio(DATOS.proy, f.punto, f.centro, f.calle ? `${f.calle}, La Línea de la Concepción` : "");
+        const abrir = (url: string) => window.open(url, "_blank", "noopener");
+        return h("div", { class: "acciones" },
+          this.boton({ icono: "lupa", titulo: "Ver en Street View", sub: `Desde ${f.calle || "la calle"}, mirando a la fachada (${v.rumbo}°)`, fn: () => abrir(v.streetView) }),
+          this.boton({ icono: "lupa", titulo: "Ver en Apple Maps", sub: "Look Around se abre desde el mapa si hay cobertura", fn: () => abrir(v.appleMaps) }),
+        );
+      })(),
     ]);
     void panel;
     // Sin repintado, pero el mapa sigue respondiendo para tocar otro edificio.

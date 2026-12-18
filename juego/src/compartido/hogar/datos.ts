@@ -17,6 +17,9 @@ export interface DatosMapa {
   edificios: EdificioMapa[];
   barrios: { id: string; nombre: string; x: number; y: number }[];
   casaAbuela: [number, number];
+  /** Puntos de interés reales (nombre → x, y) y proyección (lon/lat → juego). */
+  poi?: Record<string, [number, number]>;
+  proy?: { lon0: number; lat0: number; kx: number; ky: number };
 }
 
 /** Barrios con su punto de referencia (lon, lat). */
@@ -31,7 +34,7 @@ export const BARRIOS_GEO = [
 export const CASA_ABUELA_GEO = { lon: -5.3418, lat: 36.1676 };
 
 /** Construye los datos desde el contenido de linea.json. */
-export function datosDesdeLinea(linea: { proy: { lon0: number; lat0: number; kx: number; ky: number }; edificios: number[][] }): DatosMapa {
+export function datosDesdeLinea(linea: { proy: { lon0: number; lat0: number; kx: number; ky: number }; edificios: number[][]; poi?: Record<string, readonly [number, number]> }): DatosMapa {
   const p = linea.proy;
   const geo = (lon: number, lat: number): [number, number] => [(lon - p.lon0) * p.kx, (p.lat0 - lat) * p.ky];
   return {
@@ -41,6 +44,8 @@ export function datosDesdeLinea(linea: { proy: { lon0: number; lat0: number; kx:
       return { id: b.id, nombre: b.nombre, x, y };
     }),
     casaAbuela: geo(CASA_ABUELA_GEO.lon, CASA_ABUELA_GEO.lat),
+    poi: Object.fromEntries(Object.entries(linea.poi ?? {}).map(([k, v]) => [k, [v[0], v[1]] as [number, number]])),
+    proy: p,
   };
 }
 

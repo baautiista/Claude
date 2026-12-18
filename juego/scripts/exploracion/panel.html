@@ -37,6 +37,12 @@
 </header>
 <main>
   <div class="cifras" id="cifras"></div>
+  <section>
+    <h2>Edificios: ver la fachada real</h2>
+    <p class="vacio" style="margin:0 0 8px">Busca por calle, lote, barrio o id. Los enlaces abren Street View o Apple Maps en tu navegador, desde la calle y mirando a la fachada. Solo sirven para consultar a ojo: no se descarga nada ni se copia geometría.</p>
+    <form id="buscar" style="display:flex;gap:8px;margin-bottom:8px"><input id="q" placeholder="Calle Real, AURORA-01, B-w1259462230…" style="flex:1;font:inherit;padding:4px 8px;border-radius:6px;border:1px solid var(--borde);background:var(--tarjeta);color:var(--texto)"><button>Buscar</button></form>
+    <table id="edificios"></table>
+  </section>
   <section><h2>Cola de trabajo</h2><div id="estados"></div></section>
   <section><h2>Avance por barrio y prioridad</h2><table id="barrios"></table></section>
   <section><h2>Fuentes consultadas</h2><table id="consultas"></table></section>
@@ -68,6 +74,14 @@ async function cargar() {
   $("#errores").innerHTML = "<tr><th>Edificio</th><th>Barrio</th><th>Error</th><th>Fecha</th></tr>" + (d.errores.map((e) => `<tr><td>${esc(e.id)}</td><td>${esc(e.barrio)}</td><td>${esc(e.error)}</td><td>${esc(e.actualizado)}</td></tr>`).join("") || '<tr><td class="vacio" colspan="4">Sin errores.</td></tr>');
   $("#eventos").innerHTML = "<tr><th>Fecha</th><th>Edificio</th><th>De</th><th>A</th><th>Nota</th></tr>" + d.eventos.map((e) => `<tr><td>${esc(e.fecha)}</td><td>${esc(e.edificio)}</td><td>${esc(e.de)}</td><td>${esc(e.a)}</td><td>${esc(e.nota)}</td></tr>`).join("");
 }
+async function buscar(ev) {
+  ev?.preventDefault();
+  const lista = await (await fetch("/api/edificios?q=" + encodeURIComponent($("#q").value))).json();
+  $("#edificios").innerHTML = "<tr><th>Edificio</th><th>Calle</th><th>Estado</th><th>Fotos</th><th>Ver la fachada</th></tr>" + (lista.map((e) =>
+    `<tr><td>${esc(e.id)}${e.lote ? ` <span class="estado">${esc(e.lote)}</span>` : ""}</td><td>${esc(e.calles.join(", "))}</td><td><span class="estado">${esc(e.estado)}</span></td><td>${e.fotos}</td>
+     <td><a href="${esc(e.streetView)}" target="_blank" rel="noopener">Street View (${e.rumbo}°)</a> · <a href="${esc(e.appleMaps)}" target="_blank" rel="noopener">Apple Maps / Look Around</a></td></tr>`).join("") || '<tr><td class="vacio" colspan="5">Sin resultados.</td></tr>');
+}
+$("#buscar").onsubmit = buscar;
 cargar();
 setInterval(cargar, 10000);
 </script>
