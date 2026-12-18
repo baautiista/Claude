@@ -405,27 +405,49 @@ export const CarnavalDefinitivo: React.FC = () => {
   );
 };
 
-/** Portada de la versión definitiva: la Diosa en el centro, rodeada de protagonistas. */
-export const MiniaturaDefinitivo: React.FC = () => {
-  const W = 860;
-  const H = (W * 1350) / 1080;
+/** Figura recortada colocada por la cabeza: (hx, top) = centro de la cabeza y parte superior; wc = ancho del lienzo mostrado. */
+const Figura: React.FC<{ readonly src: string; readonly cab: number; readonly y0: number; readonly hx: number; readonly top: number; readonly wc: number; readonly asp?: number; readonly halo?: boolean; readonly fundir?: number }> = ({ src, cab, y0, hx, top, wc, asp = 1688 / 1350, halo = false, fundir }) => {
+  const hc = wc * asp;
   return (
-    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${AZUL} 0%, ${AZUL_CLARO} 45%, #E8B64A 75%, #8A5A12 100%)` }}>
-      <Rayos t={0.3} colores={["#FFF4CC", "#FFF4CC00"]} op={0.25} cy={1050} />
-      <Img src={staticFile("carnaval/momo-recorte.png")} style={{ position: "absolute", left: -330, top: 760, width: 900, height: 1125, filter: "brightness(0.85)" }} />
-      <Img src={staticFile("carnaval/jartible-recorte.png")} style={{ position: "absolute", left: 470, top: 780, width: 860, height: 1075, filter: "brightness(0.85)" }} />
-      <Img src={imgCand("lola-recorte")} style={{ position: "absolute", left: 540 - W * CENTRO_RECORTE.lola, top: 1920 - H - 120, width: W, height: H, filter: "drop-shadow(0 0 50px rgba(255,214,120,0.9)) drop-shadow(0 18px 30px rgba(0,0,0,0.45))" }} />
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, ${MARINO}F2 0%, ${MARINO}99 26%, ${MARINO}00 40%, rgba(74,46,7,0) 72%, rgba(74,46,7,0.85) 90%)` }} />
-      <Logos e={1} arriba={130} />
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 290 }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 64, color: "#FFFFFF", textTransform: "uppercase", WebkitTextStroke: `9px ${MARINO}`, paintOrder: "stroke fill" }}>Protagonistas del</div>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 118, lineHeight: 1, color: "#FFD23F", textTransform: "uppercase", WebkitTextStroke: `12px ${MARINO}`, paintOrder: "stroke fill", transform: "rotate(-3deg)", marginTop: 6 }}>Carnaval 2027</div>
-        <div style={{ marginTop: 16, fontFamily: DISPLAY, fontWeight: 900, fontSize: 52, color: "#FFFFFF", background: "#FF3E7F", padding: "8px 26px 10px", borderRadius: 14, textTransform: "uppercase", transform: "rotate(2deg)" }}>Concha Fina</div>
-      </AbsoluteFill>
-      <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 250 }}>
-        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 40, letterSpacing: 2, textTransform: "uppercase", color: "#4A2E07", background: "linear-gradient(180deg, #FFF6D0 0%, #F6D36B 50%, #D9A642 100%)", padding: "12px 30px 14px", borderRadius: 12, boxShadow: "0 10px 26px rgba(60,30,0,0.5)" }}>Lola Bautista Lima · Diosa 2027</div>
-      </AbsoluteFill>
-      <Confeti t={1.1} n={70} colores={[...OROS, "#FFFFFF", "#FF3E7F", "#3EC1FF"]} semilla="portada-def" />
-    </AbsoluteFill>
+    <Img
+      src={src}
+      style={{ position: "absolute", left: hx - cab * wc, top: top - y0 * hc, width: wc, height: hc, ...(fundir ? { WebkitMaskImage: `linear-gradient(180deg, #000 ${fundir * 100 - 8}%, transparent ${fundir * 100}%)`, maskImage: `linear-gradient(180deg, #000 ${fundir * 100 - 8}%, transparent ${fundir * 100}%)` } : {}), filter: halo ? "drop-shadow(0 0 45px rgba(255,214,120,0.95)) drop-shadow(0 14px 26px rgba(0,0,0,0.45))" : "drop-shadow(0 14px 26px rgba(0,0,0,0.45))" }}
+    />
   );
 };
+
+/** Portada de la versión definitiva: todos los protagonistas, con la Diosa en el centro. */
+export const MiniaturaDefinitivo: React.FC = () => (
+  <AbsoluteFill style={{ background: `linear-gradient(180deg, ${AZUL} 0%, ${AZUL_CLARO} 40%, #E8B64A 72%, #8A5A12 100%)` }}>
+    <Rayos t={0.3} colores={["#FFF4CC", "#FFF4CC00"]} op={0.25} cy={1050} />
+    {/* fila de atrás: Voláores de Plata, Dios Momo y Jartible */}
+    <Figura src={staticFile("carnaval/volaor-bau-recorte.png")} cab={0.495} y0={0.019} hx={118} top={590} wc={400} fundir={0.69} />
+    <Figura src={staticFile("carnaval/volaor-valdivia-recorte.png")} cab={0.489} y0={0.054} hx={330} top={620} wc={380} fundir={0.69} />
+    <Figura src={staticFile("carnaval/momo-recorte.png")} cab={0.467} y0={0.169} hx={560} top={600} wc={470} />
+    <Figura src={staticFile("carnaval/jartible-recorte.png")} cab={0.458} y0={0.213} hx={880} top={620} wc={460} asp={1687 / 1350} />
+    {/* fila del medio: pregoneros, pregonera infantil y Los Faeles */}
+    <Figura src={staticFile("carnaval/pregoneros-recorte.png")} cab={0.5} y0={0.177} hx={290} top={850} wc={600} />
+    <Figura src={staticFile("carnaval/infantil-recorte.png")} cab={0.437} y0={0.077} hx={700} top={830} wc={500} />
+    <div style={{ position: "absolute", left: 868, top: 900, width: 190, padding: "8px 8px 26px", background: "#F4F6FA", transform: "rotate(4deg)", boxShadow: "0 12px 24px rgba(0,0,0,0.45)" }}>
+      <div style={{ width: 174, height: 134, overflow: "hidden", position: "relative" }}>
+        <Img src={staticFile("carnaval/volaor-faeles-foto.png")} style={{ position: "absolute", width: 174 / 0.728, height: (174 / 0.728) * 1.25, left: -0.136 * (174 / 0.728), top: -0.112 * (174 / 0.728) * 1.25 }} />
+      </div>
+      <div style={{ position: "absolute", bottom: 4, left: 0, right: 0, textAlign: "center", fontFamily: DISPLAY, fontWeight: 900, fontSize: 16, color: MARINO, textTransform: "uppercase" }}>Los Faeles</div>
+    </div>
+    {/* delante: las Ninfas y la Diosa en el centro */}
+    <Figura src={imgCand("aitana-recorte")} cab={0.669} y0={0.113} hx={185} top={1170} wc={640} asp={1687 / 1350} />
+    <Figura src={imgCand("ana-recorte")} cab={0.727} y0={0.191} hx={895} top={1185} wc={640} asp={1687 / 1350} />
+    <Figura src={imgCand("lola-recorte")} cab={0.724} y0={0.08} hx={540} top={1120} wc={740} asp={1687 / 1350} halo />
+    <AbsoluteFill style={{ background: `linear-gradient(180deg, ${MARINO}F2 0%, ${MARINO}AA 22%, ${MARINO}00 32%, rgba(74,46,7,0) 78%, rgba(74,46,7,0.9) 92%)` }} />
+    <Logos e={1} arriba={130} />
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: 270 }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 60, color: "#FFFFFF", textTransform: "uppercase", WebkitTextStroke: `9px ${MARINO}`, paintOrder: "stroke fill" }}>Protagonistas del</div>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 112, lineHeight: 1, color: "#FFD23F", textTransform: "uppercase", WebkitTextStroke: `12px ${MARINO}`, paintOrder: "stroke fill", transform: "rotate(-3deg)", marginTop: 4 }}>Carnaval 2027</div>
+      <div style={{ marginTop: 12, fontFamily: DISPLAY, fontWeight: 900, fontSize: 46, color: "#FFFFFF", background: "#FF3E7F", padding: "6px 24px 8px", borderRadius: 14, textTransform: "uppercase", transform: "rotate(2deg)" }}>Concha Fina</div>
+    </AbsoluteFill>
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 230 }}>
+      <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 40, letterSpacing: 2, textTransform: "uppercase", color: "#4A2E07", background: "linear-gradient(180deg, #FFF6D0 0%, #F6D36B 50%, #D9A642 100%)", padding: "12px 30px 14px", borderRadius: 12, boxShadow: "0 10px 26px rgba(60,30,0,0.5)" }}>Lola Bautista Lima · Diosa 2027</div>
+    </AbsoluteFill>
+    <Confeti t={1.1} n={60} colores={[...OROS, "#FFFFFF", "#FF3E7F", "#3EC1FF"]} semilla="portada-def" />
+  </AbsoluteFill>
+);
