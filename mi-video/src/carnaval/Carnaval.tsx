@@ -385,8 +385,8 @@ const textoPlata: React.CSSProperties = {
 };
 
 /** Voláor (pez volador plateado del diseño, entero) que cruza volando. */
-const Volaor: React.FC<{ readonly t: number; readonly t0: number; readonly y0: number; readonly dir?: 1 | -1; readonly escala?: number; readonly pequeno?: boolean; readonly arco?: number }> = ({ t, t0, y0, dir = 1, escala = 1, pequeno = false, arco = 240 }) => {
-  const k = (t - t0) / 2.4;
+const Volaor: React.FC<{ readonly t: number; readonly t0: number; readonly y0: number; readonly dir?: 1 | -1; readonly escala?: number; readonly pequeno?: boolean; readonly arco?: number; readonly dur?: number }> = ({ t, t0, y0, dir = 1, escala = 1, pequeno = false, arco = 240, dur = 2.4 }) => {
+  const k = (t - t0) / dur;
   if (k < 0 || k > 1) return null;
   const w = pequeno ? 379 : 755;
   const h = pequeno ? 289 : 571;
@@ -489,8 +489,8 @@ const Volaores: React.FC<{ readonly d: number }> = ({ d }) => {
         </Sequence>
       ))}
       {/* los voláores vuelan por zonas sin texto: bajo el título al principio y por la franja inferior entre tarjetas */}
-      <Volaor t={t} t0={0.05} y0={1480} escala={0.7} arco={120} />
-      <Volaor t={t} t0={0.35} y0={560} dir={-1} pequeno escala={0.9} arco={90} />
+      <Volaor t={t} t0={0} y0={1480} escala={0.7} arco={120} dur={Math.min(1.6, marcas[0] / FPS - 0.1)} />
+      <Volaor t={t} t0={0.1} y0={560} dir={-1} pequeno escala={0.9} arco={90} dur={Math.min(1.5, marcas[0] / FPS - 0.2)} />
       <Volaor t={t} t0={marcas[1] / FPS - 0.9} y0={1800} dir={-1} escala={0.42} arco={60} />
       <Volaor t={t} t0={marcas[2] / FPS - 0.9} y0={1800} escala={0.42} arco={60} />
     </AbsoluteFill>
