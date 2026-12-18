@@ -133,7 +133,7 @@ export const HISTORIAS: Historia[] = [
         titulo: "Conocer a los vecinos", texto: "Preséntale a la gente del barrio.",
         pasos: [
           { tipo: "hablar", npc: "lola", lugar: "bar", texto: "Llévalo al bar de Lola", dice: "¡Bienvenido! El primer café es de la casa. El segundo ya lo pagas tú, ¿eh?" },
-          { tipo: "hablar", npc: "carmen", lugar: "sanBernardo", texto: "Preséntale a Carmen en San Bernardo", dice: "Qué chico más educado. Ya sabes, hijo: si te falta sal, toca en mi puerta." },
+          { tipo: "hablar", npc: "carmen", lugar: "casaAbuela", texto: "Preséntale a Carmen en San Bernardo", dice: "Qué chico más educado. Ya sabes, hijo: si te falta sal, toca en mi puerta." },
         ],
       },
       {

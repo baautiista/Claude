@@ -32,6 +32,7 @@ import { arbolesToros, CENTRO_TOROS, construirToros, solidosToros } from "./sect
 import { CENTRO_MERCADO, construirMercado, solidosMercado } from "./sectores/mercado";
 import { Marcadores } from "./marcadores";
 import { oclusion, parchearEscena } from "./oclusion";
+import { Vida3D } from "./vida3d";
 import { GestorCiudad, auditarEdificio, SUSTITUIDOS } from "./ciudad/teselas";
 import { ModelosBlender, cargarModelo, piezasModelo } from "./ciudad/modelosBlender";
 import { HAY_CALLES_BLENDER, cargarCalles } from "./ciudad/callesBlender";
@@ -73,7 +74,10 @@ export type Tocable =
   | { tipo: "tablon" }
   | { tipo: "solar"; i: number }
   | { tipo: "zona"; zona: Zona }
-  | { tipo: "edificio"; ficha: FichaEdificio };
+  | { tipo: "edificio"; ficha: FichaEdificio }
+  | { tipo: "vecino"; id: string }
+  | { tipo: "negocio"; id: string }
+  | { tipo: "vehiculo"; id: string };
 
 /** Lo que se cuenta de un edificio al tocarlo. */
 export interface FichaEdificio {
@@ -754,6 +758,35 @@ export class Mundo {
   private ray = new THREE.Raycaster();
 
   objetivo: LugarId | null = null;
+  /** Destino del sistema de vida (trabajo, historia, evento): manda sobre el objetivo de la historia. */
+  destinoVida: { x: number; y: number } | null = null;
+  private capa?: Vida3D;
+  /** Capa del sistema de vida: vecinos, mejoras, eventos, negocios y vehículos (modelos de Blender). */
+  get vida3d() {
+    this.capa ??= new Vida3D({
+      escena: this.escena,
+      aMundo: (x, y) => {
+        const v = v3(x, y);
+        v.y = this.alturaSuelo(v.x, v.z);
+        return v;
+      },
+      etiqueta: (clase, texto, pos) => this.etiqueta(clase, texto, pos),
+      quitarEtiqueta: (e) => {
+        e.el.remove();
+        this.etiquetas = this.etiquetas.filter((x) => x.el !== e.el);
+      },
+      tocable: (o, t) => this.hacerTocable(o, t),
+      quitarTocable: (o) => {
+        this.tocables = this.tocables.filter((x) => x !== o);
+      },
+      animable: (p, poner) => {
+        if (poner) this.figurantes.push(p);
+        else this.figurantes = this.figurantes.filter((x) => x !== p);
+      },
+      jugador: this.jugador,
+    });
+    return this.capa;
+  }
   hora = 12;
   viento: Estado["viento"] = "poniente";
   onTocar: (t: Tocable) => void = () => {};
@@ -2789,7 +2822,7 @@ export class Mundo {
     const n = Math.hypot(x, y);
     const dx = (-y * fx - x * fz) / n;
     const dz = (-y * fz + x * fx) / n;
-    const vel = (correr ? 9 : 4.2) * mag;
+    const vel = (correr ? 9 : 4.2) * mag * (this.capa?.velocidad ?? 1);
     const j = this.jugador.position;
     const px = j.x + CX;
     const py = j.z + CY;
@@ -3379,7 +3412,7 @@ export class Mundo {
         pz = q.z;
         if (queda > 400) break;
       }
-      const meta = Math.max(4.2, Math.min(34, queda * 0.35));
+      const meta = Math.max(4.2, Math.min(34, queda * 0.35)) * (this.capa?.velocidad ?? 1);
       this.velJug += (meta - this.velJug) * (1 - Math.pow(0.05, dt));
       ponerEstado(this.jugador, this.velJug > 9 ? "correr" : "andar", this.velJug);
       let avance = this.velJug * dt;
@@ -3686,8 +3719,8 @@ export class Mundo {
   private actualizarMarcas(dt: number) {
     const m = this.marcas;
     const suelo = (p: THREE.Vector3) => this.alturaSuelo(p.x, p.z) + 0.1;
-    if (this.objetivo) {
-      const p = nodo3(LUGARES[this.objetivo].nodo);
+    if (this.destinoVida || this.objetivo) {
+      const p = this.destinoVida ? v3(this.destinoVida.x, this.destinoVida.y) : nodo3(LUGARES[this.objetivo!].nodo);
       m.calco("objetivo", { x: p.x, y: suelo(p), z: p.z, ancho: 11 });
       m.marcar("objetivo", p.setY(SUELO + 9));
     } else {
