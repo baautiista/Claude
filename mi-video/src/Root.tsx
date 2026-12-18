@@ -52,6 +52,7 @@ import { AmigoInvisibleLinense, duracionAmigo, MiniaturaAmigo } from "./amigo/Am
 import { BadenesLaLinea, duracionBadenes, MiniaturaBadenes } from "./badenes/Badenes";
 import { CallesLaLinea, duracionCalles, MiniaturaCalles } from "./calles/Calles";
 import { DiosaAitana, DiosaAna, DiosaLola, DURACION_DIOSA, DURACION_NINFAS, Ninfas2027 } from "./candidatas/Candidatas";
+import { CarnavalDefinitivo, DURACION_DEFINITIVO } from "./carnaval/Definitivo";
 import { CarnavalProtagonistas, DURACION_CARNAVAL, MiniaturaCarnaval } from "./carnaval/Carnaval";
 import { DronesNavidad, DURACION_DRONES, MiniaturaDrones } from "./drones/Drones";
 import { DURACION_PROMO_AMIGO, MiniaturaPromoAmigo, PromoAmigoInvisible } from "./promoamigo/Promo";
@@ -74,6 +75,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="PlenoGibraltarOtro1969" component={PlenoGibraltar} durationInFrames={duracionPleno} fps={FPS} width={1080} height={1920} />
       </Folder>
       <Folder name="Carnaval-2027">
+        <Composition id="CarnavalDefinitivo" component={CarnavalDefinitivo} durationInFrames={DURACION_DEFINITIVO} fps={FPS} width={1080} height={1920} />
         <Composition id="CarnavalProtagonistas" component={CarnavalProtagonistas} durationInFrames={DURACION_CARNAVAL} fps={FPS} width={1080} height={1920} />
         <Still id="Miniatura" component={MiniaturaCarnaval} width={1080} height={1920} />
         <Composition id="Ninfas2027" component={Ninfas2027} durationInFrames={DURACION_NINFAS} fps={FPS} width={1080} height={1920} />

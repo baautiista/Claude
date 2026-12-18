@@ -25,12 +25,12 @@ export const SEGUNDO_FINAL = 42.6;
 export const DURACION_CARNAVAL = Math.round(SEGUNDO_FINAL * FPS); // 1278 fotogramas
 export const FOTOGRAMA_FINAL = DURACION_CARNAVAL - 1; // 1277
 
-const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 1.03, maxCaracteresSubtitulo: 24 });
+export const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 1.03, maxCaracteresSubtitulo: 24 });
 /** Fotograma (del vídeo principal) en que empieza la escena de suspense. */
 export const INICIO_SUSPENSE = Math.round(tiempos.getEscena("suspense").inicio * 30);
-const S = (escena: EscenaId, frase: number, palabra?: string, mas = 0) => tiempos.segundoDe({ escena, frase, palabra, mas });
-const ini = (id: EscenaId) => tiempos.getEscena(id).inicio;
-const fr = (s: number) => Math.round(s * FPS);
+export const S = (escena: EscenaId, frase: number, palabra?: string, mas = 0) => tiempos.segundoDe({ escena, frase, palabra, mas });
+export const ini = (id: EscenaId) => tiempos.getEscena(id).inicio;
+export const fr = (s: number) => Math.round(s * FPS);
 
 export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const suave = Easing.bezier(0.25, 0.1, 0.15, 1);
@@ -38,7 +38,7 @@ export const salto = Easing.bezier(0.3, 1.55, 0.55, 1);
 export const golpe = Easing.bezier(0.7, 0, 0.2, 1);
 export const p = (f: number, a: number, b: number, e: (t: number) => number = suave) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const img = (n: string) => staticFile(`carnaval/${n}.png`);
+export const img = (n: string) => staticFile(`carnaval/${n}.png`);
 
 export const CARNAVAL = ["#FFD23F", "#FF3E7F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E", "#FFFFFF"];
 export const AZUL = "#0141EF";
@@ -231,7 +231,7 @@ const Apertura: React.FC = () => {
  * 2–4. PROTAGONISTAS: diseño original por capas, con profundidad
  * ======================================================= */
 
-type Persona = { readonly id: string; readonly color: string; readonly color2: string; readonly escena: EscenaId };
+export type Persona = { readonly id: string; readonly color: string; readonly color2: string; readonly escena: EscenaId };
 
 /** Lienzo del diseño (4:5) colocado en vertical: 1080 × 1350 desde y = 160. */
 const LIENZO_Y = 160;
@@ -239,7 +239,7 @@ const Lienzo: React.FC<{ readonly src: string; readonly style?: React.CSSPropert
   <Img src={src} style={{ position: "absolute", left: 0, top: LIENZO_Y, width: 1080, height: 1350, clipPath: recorte, ...style }} />
 );
 
-const EscenaPersona: React.FC<{ readonly per: Persona; readonly d: number; readonly extras?: React.ReactNode }> = ({ per, d, extras }) => {
+export const EscenaPersona: React.FC<{ readonly per: Persona; readonly d: number; readonly extras?: React.ReactNode }> = ({ per, d, extras }) => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const entra = p(f, 0, 18, golpe);
@@ -504,7 +504,7 @@ const Volaores: React.FC<{ readonly d: number }> = ({ d }) => {
  * ======================================================= */
 
 /** Cifra que gira como un marcador mecánico de «de» a «a». */
-const Rodillo: React.FC<{ readonly de: string; readonly a: string; readonly e: number; readonly tam: number }> = ({ de, a, e, tam }) => (
+export const Rodillo: React.FC<{ readonly de: string; readonly a: string; readonly e: number; readonly tam: number }> = ({ de, a, e, tam }) => (
   <div style={{ position: "relative", height: tam * 1.05, overflow: "hidden", display: "inline-block", width: tam * 0.62 }}>
     <div style={{ transform: `translateY(${-e * tam * 1.05}px)` }}>
       <div style={{ height: tam * 1.05 }}>{de}</div>
@@ -652,7 +652,7 @@ export const Suspense: React.FC<{ readonly ocultarTexto?: number; readonly d?: n
  * Subtítulos dinámicos (escenas 1–6; en la 7 el texto ya es protagonista)
  * ======================================================= */
 
-const Subtitulos: React.FC = () => {
+export const Subtitulos: React.FC = () => {
   const frame = useCurrentFrame();
   const ms = (frame / FPS) * 1000;
   const caps = tiempos.subtitulos();
@@ -691,13 +691,13 @@ const Subtitulos: React.FC = () => {
  * Composición
  * ======================================================= */
 
-const Sfx: React.FC<{ readonly src: string; readonly en: number; readonly vol?: number; readonly dur?: number }> = ({ src, en, vol = 0.35, dur = 1.5 }) => (
+export const Sfx: React.FC<{ readonly src: string; readonly en: number; readonly vol?: number; readonly dur?: number }> = ({ src, en, vol = 0.35, dur = 1.5 }) => (
   <Sequence from={Math.max(0, fr(en))} durationInFrames={fr(dur)} layout="none">
     <Audio src={staticFile(`carnaval/sfx/${src}.mp3`)} volume={vol} />
   </Sequence>
 );
 
-const PIEZAS: { readonly id: EscenaId; readonly C: React.FC<{ readonly d: number }> }[] = [
+export const PIEZAS: { readonly id: EscenaId; readonly C: React.FC<{ readonly d: number }> }[] = [
   { id: "apertura", C: Apertura },
   { id: "pregoneros", C: Pregoneros },
   { id: "infantil", C: Infantil },
@@ -707,7 +707,7 @@ const PIEZAS: { readonly id: EscenaId; readonly C: React.FC<{ readonly d: number
   { id: "suspense", C: Suspense },
 ];
 
-const TRANSICION: Record<string, readonly string[]> = {
+export const TRANSICION: Record<string, readonly string[]> = {
   pregoneros: ["#FFD23F", "#FF3E7F", AZUL],
   infantil: ["#FF8A1E", "#7CE04A", "#1C7C60"],
   momo: ["#3EC1FF", "#FFD23F", "#BC5E74"],

@@ -1,0 +1,65 @@
+{
+  "voz": "RwzBDEn5f6FIgpAjH9YN",
+  "frases": {
+    "texto": [
+      {
+        "inicio": 0,
+        "fin": 4.888,
+        "palabras": [
+          {
+            "inicio": 0,
+            "fin": 0.163
+          },
+          {
+            "inicio": 0.197,
+            "fin": 0.836
+          },
+          {
+            "inicio": 0.952,
+            "fin": 1.358
+          },
+          {
+            "inicio": 1.393,
+            "fin": 1.695
+          },
+          {
+            "inicio": 1.73,
+            "fin": 2.183
+          },
+          {
+            "inicio": 2.252,
+            "fin": 2.322
+          },
+          {
+            "inicio": 2.403,
+            "fin": 2.519
+          },
+          {
+            "inicio": 2.566,
+            "fin": 2.949
+          },
+          {
+            "inicio": 3.146,
+            "fin": 3.587
+          },
+          {
+            "inicio": 3.646,
+            "fin": 3.831
+          },
+          {
+            "inicio": 3.878,
+            "fin": 4.203
+          },
+          {
+            "inicio": 4.249,
+            "fin": 4.365
+          },
+          {
+            "inicio": 4.423,
+            "fin": 4.888
+          }
+        ]
+      }
+    ]
+  }
+}

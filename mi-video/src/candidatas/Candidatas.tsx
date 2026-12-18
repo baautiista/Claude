@@ -19,28 +19,29 @@ const FPS = 30;
 export const DURACION_DIOSA = 360; // 12,0 s, igual para las tres: Diosa + sus dos Ninfas + cierre con los dos medios
 export const DURACION_NINFAS = 306; // 10,2 s
 
-type Id = "aitana" | "lola" | "ana";
-const NOMBRES: Record<Id, { readonly nombre: string; readonly apellidos: string }> = {
+export type Id = "aitana" | "lola" | "ana";
+export const NOMBRES: Record<Id, { readonly nombre: string; readonly apellidos: string }> = {
   aitana: { nombre: "Aitana", apellidos: "Morilla González" },
   lola: { nombre: "Lola", apellidos: "Bautista Lima" },
   ana: { nombre: "Ana", apellidos: "Sabán Galeote" },
 };
 /** Posición horizontal del recorte dentro de su lienzo (0–1), para centrarlas en el grupo. */
-const CENTRO_RECORTE: Record<Id, number> = { aitana: 0.63, lola: 0.68, ana: 0.71 };
+export const CENTRO_RECORTE: Record<Id, number> = { aitana: 0.63, lola: 0.68, ana: 0.71 };
 
-const img = (n: string) => staticFile(`carnaval/candidatas/${n}.png`);
+export const imgCand = (n: string) => staticFile(`carnaval/candidatas/${n}.png`);
+const img = imgCand;
 
-const AZUL_NINFA = "#223B81";
-const ORO_DIOSA = "#B68014";
+export const AZUL_NINFA = "#223B81";
+export const ORO_DIOSA = "#B68014";
 
-const textoOro: React.CSSProperties = {
+export const textoOro: React.CSSProperties = {
   background: "linear-gradient(180deg, #FFF8DC 0%, #FFE08A 35%, #E8B13E 60%, #FFF1B8 80%, #C98E22 100%)",
   WebkitBackgroundClip: "text",
   backgroundClip: "text",
   color: "transparent",
   filter: "drop-shadow(0 4px 12px rgba(80,40,0,0.55))",
 };
-const textoBlanco: React.CSSProperties = { color: "#FFFFFF", WebkitTextStroke: `10px ${MARINO}`, paintOrder: "stroke fill" };
+export const textoBlanco: React.CSSProperties = { color: "#FFFFFF", WebkitTextStroke: `10px ${MARINO}`, paintOrder: "stroke fill" };
 
 /* =========================================================
  * Composición de una candidata (diseño original por capas)
@@ -49,7 +50,7 @@ const textoBlanco: React.CSSProperties = { color: "#FFFFFF", WebkitTextStroke: `
 /** Lienzo del diseño 4:5 apoyado en el borde inferior: el recorte nunca queda cortado dentro de la imagen. */
 const LIENZO_Y = 1920 - 1350;
 
-const Candidata: React.FC<{ readonly id: Id; readonly variante: "ninfa" | "diosa"; readonly f: number; readonly d: number; readonly retraso?: number }> = ({ id, variante, f, d, retraso = 0 }) => {
+export const Candidata: React.FC<{ readonly id: Id; readonly variante: "ninfa" | "diosa"; readonly f: number; readonly d: number; readonly retraso?: number; readonly ocultarTitulo?: number }> = ({ id, variante, f, d, retraso = 0, ocultarTitulo = 0 }) => {
   const t = f / FPS;
   const g = f - retraso;
   const color = variante === "ninfa" ? AZUL_NINFA : ORO_DIOSA;
@@ -71,7 +72,7 @@ const Candidata: React.FC<{ readonly id: Id; readonly variante: "ninfa" | "diosa
       />
       {variante === "diosa" ? <Rayos t={t * 0.8} colores={["#FFF4CC", "#FFF4CC00"]} op={0.16} cy={900} /> : <Rayos t={t * 0.6} colores={["#FFFFFF", "#FFFFFF00"]} op={0.08} cy={900} />}
       {/* título manuscrito del diseño («Ninfa Carnaval» / «Diosa Carnaval»), que se escribe de izquierda a derecha */}
-      <Img src={img(variante === "ninfa" ? "titulo-ninfa" : "titulo-diosa")} style={{ position: "absolute", left: 0, top: LIENZO_Y - 300, width: 1080, height: 1350, clipPath: `inset(0 ${(1 - tit) * 100}% 0 0)`, opacity: 0.9, filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.35))" }} />
+      <Img src={img(variante === "ninfa" ? "titulo-ninfa" : "titulo-diosa")} style={{ position: "absolute", left: 0, top: LIENZO_Y - 300, width: 1080, height: 1350, clipPath: `inset(0 ${(1 - tit) * 100}% 0 0)`, opacity: 0.9 * (1 - ocultarTitulo), filter: "drop-shadow(0 4px 10px rgba(0,0,0,0.35))" }} />
       {/* recorte de la candidata */}
       <Img
         src={img(`${id}-recorte`)}
@@ -94,7 +95,7 @@ const Candidata: React.FC<{ readonly id: Id; readonly variante: "ninfa" | "diosa
 };
 
 /** Nombre con animación tipográfica: nombre grande letra a letra y apellidos debajo. */
-const Nombre: React.FC<{ readonly id: Id; readonly f: number; readonly variante: "ninfa" | "diosa"; readonly y?: number; readonly escala?: number }> = ({ id, f, variante, y = 1240, escala = 1 }) => {
+export const Nombre: React.FC<{ readonly id: Id; readonly f: number; readonly variante: "ninfa" | "diosa"; readonly y?: number; readonly escala?: number }> = ({ id, f, variante, y = 1240, escala = 1 }) => {
   const { nombre, apellidos } = NOMBRES[id];
   const estilo = variante === "diosa" ? textoOro : textoBlanco;
   const ap = p(f, 6 + nombre.length * 1.5, 16 + nombre.length * 1.5, salto);
@@ -116,7 +117,7 @@ const Nombre: React.FC<{ readonly id: Id; readonly f: number; readonly variante:
 };
 
 /** Explosión radial de partículas doradas desde el medallón. */
-const Explosion: React.FC<{ readonly f: number; readonly x?: number; readonly y?: number }> = ({ f, x = 540, y = 850 }) => {
+export const Explosion: React.FC<{ readonly f: number; readonly x?: number; readonly y?: number }> = ({ f, x = 540, y = 850 }) => {
   const t = f / FPS;
   if (t < 0) return null;
   return (
@@ -278,7 +279,7 @@ const SusNinfas: React.FC<{ readonly id: Id }> = ({ id }) => {
 };
 
 /** Cierre: Carnavalinense × InfoLinense. */
-const Cierre: React.FC = () => {
+export const Cierre: React.FC = () => {
   const f = useCurrentFrame();
   const t = f / FPS;
   const izq = p(f, 2, 16, salto);
@@ -376,7 +377,7 @@ const AperturaNinfas: React.FC = () => {
   );
 };
 
-const NinfaSlot: React.FC<{ readonly id: Id }> = ({ id }) => {
+export const NinfaSlot: React.FC<{ readonly id: Id }> = ({ id }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill>
