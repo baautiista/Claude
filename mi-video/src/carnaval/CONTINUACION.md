@@ -45,3 +45,29 @@ El texto «Y nuestra / Diosa del Carnaval / de la Concha Fina 2027 / SERÁ…» 
 ## Recursos
 
 Capas de los diseños originales en `public/carnaval/` (a 1350 × 1688, con transparencias), logos de los dos medios y efectos de sonido en `public/carnaval/sfx/`.
+
+## Fragmentos complementarios (`src/candidatas/Candidatas.tsx`)
+
+| Archivo | Composición | Duración | Contenido |
+|---|---|---|---|
+| `01_ninfas_2027.mp4` | `Ninfas2027` | 282 f = 9,4 s | Apertura (0–3 s) + las tres Ninfas, 1,4 s cada una (3,0 / 4,4 / 5,8 s) + las tres juntas (7,2–9,4 s). Estética azul. |
+| `02_diosa_aitana.mp4` | `DiosaAitana` | 180 f = 6,0 s | Nombramiento de Aitana Morilla González |
+| `03_diosa_lola.mp4` | `DiosaLola` | 180 f = 6,0 s | Nombramiento de Lola Bautista Lima |
+| `04_diosa_ana.mp4` | `DiosaAna` | 180 f = 6,0 s | Nombramiento de Ana Sabán Galeote |
+
+Los tres nombramientos son idénticos salvo la candidata. Todos usan la misma estructura y los mismos tiempos (`T` en el código):
+
+- 0–12 f: sigue el fondo dorado del vídeo principal, en el mismo estado, y a partir del fotograma 4 se retira el texto «… SERÁ…».
+- **12 f (0,40 s): golpe** con el estallido de la música carnavalera (`musica.mp3`, desde 47,85 s), bombo con platillo y explosión de partículas doradas desde el medallón.
+- 13 f: el diseño dorado se abre desde el medallón.
+- 18 f (0,60 s): locución del nombre.
+- 22 f: nombre; 30 f: rótulo «DIOSA DEL CARNAVAL 2027»; 48 f: logos.
+
+Se empalman **directamente** con `carnaval-2027-protagonistas-parte1.mp4`: el fotograma 0 del fragmento es el 1278 del vídeo principal. Por ejemplo:
+
+```
+printf "file 'carnaval-2027-protagonistas-parte1.mp4'\nfile '02_diosa_aitana.mp4'\n" > lista.txt
+ffmpeg -f concat -safe 0 -i lista.txt -c:v copy -c:a aac -b:a 192k completo_aitana.mp4
+```
+
+En `out/candidatas/` hay también las tres versiones ya unidas (`completo_aitana.mp4`, `completo_lola.mp4` y `completo_ana.mp4`).

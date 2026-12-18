@@ -26,32 +26,34 @@ export const DURACION_CARNAVAL = Math.round(SEGUNDO_FINAL * FPS); // 1278 fotogr
 export const FOTOGRAMA_FINAL = DURACION_CARNAVAL - 1; // 1277
 
 const tiempos = crearTiempos({ escenas: ESCENAS, datos: datos as DatosLocucion, firmaSegundos: 0, colaFinal: 1.03, maxCaracteresSubtitulo: 24 });
+/** Fotograma (del vídeo principal) en que empieza la escena de suspense. */
+export const INICIO_SUSPENSE = Math.round(tiempos.getEscena("suspense").inicio * 30);
 const S = (escena: EscenaId, frase: number, palabra?: string, mas = 0) => tiempos.segundoDe({ escena, frase, palabra, mas });
 const ini = (id: EscenaId) => tiempos.getEscena(id).inicio;
 const fr = (s: number) => Math.round(s * FPS);
 
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const suave = Easing.bezier(0.25, 0.1, 0.15, 1);
-const salto = Easing.bezier(0.3, 1.55, 0.55, 1);
-const golpe = Easing.bezier(0.7, 0, 0.2, 1);
-const p = (f: number, a: number, b: number, e: (t: number) => number = suave) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+export const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const suave = Easing.bezier(0.25, 0.1, 0.15, 1);
+export const salto = Easing.bezier(0.3, 1.55, 0.55, 1);
+export const golpe = Easing.bezier(0.7, 0, 0.2, 1);
+export const p = (f: number, a: number, b: number, e: (t: number) => number = suave) => interpolate(f, [a, b], [0, 1], { ...clamp, easing: e });
+export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 const img = (n: string) => staticFile(`carnaval/${n}.png`);
 
-const CARNAVAL = ["#FFD23F", "#FF3E7F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E", "#FFFFFF"];
-const AZUL = "#0141EF";
-const AZUL_CLARO = "#3A86FF";
-const MARINO = "#01207A";
-const PLATA = ["#FFFFFF", "#DDE3EE", "#B9C3D6", "#8C98B0", "#EEF2F8"];
-const OROS = ["#FFF1B8", "#F6D36B", "#E3B04B", "#C9922E", "#FFFFFF"];
-const DISPLAY = FUENTE.display;
+export const CARNAVAL = ["#FFD23F", "#FF3E7F", "#3EC1FF", "#7CE04A", "#3A86FF", "#FF8A1E", "#FFFFFF"];
+export const AZUL = "#0141EF";
+export const AZUL_CLARO = "#3A86FF";
+export const MARINO = "#01207A";
+export const PLATA = ["#FFFFFF", "#DDE3EE", "#B9C3D6", "#8C98B0", "#EEF2F8"];
+export const OROS = ["#FFF1B8", "#F6D36B", "#E3B04B", "#C9922E", "#FFFFFF"];
+export const DISPLAY = FUENTE.display;
 
 /* =========================================================
  * Recursos comunes
  * ======================================================= */
 
 /** Confeti: lluvia continua (t en segundos) o explosión desde un punto. */
-const Confeti: React.FC<{ readonly n?: number; readonly colores?: readonly string[]; readonly semilla?: string; readonly estallido?: { x: number; y: number; t0: number }; readonly velocidad?: number; readonly t: number }> = ({
+export const Confeti: React.FC<{ readonly n?: number; readonly colores?: readonly string[]; readonly semilla?: string; readonly estallido?: { x: number; y: number; t0: number }; readonly velocidad?: number; readonly t: number }> = ({
   n = 70,
   colores = CARNAVAL,
   semilla = "c",
@@ -116,7 +118,7 @@ const Serpentinas: React.FC<{ readonly t: number; readonly colores?: readonly st
 );
 
 /** Rayos giratorios de feria. */
-const Rayos: React.FC<{ readonly t: number; readonly colores: readonly string[]; readonly op?: number; readonly cy?: number }> = ({ t, colores, op = 0.35, cy = 900 }) => (
+export const Rayos: React.FC<{ readonly t: number; readonly colores: readonly string[]; readonly op?: number; readonly cy?: number }> = ({ t, colores, op = 0.35, cy = 900 }) => (
   <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
     <g transform={`translate(540 ${cy}) rotate(${t * 12})`} opacity={op}>
       {Array.from({ length: 24 }).map((_, i) => {
@@ -129,7 +131,7 @@ const Rayos: React.FC<{ readonly t: number; readonly colores: readonly string[];
 );
 
 /** Barra de logos: Carnavalinense e InfoLinense, con el mismo peso. */
-const Logos: React.FC<{ readonly e: number; readonly arriba?: number }> = ({ e, arriba = 120 }) => (
+export const Logos: React.FC<{ readonly e: number; readonly arriba?: number }> = ({ e, arriba = 120 }) => (
   <div style={{ position: "absolute", left: 0, right: 0, top: arriba, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 70px", opacity: e }}>
     <Img src={img("logo-carnavalinense")} style={{ height: 74, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.5))" }} />
     <Img src={MARCA.logo} style={{ height: 50, filter: "drop-shadow(0 3px 8px rgba(0,0,0,0.5))" }} />
@@ -137,7 +139,7 @@ const Logos: React.FC<{ readonly e: number; readonly arriba?: number }> = ({ e, 
 );
 
 /** Texto cinético con contorno de color. */
-const Cinetico: React.FC<{ readonly texto: string; readonly e: number; readonly color?: string; readonly borde?: string; readonly tam?: number; readonly giro?: number; readonly fondo?: string }> = ({ texto, e, color = "#FFFFFF", borde = "#1A0B3A", tam = 64, giro = -3, fondo }) => (
+export const Cinetico: React.FC<{ readonly texto: string; readonly e: number; readonly color?: string; readonly borde?: string; readonly tam?: number; readonly giro?: number; readonly fondo?: string }> = ({ texto, e, color = "#FFFFFF", borde = "#1A0B3A", tam = 64, giro = -3, fondo }) => (
   <div
     style={{
       fontFamily: DISPLAY,
@@ -166,7 +168,7 @@ const Cinetico: React.FC<{ readonly texto: string; readonly e: number; readonly 
  * Transición: franjas de colores en diagonal
  * ======================================================= */
 
-const Franjas: React.FC<{ readonly colores: readonly string[] }> = ({ colores }) => {
+export const Franjas: React.FC<{ readonly colores: readonly string[] }> = ({ colores }) => {
   const f = useCurrentFrame();
   const q = f / 16; // 0 → 1 cubre, 1 → 2 descubre
   return (
@@ -619,7 +621,7 @@ export const FondoSuspense: React.FC<{ readonly t: number }> = ({ t }) => {
   );
 };
 
-const Suspense: React.FC = () => {
+export const Suspense: React.FC<{ readonly ocultarTexto?: number; readonly d?: number }> = ({ ocultarTexto = 0 }) => {
   const f = useCurrentFrame();
   const i0 = ini("suspense");
   const t = i0 + f / FPS;
@@ -631,7 +633,7 @@ const Suspense: React.FC = () => {
       <AbsoluteFill style={{ opacity: entra }}>
         <FondoSuspense t={t} />
       </AbsoluteFill>
-      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1230 }}>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1230, opacity: 1 - ocultarTexto, transform: `translateY(${ocultarTexto * -60}px) scale(${1 + ocultarTexto * 0.25})` }}>
         {palabras.map((w, i) => {
           const e = p(f, anclas[i] - 4, anclas[i] + 8, salto);
           const ultima = i === palabras.length - 1;

@@ -51,6 +51,7 @@ import { MiniaturaVerguenza } from "./verguenza/Miniatura";
 import { AmigoInvisibleLinense, duracionAmigo, MiniaturaAmigo } from "./amigo/Amigo";
 import { BadenesLaLinea, duracionBadenes, MiniaturaBadenes } from "./badenes/Badenes";
 import { CallesLaLinea, duracionCalles, MiniaturaCalles } from "./calles/Calles";
+import { DiosaAitana, DiosaAna, DiosaLola, DURACION_DIOSA, DURACION_NINFAS, Ninfas2027 } from "./candidatas/Candidatas";
 import { CarnavalProtagonistas, DURACION_CARNAVAL, MiniaturaCarnaval } from "./carnaval/Carnaval";
 import { DronesNavidad, DURACION_DRONES, MiniaturaDrones } from "./drones/Drones";
 import { DURACION_PROMO_AMIGO, MiniaturaPromoAmigo, PromoAmigoInvisible } from "./promoamigo/Promo";
@@ -75,6 +76,10 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Carnaval-2027">
         <Composition id="CarnavalProtagonistas" component={CarnavalProtagonistas} durationInFrames={DURACION_CARNAVAL} fps={FPS} width={1080} height={1920} />
         <Still id="Miniatura" component={MiniaturaCarnaval} width={1080} height={1920} />
+        <Composition id="Ninfas2027" component={Ninfas2027} durationInFrames={DURACION_NINFAS} fps={FPS} width={1080} height={1920} />
+        <Composition id="DiosaAitana" component={DiosaAitana} durationInFrames={DURACION_DIOSA} fps={FPS} width={1080} height={1920} />
+        <Composition id="DiosaLola" component={DiosaLola} durationInFrames={DURACION_DIOSA} fps={FPS} width={1080} height={1920} />
+        <Composition id="DiosaAna" component={DiosaAna} durationInFrames={DURACION_DIOSA} fps={FPS} width={1080} height={1920} />
       </Folder>
       <Folder name="Drones-Navidad">
         <Composition id="DronesNavidad" component={DronesNavidad} durationInFrames={DURACION_DRONES} fps={FPS} width={1080} height={1920} />

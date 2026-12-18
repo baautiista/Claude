@@ -1,0 +1,25 @@
+{
+  "voz": "RwzBDEn5f6FIgpAjH9YN",
+  "frases": {
+    "texto": [
+      {
+        "inicio": 0.081,
+        "fin": 0.94,
+        "palabras": [
+          {
+            "inicio": 0.081,
+            "fin": 0.221
+          },
+          {
+            "inicio": 0.255,
+            "fin": 0.476
+          },
+          {
+            "inicio": 0.522,
+            "fin": 0.94
+          }
+        ]
+      }
+    ]
+  }
+}
