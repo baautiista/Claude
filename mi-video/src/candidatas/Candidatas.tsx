@@ -11,10 +11,13 @@ import { AbsoluteFill, Img, interpolate, random, Sequence, staticFile, useCurren
 import { Cinetico, clamp, Confeti, DISPLAY, Franjas, golpe, lerp, Logos, MARINO, OROS, p, Rayos, salto, SEGUNDO_FINAL, Suspense, DURACION_CARNAVAL, INICIO_SUSPENSE, AZUL, AZUL_CLARO } from "../carnaval/Carnaval";
 import { FUENTE } from "../marca/marca";
 import ninfasT from "./ninfas/locucion-tiempos.json";
+import tAitana from "./ninfas-aitana/locucion-tiempos.json";
+import tAna from "./ninfas-ana/locucion-tiempos.json";
+import tLola from "./ninfas-lola/locucion-tiempos.json";
 
 const FPS = 30;
-export const DURACION_DIOSA = 180; // 6,0 s, igual para las tres
-export const DURACION_NINFAS = 282; // 9,4 s
+export const DURACION_DIOSA = 360; // 12,0 s, igual para las tres: Diosa + sus dos Ninfas + cierre con los dos medios
+export const DURACION_NINFAS = 306; // 10,2 s
 
 type Id = "aitana" | "lola" | "ana";
 const NOMBRES: Record<Id, { readonly nombre: string; readonly apellidos: string }> = {
@@ -165,7 +168,7 @@ const Diosa: React.FC<{ readonly id: Id }> = ({ id }) => {
       {/* revelación */}
       <Sequence from={T.revela} layout="none">
         <AbsoluteFill style={{ clipPath: `circle(${lerp(16, 140, p(f, T.revela, T.revela + 16, golpe))}% at 50% 44%)` }}>
-          <Candidata id={id} variante="diosa" f={f - T.revela} d={DURACION_DIOSA - T.revela} />
+          <Candidata id={id} variante="diosa" f={f - T.revela} d={N.finDiosa - T.revela} />
         </AbsoluteFill>
       </Sequence>
       {/* destello y onda de luz */}
@@ -189,16 +192,115 @@ const Diosa: React.FC<{ readonly id: Id }> = ({ id }) => {
         </div>
       </div>
       <Logos e={p(f, T.logos, T.logos + 12)} />
-      {/* sonido: golpe musical (estallido de la música carnavalera) + efectos + voz */}
-      <Sequence from={T.golpe - 5} layout="none">
-        <Audio src={staticFile("carnaval/musica.mp3")} trimBefore={Math.round(47.85 * FPS)} volume={(fr) => interpolate(fr, [0, 4, DURACION_DIOSA - T.golpe - 10, DURACION_DIOSA - T.golpe + 5], [0.9, 0.75, 0.6, 0], clamp)} />
-      </Sequence>
+      {/* sonido: sin música; golpe, confeti, brillo y voz */}
       <Sfx src="golpe" en={T.golpe} vol={0.55} />
       <Sfx src="confeti" en={T.golpe + 1} vol={0.45} />
       <Sfx src="brillo" en={T.golpe + 4} vol={0.4} />
       <Sequence from={T.voz} layout="none">
         <Audio src={staticFile(`candidatas/${id}/locucion.mp3`)} volume={1.15} />
       </Sequence>
+      {/* sus Ninfas y cierre con los dos medios */}
+      <Sequence from={N.finDiosa} premountFor={FPS}>
+        <SusNinfas id={id} />
+      </Sequence>
+    </AbsoluteFill>
+  );
+};
+
+/* ---------- Las Ninfas de cada Diosa ---------- */
+
+/** Fotogramas fijos (relativos al fragmento): iguales para las tres versiones. */
+const N = { finDiosa: 150, titulo: 150, ninfa1: 192, cierre: 290 } as const;
+const NINFAS_DE: Record<Id, readonly [Id, Id]> = { aitana: ["ana", "lola"], ana: ["lola", "aitana"], lola: ["aitana", "ana"] };
+const TIEMPOS_NINFAS: Record<Id, { readonly palabras: Pal[]; readonly texto: string }> = {
+  aitana: { palabras: (tAitana as unknown as T2).frases.texto[0].palabras, texto: "Y sus Ninfas serán Ana Sabán Galeote y Lola Bautista Lima." },
+  ana: { palabras: (tAna as unknown as T2).frases.texto[0].palabras, texto: "Y sus Ninfas serán Lola Bautista Lima y Aitana Morilla González." },
+  lola: { palabras: (tLola as unknown as T2).frases.texto[0].palabras, texto: "Y sus Ninfas serán Aitana Morilla González y Ana Sabán Galeote." },
+};
+type T2 = { frases: { texto: { palabras: Pal[] }[] } };
+/** Cuándo empieza la voz y cuándo se nombra a la segunda Ninfa, para que la primera caiga siempre en N.ninfa1. */
+const tiemposNinfas = (id: Id) => {
+  const { palabras, texto } = TIEMPOS_NINFAS[id];
+  const w = texto.split(" ");
+  const iY = w.findIndex((x, i) => i > 4 && x === "y");
+  const voz = N.ninfa1 - Math.round(palabras[4].inicio * FPS);
+  const ninfa2 = voz + Math.round(palabras[iY + 1].inicio * FPS) - 3;
+  return { voz, ninfa2 };
+};
+
+const SusNinfas: React.FC<{ readonly id: Id }> = ({ id }) => {
+  const f = useCurrentFrame() + N.finDiosa; // fotograma del fragmento
+  const t = f / FPS;
+  const [n1, n2] = NINFAS_DE[id];
+  const { voz, ninfa2 } = tiemposNinfas(id);
+  const tit = p(f, N.titulo + 4, N.titulo + 18, salto);
+  const L = (desde: number) => desde - N.finDiosa;
+  return (
+    <AbsoluteFill>
+      {/* «Y sus Ninfas» */}
+      <Sequence from={L(N.titulo)} durationInFrames={N.ninfa1 - N.titulo + 8} layout="none">
+        <AbsoluteFill style={{ background: `radial-gradient(90% 60% at 50% 45%, ${AZUL_CLARO} 0%, ${AZUL} 55%, ${MARINO} 100%)` }}>
+          <Rayos t={t} colores={["#FFFFFF", "#FFFFFF00"]} op={0.12} cy={880} />
+          <Img src={img("titulo-ninfa")} style={{ position: "absolute", left: 40, top: 220, width: 1000, height: 1250, clipPath: `inset(0 ${(1 - p(f, N.titulo, N.titulo + 20)) * 100}% 0 0)` }} />
+          <AbsoluteFill style={{ alignItems: "center", paddingTop: 960 }}>
+            <div style={{ transform: `scale(${lerp(2, 1, tit)})`, opacity: Math.min(1, tit * 2) }}>
+              <Cinetico texto="Y sus Ninfas" e={1} tam={96} borde={MARINO} giro={-2} />
+            </div>
+          </AbsoluteFill>
+          <Confeti t={t} n={50} colores={["#FFFFFF", "#BFD6FF", "#3EC1FF", "#FFD23F"]} semilla={`sn-${id}`} />
+        </AbsoluteFill>
+      </Sequence>
+      <Sequence from={L(N.ninfa1 - 6)} durationInFrames={ninfa2 - (N.ninfa1 - 6) + 8} layout="none">
+        <NinfaSlot id={n1} />
+      </Sequence>
+      <Sequence from={L(ninfa2)} durationInFrames={N.cierre - ninfa2 + 8} layout="none">
+        <NinfaSlot id={n2} />
+      </Sequence>
+      <Sequence from={L(N.cierre)} layout="none">
+        <Cierre />
+      </Sequence>
+      {[N.titulo, N.ninfa1 - 6, ninfa2, N.cierre].map((en, k) => (
+        <Sequence key={k} from={L(en) - 12} durationInFrames={30} layout="none">
+          <Franjas colores={k === 3 ? ["#FFF1B8", "#E3B04B", AZUL] : ["#FFFFFF", AZUL_CLARO, AZUL]} />
+        </Sequence>
+      ))}
+      <Logos e={1 - p(f, N.cierre - 6, N.cierre)} />
+      <Sequence from={L(voz)} layout="none">
+        <Audio src={staticFile(`candidatas/ninfas-${id}/locucion.mp3`)} volume={1.1} />
+      </Sequence>
+      {[N.titulo, N.ninfa1 - 6, ninfa2].map((en) => (
+        <Sfx key={en} src="whoosh" en={L(en) - 12} vol={0.28} dur={1} />
+      ))}
+      <Sfx src="brillo" en={L(N.cierre)} vol={0.4} />
+      <Sfx src="confeti" en={L(N.cierre) + 4} vol={0.35} />
+    </AbsoluteFill>
+  );
+};
+
+/** Cierre: Carnavalinense × InfoLinense. */
+const Cierre: React.FC = () => {
+  const f = useCurrentFrame();
+  const t = f / FPS;
+  const izq = p(f, 2, 16, salto);
+  const der = p(f, 6, 20, salto);
+  const x = p(f, 12, 22, salto);
+  const tx = p(f, 18, 30, salto);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(90% 65% at 50% 44%, #FFE6A0 0%, #E8B64A 30%, #A8721D 62%, #4A2E07 100%)" }}>
+      <Rayos t={t * 1.4} colores={["#FFF4CC", "#FFF4CC00"]} op={0.3} cy={860} />
+      <div style={{ position: "absolute", top: 700, left: 0, right: 0, display: "flex", alignItems: "center", justifyContent: "center", gap: 40 }}>
+        <Img src={staticFile("carnaval/logo-carnavalinense.png")} style={{ width: 400, filter: "drop-shadow(0 6px 16px rgba(60,30,0,0.6))", transform: `translateX(${(1 - izq) * -700}px) rotate(${(1 - izq) * -20}deg)` }} />
+        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 80, color: "#FFFFFF", textShadow: "0 4px 14px rgba(60,30,0,0.6)", transform: `scale(${x})` }}>×</div>
+        <Img src={staticFile("marca/logo.png")} style={{ width: 320, filter: "drop-shadow(0 6px 16px rgba(60,30,0,0.6))", transform: `translateX(${(1 - der) * 700}px) rotate(${(1 - der) * 20}deg)` }} />
+      </div>
+      <AbsoluteFill style={{ alignItems: "center", paddingTop: 1000 }}>
+        <div style={{ fontFamily: DISPLAY, fontWeight: 900, fontSize: 62, lineHeight: 1.05, letterSpacing: 2, textTransform: "uppercase", color: "#FFFFFF", textShadow: "0 4px 14px rgba(60,30,0,0.6)", opacity: tx, transform: `translateY(${(1 - tx) * 30}px)`, textAlign: "center" }}>
+          Carnaval de la
+          <br />
+          Concha Fina 2027
+        </div>
+      </AbsoluteFill>
+      <Confeti t={t} n={70} colores={OROS} semilla="cierre" velocidad={0.9} />
     </AbsoluteFill>
   );
 };
@@ -221,10 +323,10 @@ const PALABRAS = (ninfasT as unknown as { frases: { texto: { palabras: Pal[] }[]
 const TEXTO_NINFAS = "Las Ninfas del Carnaval de la Concha Fina 2027 son Aitana Morilla González, Lola Bautista Lima y Ana Sabán Galeote.".split(" ");
 
 /** Tramos iguales (1,4 s) para cada Ninfa, anclados a su nombre en la locución. */
-const SLOT = 42;
-const INICIO_SLOTS = 90; // 3,0 s: justo antes de «Aitana»
+const SLOT = 46;
+const INICIO_SLOTS = 123; // 4,1 s: justo antes de «Aitana»
 const ORDEN: readonly Id[] = ["aitana", "lola", "ana"];
-const INICIO_GRUPO = INICIO_SLOTS + SLOT * 3; // 7,2 s
+const INICIO_GRUPO = INICIO_SLOTS + SLOT * 3; // 8,7 s
 
 const SubtitulosNinfas: React.FC = () => {
   const frame = useCurrentFrame();

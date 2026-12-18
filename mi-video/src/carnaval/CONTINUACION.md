@@ -50,24 +50,25 @@ Capas de los diseños originales en `public/carnaval/` (a 1350 × 1688, con tran
 
 | Archivo | Composición | Duración | Contenido |
 |---|---|---|---|
-| `01_ninfas_2027.mp4` | `Ninfas2027` | 282 f = 9,4 s | Apertura (0–3 s) + las tres Ninfas, 1,4 s cada una (3,0 / 4,4 / 5,8 s) + las tres juntas (7,2–9,4 s). Estética azul. |
-| `02_diosa_aitana.mp4` | `DiosaAitana` | 180 f = 6,0 s | Nombramiento de Aitana Morilla González |
-| `03_diosa_lola.mp4` | `DiosaLola` | 180 f = 6,0 s | Nombramiento de Lola Bautista Lima |
-| `04_diosa_ana.mp4` | `DiosaAna` | 180 f = 6,0 s | Nombramiento de Ana Sabán Galeote |
+| `01_ninfas_2027.mp4` | `Ninfas2027` | 306 f = 10,2 s | Apertura (0–4,1 s) + las tres Ninfas, 1,53 s cada una (4,1 / 5,63 / 7,17 s) + las tres juntas (8,7–10,2 s). Azul. |
+| `02_diosa_aitana.mp4` | `DiosaAitana` | 360 f = 12,0 s | Diosa Aitana; Ninfas Ana y Lola |
+| `03_diosa_lola.mp4` | `DiosaLola` | 360 f = 12,0 s | Diosa Lola; Ninfas Aitana y Ana |
+| `04_diosa_ana.mp4` | `DiosaAna` | 360 f = 12,0 s | Diosa Ana; Ninfas Lola y Aitana |
 
-Los tres nombramientos son idénticos salvo la candidata. Todos usan la misma estructura y los mismos tiempos (`T` en el código):
+Los tres nombramientos tienen la misma estructura y los mismos tiempos, y **ninguno lleva música** (solo voz y efectos):
 
-- 0–12 f: sigue el fondo dorado del vídeo principal, en el mismo estado, y a partir del fotograma 4 se retira el texto «… SERÁ…».
-- **12 f (0,40 s): golpe** con el estallido de la música carnavalera (`musica.mp3`, desde 47,85 s), bombo con platillo y explosión de partículas doradas desde el medallón.
-- 13 f: el diseño dorado se abre desde el medallón.
-- 18 f (0,60 s): locución del nombre.
-- 22 f: nombre; 30 f: rótulo «DIOSA DEL CARNAVAL 2027»; 48 f: logos.
+- 0–12 f: sigue el fondo dorado del vídeo principal y se retira «… SERÁ…».
+- 12 f: golpe (bombo y platillo), destello y explosión de partículas doradas; el diseño dorado se abre desde el medallón.
+- 18 f: «¡Nombre Apellidos!» (voz más pausada, velocidad 0,9).
+- 150 f: «Y sus Ninfas…» (azul).
+- 192 f: primera Ninfa (siempre en el mismo fotograma); la segunda entra cuando se dice su nombre.
+- 290–360 f: cierre **Carnavalinense × InfoLinense**, «Carnaval de la Concha Fina 2027».
 
-Se empalman **directamente** con `carnaval-2027-protagonistas-parte1.mp4`: el fotograma 0 del fragmento es el 1278 del vídeo principal. Por ejemplo:
+Se empalman **directamente** con `carnaval-2027-protagonistas-parte1.mp4`: el fotograma 0 del fragmento es el 1278 del vídeo principal.
 
 ```
 printf "file 'carnaval-2027-protagonistas-parte1.mp4'\nfile '02_diosa_aitana.mp4'\n" > lista.txt
 ffmpeg -f concat -safe 0 -i lista.txt -c:v copy -c:a aac -b:a 192k completo_aitana.mp4
 ```
 
-En `out/candidatas/` hay también las tres versiones ya unidas (`completo_aitana.mp4`, `completo_lola.mp4` y `completo_ana.mp4`).
+En `out/candidatas/` están también las tres versiones ya unidas: `completo_aitana.mp4`, `completo_lola.mp4` y `completo_ana.mp4` (54,6 s).

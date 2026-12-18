@@ -3,20 +3,20 @@
   "frases": {
     "texto": [
       {
-        "inicio": 0.07,
-        "fin": 0.917,
+        "inicio": 0.058,
+        "fin": 1.254,
         "palabras": [
           {
-            "inicio": 0.07,
-            "fin": 0.255
+            "inicio": 0.058,
+            "fin": 0.348
           },
           {
-            "inicio": 0.29,
-            "fin": 0.627
+            "inicio": 0.395,
+            "fin": 0.894
           },
           {
-            "inicio": 0.662,
-            "fin": 0.917
+            "inicio": 0.929,
+            "fin": 1.254
           }
         ]
       }

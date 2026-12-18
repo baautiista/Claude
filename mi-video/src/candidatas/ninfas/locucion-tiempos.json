@@ -4,87 +4,87 @@
     "texto": [
       {
         "inicio": 0,
-        "fin": 6.943,
+        "fin": 8.51,
         "palabras": [
           {
             "inicio": 0,
-            "fin": 0.186
+            "fin": 0.209
           },
           {
-            "inicio": 0.244,
-            "fin": 0.534
+            "inicio": 0.279,
+            "fin": 0.615
           },
           {
-            "inicio": 0.569,
-            "fin": 0.673
+            "inicio": 0.65,
+            "fin": 0.766
           },
           {
-            "inicio": 0.731,
-            "fin": 1.057
+            "inicio": 0.824,
+            "fin": 1.207
           },
           {
-            "inicio": 1.103,
-            "fin": 1.149
+            "inicio": 1.254,
+            "fin": 1.312
           },
           {
-            "inicio": 1.184,
-            "fin": 1.242
+            "inicio": 1.358,
+            "fin": 1.416
           },
           {
-            "inicio": 1.277,
-            "fin": 1.533
+            "inicio": 1.463,
+            "fin": 1.776
           },
           {
-            "inicio": 1.567,
-            "fin": 1.811
+            "inicio": 1.834,
+            "fin": 2.136
           },
           {
-            "inicio": 1.904,
-            "fin": 2.775
+            "inicio": 2.937,
+            "fin": 3.878
           },
           {
-            "inicio": 2.821,
-            "fin": 3.03
+            "inicio": 3.924,
+            "fin": 4.168
           },
           {
-            "inicio": 3.1,
-            "fin": 3.46
+            "inicio": 4.249,
+            "fin": 4.667
           },
           {
-            "inicio": 3.495,
-            "fin": 3.75
+            "inicio": 4.714,
+            "fin": 5.027
           },
           {
-            "inicio": 3.785,
-            "fin": 4.203
+            "inicio": 5.062,
+            "fin": 5.573
           },
           {
-            "inicio": 4.493,
-            "fin": 4.702
+            "inicio": 5.828,
+            "fin": 6.072
           },
           {
-            "inicio": 4.737,
-            "fin": 5.097
+            "inicio": 6.118,
+            "fin": 6.56
           },
           {
-            "inicio": 5.132,
-            "fin": 5.387
+            "inicio": 6.618,
+            "fin": 6.92
           },
           {
-            "inicio": 5.596,
-            "fin": 5.677
+            "inicio": 7.012,
+            "fin": 7.094
           },
           {
-            "inicio": 5.747,
-            "fin": 5.863
+            "inicio": 7.163,
+            "fin": 7.303
           },
           {
-            "inicio": 5.898,
-            "fin": 6.223
+            "inicio": 7.349,
+            "fin": 7.732
           },
           {
-            "inicio": 6.467,
-            "fin": 6.943
+            "inicio": 7.918,
+            "fin": 8.51
           }
         ]
       }
