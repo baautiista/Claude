@@ -67,7 +67,7 @@ const Planos: React.FC<{ readonly planos: readonly Plano[]; readonly d: number; 
     if (f >= pl.desde) i = k;
   });
   const pl = planos[i];
-  const fin = planos[i + 1]?.desde ?? d;
+  const fin = Math.max((planos[i + 1]?.desde ?? d), pl.desde + 1);
   const t = interpolate(f, [pl.desde, fin], [0, 1], { ...clamp, easing: Easing.inOut(Easing.sin) });
   const empuje = interpolate(f, [pl.desde, pl.desde + 10], [1.06, 1], { ...clamp, easing: suave });
   const v = mezcla(pl.de, pl.a, t);
