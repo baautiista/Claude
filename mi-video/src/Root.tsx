@@ -54,6 +54,8 @@ import { CallesLaLinea, duracionCalles, MiniaturaCalles } from "./calles/Calles"
 import { DiosaAitana, DiosaAna, DiosaLola, DURACION_DIOSA, DURACION_NINFAS, Ninfas2027 } from "./candidatas/Candidatas";
 import { CarnavalDefinitivo, DURACION_DEFINITIVO, MiniaturaDefinitivo } from "./carnaval/Definitivo";
 import { duracionMuseo, MiniaturaMuseo, MuseoNavidad } from "./museo/Museo";
+import { AparcamientoLaLinea, DATOS_POR_DEFECTO as DATOS_APARCAMIENTO, DURACION_APARCAMIENTO, escenaSuelta, MiniaturaAparcamiento, PIEZAS as PIEZAS_APARCAMIENTO, tramoEscena } from "./aparcamiento/Aparcamiento";
+import { esquemaDatos as esquemaAparcamiento } from "./aparcamiento/datos";
 import { CarnavalProtagonistas, DURACION_CARNAVAL, MiniaturaCarnaval } from "./carnaval/Carnaval";
 import { DronesNavidad, DURACION_DRONES, MiniaturaDrones } from "./drones/Drones";
 import { DURACION_PROMO_AMIGO, MiniaturaPromoAmigo, PromoAmigoInvisible } from "./promoamigo/Promo";
@@ -75,9 +77,19 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="Pleno">
         <Composition id="PlenoGibraltarOtro1969" component={PlenoGibraltar} durationInFrames={duracionPleno} fps={FPS} width={1080} height={1920} />
       </Folder>
+      <Folder name="Aparcamiento">
+        <Composition id="AparcamientoLaLinea" component={AparcamientoLaLinea} schema={esquemaAparcamiento} defaultProps={DATOS_APARCAMIENTO} durationInFrames={DURACION_APARCAMIENTO} fps={FPS} width={1080} height={1920} />
+        <Still id="Miniatura" component={MiniaturaAparcamiento} width={1080} height={1920} />
+        <Folder name="Aparcamiento-escenas">
+          {PIEZAS_APARCAMIENTO.map((pz, i) => {
+            const { desde, hasta } = tramoEscena(pz.id);
+            return <Composition key={pz.id} id={`Aparcamiento-${i + 1}-${pz.id}`} component={escenaSuelta(pz.id)} schema={esquemaAparcamiento} defaultProps={DATOS_APARCAMIENTO} durationInFrames={hasta - desde} fps={FPS} width={1080} height={1920} />;
+          })}
+        </Folder>
+      </Folder>
       <Folder name="Museo-Navidad">
         <Composition id="MuseoCruzHerreraNavidad" component={MuseoNavidad} durationInFrames={duracionMuseo} fps={FPS} width={1080} height={1920} />
-        <Still id="Miniatura" component={MiniaturaMuseo} width={1080} height={1920} />
+        <Still id="MiniaturaMuseoCruzHerrera" component={MiniaturaMuseo} width={1080} height={1920} />
       </Folder>
       <Folder name="Carnaval-2027">
         <Still id="MiniaturaCarnavalDefinitivo" component={MiniaturaDefinitivo} width={1080} height={1920} />
